@@ -13,10 +13,6 @@
 #include "core/utils/appUiConfig.h"
 #include "core/utils/selfhosted/scriptsRegistry.h"
 
-#if defined(Q_OS_ANDROID)
-    #include "platforms/android/android_controller.h"
-#endif
-
 namespace
 {
     Logger logger("UpdateController");
@@ -82,8 +78,6 @@ bool UpdateController::isStoreUpdate() const
 {
 #if defined(Q_OS_IOS) || defined(MACOS_NE)
     return true;
-#elif defined(Q_OS_ANDROID)
-    return AndroidController::instance()->isPlay();
 #else
     return false;
 #endif
