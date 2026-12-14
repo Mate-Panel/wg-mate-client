@@ -216,6 +216,37 @@ Window  {
         blurSource: pageStart
     }
 
+    Rectangle {
+        id: languageFade
+
+        parent: Overlay.overlay
+        anchors.fill: parent
+        z: 1000
+
+        color: AmneziaStyle.color.bgBase
+        opacity: 0
+        visible: opacity > 0
+
+        NumberAnimation {
+            id: languageFadeAnimation
+
+            target: languageFade
+            property: "opacity"
+            from: 1
+            to: 0
+            duration: 400
+            easing.type: Easing.OutCubic
+        }
+    }
+
+    Connections {
+        target: LanguageUiController
+
+        function onTranslationsUpdated() {
+            languageFadeAnimation.restart()
+        }
+    }
+
     Connections {
         target: Dialogs
 

@@ -2,6 +2,25 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="fa_IR">
 <context>
+    <name>PageServers</name>
+    <message>
+        <source>Servers</source>
+        <translation>سرورها</translation>
+    </message>
+    <message>
+        <source>Back</source>
+        <translation>بازگشت</translation>
+    </message>
+    <message>
+        <source>VPN protocol</source>
+        <translation>پروتکل VPN</translation>
+    </message>
+    <message>
+        <source>Select an installed protocol or add a new one</source>
+        <translation>یک پروتکل نصب‌شده را انتخاب کنید یا پروتکل جدیدی اضافه کنید</translation>
+    </message>
+</context>
+<context>
     <name>AlertDialogType</name>
     <message>
         <location filename="../ui/qml/Controls2/AlertDialogType.qml" line="16"/>
@@ -39,12 +58,12 @@
     <message>
         <location filename="../ui/controllers/allowedDnsUiController.cpp" line="62"/>
         <source>Failed to parse JSON data from file: %1</source>
-        <translation>مشکل در تحلیل داده‎های JSON در فایل: %1</translation>
+        <translation>مشکل در تحلیل داده‌های JSON در فایل: %1</translation>
     </message>
     <message>
         <location filename="../ui/controllers/allowedDnsUiController.cpp" line="67"/>
         <source>The JSON data is not an array in file: %1</source>
-        <translation>داده‎های JSON در فایل به صورت آرایه نیستند: %1</translation>
+        <translation>داده‌های JSON در فایل به صورت آرایه نیستند: %1</translation>
     </message>
     <message>
         <location filename="../ui/controllers/allowedDnsUiController.cpp" line="86"/>
@@ -564,7 +583,7 @@ Can&apos;t be disabled for current server</source>
     <message>
         <location filename="../ui/qml/Components/HomeSplitTunnelingDrawer.qml" line="79"/>
         <source>App-based split tunneling</source>
-        <translation>جداسازی ترافیک بر اساس نرم‎افزار</translation>
+        <translation>جداسازی ترافیک بر اساس نرم‌افزار</translation>
     </message>
 </context>
 <context>
@@ -601,14 +620,14 @@ Added containers that were already installed on the server</source>
         <source>
 Already installed containers were found on the server. All installed containers have been added to the application</source>
         <translation>
-کانتینرهای نصب شده بر روی سرور شناسایی شدند. تمام کانتینترهای نصب شده به نرم افزار اضافه شدند</translation>
+کانتینرهای نصب شده بر روی سرور شناسایی شدند. تمام کانتینترهای نصب شده به نرم‌افزار اضافه شدند</translation>
     </message>
     <message>
         <location filename="../ui/controllers/selfhosted/installUiController.cpp" line="300"/>
         <location filename="../ui/controllers/selfhosted/installUiController.cpp" line="357"/>
         <location filename="../ui/controllers/selfhosted/installUiController.cpp" line="383"/>
         <source>Settings updated successfully</source>
-        <translation>تنظیمات با موفقیت به‎روز‎رسانی شدند</translation>
+        <translation>تنظیمات با موفقیت به‌روز‌رسانی شدند</translation>
     </message>
     <message>
         <location filename="../ui/controllers/selfhosted/installUiController.cpp" line="506"/>
@@ -688,7 +707,7 @@ Already installed containers were found on the server. All installed containers 
     <message>
         <location filename="../ui/controllers/ipSplitTunnelingUiController.cpp" line="22"/>
         <source>New site added: %1</source>
-        <translation>سایت جدید اضافه‎شد: %1</translation>
+        <translation>سایت جدید اضافه‌شد: %1</translation>
     </message>
     <message>
         <location filename="../ui/controllers/ipSplitTunnelingUiController.cpp" line="31"/>
@@ -816,12 +835,12 @@ Already installed containers were found on the server. All installed containers 
     <message>
         <location filename="../ui/qml/Pages2/PageDeinstalling.qml" line="21"/>
         <source>Removing services from %1</source>
-        <translation>حذف سرویس‎ها از %1</translation>
+        <translation>حذف سرویس‌ها از %1</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageDeinstalling.qml" line="22"/>
         <source>Usually it takes no more than 5 minutes</source>
-        <translation>معمولا بیش از 5 دقیقه طول نمی‎کشد</translation>
+        <translation>معمولا بیش از 5 دقیقه طول نمی‌کشد</translation>
     </message>
 </context>
 <context>
@@ -1356,7 +1375,7 @@ Already installed containers were found on the server. All installed containers 
     <message>
         <location filename="../ui/qml/Pages2/PageProtocolOpenVpnSettings.qml" line="322"/>
         <source>Block DNS requests outside of VPN</source>
-        <translation>مسدود کردن درخواست‎های DNS خارج از VPN</translation>
+        <translation>مسدود کردن درخواست‌های DNS خارج از VPN</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageProtocolOpenVpnSettings.qml" line="346"/>
@@ -2343,7 +2362,7 @@ Create one from the current settings.</source>
         <location filename="../ui/qml/Pages2/PageServiceDnsSettings.qml" line="37"/>
         <source>A DNS service is installed on your server, and it is only accessible via VPN.
 </source>
-        <translation>یک سرویس DNS بر روی سرور شما نصب شده و فقط از طریق VPN قابل دسترسی می‎باشد.
+        <translation>یک سرویس DNS بر روی سرور شما نصب شده و فقط از طریق VPN قابل دسترسی می‌باشد.
 </translation>
     </message>
     <message>
@@ -2861,7 +2880,7 @@ Create one from the current settings.</source>
     <message>
         <location filename="../ui/qml/Pages2/PageServiceSftpSettings.qml" line="21"/>
         <source>Settings updated successfully</source>
-        <translation>تنظیمات با موفقیت به‎روز‎رسانی شدند</translation>
+        <translation>تنظیمات با موفقیت به‌روز‌رسانی شدند</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageServiceSftpSettings.qml" line="46"/>
@@ -2914,7 +2933,7 @@ Create one from the current settings.</source>
     <message>
         <location filename="../ui/qml/Pages2/PageServiceSftpSettings.qml" line="176"/>
         <source>In order to mount remote SFTP folder as local drive, perform following steps: &lt;br&gt;</source>
-        <translation>برای بارگذاری پوشه SFTP بر روی درایو محلی قدم‎های زیر را انجام دهید: &lt;br&gt;</translation>
+        <translation>برای بارگذاری پوشه SFTP بر روی درایو محلی قدم‌های زیر را انجام دهید: &lt;br&gt;</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageServiceSftpSettings.qml" line="178"/>
@@ -2931,7 +2950,7 @@ Create one from the current settings.</source>
     <message>
         <location filename="../ui/qml/Pages2/PageServiceSftpSettings.qml" line="210"/>
         <source>Detailed instructions</source>
-        <translation>جزییات دستورالعمل‎ها</translation>
+        <translation>جزییات دستورالعمل‌ها</translation>
     </message>
 </context>
 <context>
@@ -2939,7 +2958,7 @@ Create one from the current settings.</source>
     <message>
         <location filename="../ui/qml/Pages2/PageServiceSocksProxySettings.qml" line="23"/>
         <source>Settings updated successfully</source>
-        <translation>تنظیمات با موفقیت به‎روز‎رسانی شدند</translation>
+        <translation>تنظیمات با موفقیت به‌روز‌رسانی شدند</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageServiceSocksProxySettings.qml" line="52"/>
@@ -3295,18 +3314,18 @@ Create one from the current settings.</source>
     <message>
         <location filename="../ui/qml/Pages2/PageServiceTorWebsiteSettings.qml" line="22"/>
         <source>Settings updated successfully</source>
-        <translation>تنظیمات با موفقیت به‎روز‎رسانی شدند</translation>
+        <translation>تنظیمات با موفقیت به‌روز‌رسانی شدند</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageServiceTorWebsiteSettings.qml" line="45"/>
         <source>Tor website settings</source>
-        <translation>تنظیمات وب‎سایت Tor</translation>
+        <translation>تنظیمات وب‌سایت Tor</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageServiceTorWebsiteSettings.qml" line="58"/>
         <location filename="../ui/qml/Pages2/PageServiceTorWebsiteSettings.qml" line="82"/>
         <source>Website address</source>
-        <translation>آدرس وب‎سایت</translation>
+        <translation>آدرس وب‌سایت</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageServiceTorWebsiteSettings.qml" line="86"/>
@@ -3343,7 +3362,7 @@ Create one from the current settings.</source>
     <message>
         <location filename="../ui/qml/Pages2/PageSettings.qml" line="154"/>
         <source>Close application</source>
-        <translation>بستن نرم‎افزار</translation>
+        <translation>بستن نرم‌افزار</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSettings.qml" line="59"/>
@@ -3358,7 +3377,7 @@ Create one from the current settings.</source>
     <message>
         <location filename="../ui/qml/Pages2/PageSettings.qml" line="83"/>
         <source>Application</source>
-        <translation>نرم‎افزار</translation>
+        <translation>نرم‌افزار</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSettings.qml" line="97"/>
@@ -3368,7 +3387,7 @@ Create one from the current settings.</source>
     <message>
         <location filename="../ui/qml/Pages2/PageSettings.qml" line="114"/>
         <source>Backup</source>
-        <translation>بک‎آپ</translation>
+        <translation>بک‌آپ</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSettings.qml" line="126"/>
@@ -3421,7 +3440,7 @@ Create one from the current settings.</source>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsAbout.qml" line="211"/>
         <source>Check for updates</source>
-        <translation>بررسی بروز‎رسانی</translation>
+        <translation>بررسی بروز‌رسانی</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsAbout.qml" line="211"/>
@@ -3441,7 +3460,7 @@ Create one from the current settings.</source>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsAbout.qml" line="113"/>
         <source>To discuss features</source>
-        <translation>برای گفتگو در مورد ویژگی‎ها</translation>
+        <translation>برای گفتگو در مورد ویژگی‌ها</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsAbout.qml" line="116"/>
@@ -4129,12 +4148,12 @@ Create one from the current settings.</source>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsApplication.qml" line="35"/>
         <source>Application</source>
-        <translation>نرم افزار</translation>
+        <translation>نرم‌افزار</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsApplication.qml" line="53"/>
         <source>Allow application screenshots</source>
-        <translation>مجوز اسکرین‎شات در برنامه</translation>
+        <translation>مجوز اسکرین‌شات در برنامه</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsApplication.qml" line="81"/>
@@ -4154,7 +4173,7 @@ Create one from the current settings.</source>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsApplication.qml" line="98"/>
         <source>Launch the application every time the device is starts</source>
-        <translation>راه‎اندازی نرم‎افزار با هر بار روشن شدن دستگاه</translation>
+        <translation>راه‌اندازی نرم‌افزار با هر بار روشن شدن دستگاه</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsApplication.qml" line="126"/>
@@ -4164,7 +4183,7 @@ Create one from the current settings.</source>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsApplication.qml" line="127"/>
         <source>Connect to VPN on app start</source>
-        <translation>اتصال به وی‎‎پی‎ان با شروع نرم‎افزار</translation>
+        <translation>اتصال به وی‌پی‌ان با شروع نرم‌افزار</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsApplication.qml" line="156"/>
@@ -4219,17 +4238,17 @@ Create one from the current settings.</source>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsApplication.qml" line="267"/>
         <source>Reset settings and remove all data from the application</source>
-        <translation>ریست کردن تنظیمات و حذف تمام داده‎ها از نرم‎افزار</translation>
+        <translation>ریست کردن تنظیمات و حذف تمام داده‌ها از نرم‌افزار</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsApplication.qml" line="273"/>
         <source>Reset settings and remove all data from the application?</source>
-        <translation>ریست کردن تنظیمات و حذف تمام داده‎ها از نرم‎افزار؟</translation>
+        <translation>ریست کردن تنظیمات و حذف تمام داده‌ها از نرم‌افزار؟</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsApplication.qml" line="274"/>
         <source>All settings will be reset to default. All installed AmneziaVPN services will still remain on the server.</source>
-        <translation>تمام تنظیمات به حالت پیش‎فرض ریست می‎شوند. تمام سرویس‎های Amnezia بر روی سرور باقی می‎مانند.</translation>
+        <translation>تمام تنظیمات به حالت پیش‌فرض ریست می‌شوند. تمام سرویس‌های Amnezia بر روی سرور باقی می‌مانند.</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsApplication.qml" line="275"/>
@@ -4262,7 +4281,7 @@ Create one from the current settings.</source>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsBackup.qml" line="55"/>
         <source>You can save your settings to a backup file to restore them the next time you install the application.</source>
-        <translation>می‎توانید تنظیمات را در یک فایل پشتیبان ذخیره کرده و دفعه بعد که نرم‎افزار را نصب کردید آن‎ها را بازیابی کنید.</translation>
+        <translation>می‌توانید تنظیمات را در یک فایل پشتیبان ذخیره کرده و دفعه بعد که نرم‌افزار را نصب کردید آن‌ها را بازیابی کنید.</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsBackup.qml" line="64"/>
@@ -4361,12 +4380,12 @@ Create one from the current settings.</source>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsConnection.qml" line="94"/>
         <source>Allows you to select which sites you want to access through the VPN</source>
-        <translation>میتوانید مشخص کنید که چه سایت‎هایی از VPN استفاده کنند</translation>
+        <translation>میتوانید مشخص کنید که چه سایت‌هایی از VPN استفاده کنند</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsConnection.qml" line="109"/>
         <source>App-based split tunneling</source>
-        <translation>جداسازی ترافیک بر اساس نرم‎افزار</translation>
+        <translation>جداسازی ترافیک بر اساس نرم‌افزار</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsConnection.qml" line="110"/>
@@ -4414,12 +4433,12 @@ Create one from the current settings.</source>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsDns.qml" line="107"/>
         <source>Restore default</source>
-        <translation>بازگشت به پیش‎فرض</translation>
+        <translation>بازگشت به پیش‌فرض</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsDns.qml" line="110"/>
         <source>Restore default DNS settings?</source>
-        <translation>بازگشت به تنظیمات پیش‎فرض DNS؟</translation>
+        <translation>بازگشت به تنظیمات پیش‌فرض DNS؟</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsDns.qml" line="111"/>
@@ -4741,7 +4760,7 @@ Only one can be active at a time: VPN or local proxy</source>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsLogViewer.qml" line="125"/>
         <source>Application</source>
-        <translation>نرم افزار</translation>
+        <translation>نرم‌افزار</translation>
     </message>
 </context>
 <context>
@@ -4824,7 +4843,7 @@ Only one can be active at a time: VPN or local proxy</source>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsLogging.qml" line="186"/>
         <source>Application</source>
-        <translation>نرم افزار</translation>
+        <translation>نرم‌افزار</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsLogging.qml" line="187"/>
@@ -4860,7 +4879,7 @@ Only one can be active at a time: VPN or local proxy</source>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsServerData.qml" line="36"/>
         <source>All installed containers have been added to the application</source>
-        <translation>تمام کانتینرهای نصب شده به نرم‎افزار اضافه شدند</translation>
+        <translation>تمام کانتینرهای نصب شده به نرم‌افزار اضافه شدند</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsServerData.qml" line="38"/>
@@ -4870,12 +4889,12 @@ Only one can be active at a time: VPN or local proxy</source>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsServerData.qml" line="101"/>
         <source>Check the server for previously installed Amnezia services</source>
-        <translation>چک کردن سرویس‎های نصب شده Amnezia بر روی سرور</translation>
+        <translation>چک کردن سرویس‌های نصب شده Amnezia بر روی سرور</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsServerData.qml" line="102"/>
         <source>Add them to the application if they were not displayed</source>
-        <translation>اضافه کردن آنها به نرم‎افزار اگر نمایش داده نشده‎اند</translation>
+        <translation>اضافه کردن آنها به نرم‌افزار اگر نمایش داده نشده‌اند</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsServerData.qml" line="150"/>
@@ -4963,7 +4982,7 @@ Only one can be active at a time: VPN or local proxy</source>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsServerData.qml" line="172"/>
         <source>Remove server from application</source>
-        <translation>حذف کردن سرور از نرم‎افزار</translation>
+        <translation>حذف کردن سرور از نرم‌افزار</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsServerData.qml" line="176"/>
@@ -4973,7 +4992,7 @@ Only one can be active at a time: VPN or local proxy</source>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsServerData.qml" line="177"/>
         <source>All installed AmneziaVPN services will still remain on the server.</source>
-        <translation>تمام سرویس‎های نصب‎شده Amnezia همچنان بر روی سرور باقی خواهند ماند.</translation>
+        <translation>تمام سرویس‌های نصب‌شده Amnezia همچنان بر روی سرور باقی خواهند ماند.</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsServerData.qml" line="183"/>
@@ -4983,7 +5002,7 @@ Only one can be active at a time: VPN or local proxy</source>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsServerData.qml" line="205"/>
         <source>Clear server from Amnezia software</source>
-        <translation>پاک کردن سرور از نرم‎افزار Amnezia</translation>
+        <translation>پاک کردن سرور از نرم‌افزار Amnezia</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsServerData.qml" line="209"/>
@@ -5021,12 +5040,12 @@ Only one can be active at a time: VPN or local proxy</source>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsServerInfo.qml" line="121"/>
         <source>Protocols</source>
-        <translation>پروتکل‎ها</translation>
+        <translation>پروتکل‌ها</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsServerInfo.qml" line="127"/>
         <source>Services</source>
-        <translation>سرویس‎ها</translation>
+        <translation>سرویس‌ها</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsServerInfo.qml" line="132"/>
@@ -5111,7 +5130,7 @@ Only one can be active at a time: VPN or local proxy</source>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsServerProtocol.qml" line="162"/>
         <source>All users with whom you shared a connection will no longer be able to connect to it.</source>
-        <translation>تمام کاربرانی که این ارتباط را با آنها به اشتراک گذاشته‎اید دیگر نمی‎توانند به آن متصل شوند.</translation>
+        <translation>تمام کاربرانی که این ارتباط را با آنها به اشتراک گذاشته‌اید دیگر نمی‌توانند به آن متصل شوند.</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsServerProtocol.qml" line="169"/>
@@ -5152,7 +5171,7 @@ Only one can be active at a time: VPN or local proxy</source>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsSplitTunneling.qml" line="53"/>
         <source>Addresses from the list should not be accessed via VPN</source>
-        <translation>دسترسی به آدرس‎های لیست بدون VPN</translation>
+        <translation>دسترسی به آدرس‌های لیست بدون VPN</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsSplitTunneling.qml" line="53"/>
@@ -5195,12 +5214,12 @@ Only one can be active at a time: VPN or local proxy</source>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsSplitTunneling.qml" line="255"/>
         <source>Save site list</source>
-        <translation>ذخیره لیست سایت‎ها</translation>
+        <translation>ذخیره لیست سایت‌ها</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsSplitTunneling.qml" line="263"/>
         <source>Save sites</source>
-        <translation>ذخیره سایت‎ها</translation>
+        <translation>ذخیره سایت‌ها</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsSplitTunneling.qml" line="264"/>
@@ -5231,12 +5250,12 @@ Only one can be active at a time: VPN or local proxy</source>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsSplitTunneling.qml" line="306"/>
         <source>Open sites file</source>
-        <translation>باز کردن فایل سایت‎ها</translation>
+        <translation>باز کردن فایل سایت‌ها</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsSplitTunneling.qml" line="233"/>
         <source>Add imported sites to existing ones</source>
-        <translation>اضافه کردن سایت‎های بارگذاری شده به سایت‎های موجود</translation>
+        <translation>اضافه کردن سایت‌های بارگذاری شده به سایت‌های موجود</translation>
     </message>
 </context>
 <context>
@@ -5568,7 +5587,7 @@ Only one can be active at a time: VPN or local proxy</source>
     <message>
         <location filename="../ui/qml/Pages2/PageSetupWizardCredentials.qml" line="204"/>
         <source>All data you enter will remain strictly confidential and will not be shared or disclosed to the Amnezia or any third parties</source>
-        <translation>تمام داده‎هایی که شما وارد می‎کنید به شدت محرمانه‎ است و با Amnezia یا هر شخص ثالث دیگری به اشتراک گذاشته نمی‎شود</translation>
+        <translation>تمام داده‌هایی که شما وارد می‌کنید به شدت محرمانه است و با Amnezia یا هر شخص ثالث دیگری به اشتراک گذاشته نمی‌شود</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSetupWizardCredentials.qml" line="131"/>
@@ -5593,7 +5612,7 @@ Only one can be active at a time: VPN or local proxy</source>
     <message>
         <location filename="../ui/qml/Pages2/PageSetupWizardCredentials.qml" line="24"/>
         <source>Ip address cannot be empty</source>
-        <translation>آدرس آی‎پی نمی‎تواند خالی باشد</translation>
+        <translation>آدرس آی‌پی نمی‌تواند خالی باشد</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSetupWizardCredentials.qml" line="27"/>
@@ -5603,12 +5622,12 @@ Only one can be active at a time: VPN or local proxy</source>
     <message>
         <location filename="../ui/qml/Pages2/PageSetupWizardCredentials.qml" line="31"/>
         <source>Login cannot be empty</source>
-        <translation>نام‎کاربری نمی‎تواند خالی باشد</translation>
+        <translation>نام‌کاربری نمی‌تواند خالی باشد</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSetupWizardCredentials.qml" line="36"/>
         <source>Password/private key cannot be empty</source>
-        <translation>پسورد یا کلید خصوصی نمی‎تواند خالی باشد</translation>
+        <translation>پسورد یا کلید خصوصی نمی‌تواند خالی باشد</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSetupWizardCredentials.qml" line="64"/>
@@ -5618,7 +5637,7 @@ Only one can be active at a time: VPN or local proxy</source>
     <message>
         <location filename="../ui/qml/Pages2/PageSetupWizardCredentials.qml" line="84"/>
         <source>Server IP address [:port]</source>
-        <translation>آدرس آی‎پی سرور (:پورت)</translation>
+        <translation>آدرس آی‌پی سرور (:پورت)</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSetupWizardCredentials.qml" line="85"/>
@@ -5665,12 +5684,12 @@ Only one can be active at a time: VPN or local proxy</source>
         <location filename="../ui/qml/Pages2/PageSetupWizardInstalling.qml" line="25"/>
         <location filename="../ui/qml/Pages2/PageSetupWizardInstalling.qml" line="69"/>
         <source>Usually it takes no more than 5 minutes</source>
-        <translation>معمولا بیش از 5 دقیقه طول نمی‎کشد</translation>
+        <translation>معمولا بیش از 5 دقیقه طول نمی‌کشد</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSetupWizardInstalling.qml" line="57"/>
         <source>The server has already been added to the application</source>
-        <translation>سرور در حال حاضر به نرم‎افزار اضافه شده است</translation>
+        <translation>سرور در حال حاضر به نرم‌افزار اضافه شده است</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSetupWizardInstalling.qml" line="63"/>
@@ -5680,12 +5699,12 @@ Only one can be active at a time: VPN or local proxy</source>
     <message>
         <location filename="../ui/qml/Pages2/PageSetupWizardInstalling.qml" line="64"/>
         <source>busy installing other software. Amnezia installation </source>
-        <translation>مشغول نصب نرم افزارهای دیگر نصب Amnezia </translation>
+        <translation>مشغول نصب نرم‌افزارهای دیگر نصب Amnezia </translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSetupWizardInstalling.qml" line="65"/>
         <source>will pause until the server finishes installing other software</source>
-        <translation>متوقف شده تا زمانی که سرور نصب نرم‎افزار دیگر را تمام کند</translation>
+        <translation>متوقف شده تا زمانی که سرور نصب نرم‌افزار دیگر را تمام کند</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSetupWizardInstalling.qml" line="103"/>
@@ -5792,7 +5811,7 @@ Only one can be active at a time: VPN or local proxy</source>
     <message>
         <location filename="../ui/qml/Pages2/PageSetupWizardProtocols.qml" line="53"/>
         <source>Choose the one with the highest priority for you. Later, you can install other protocols and additional services, such as DNS proxy and SFTP.</source>
-        <translation>پروتکلی که بیشترین اولویت را برای شما دارد انتخاب کنید. بعدا، میتوانید پروتکل‎ها و سرویس‎های اضافه مانند پروکسی DNS و SFTP را هم نصب کنید.</translation>
+        <translation>پروتکلی که بیشترین اولویت را برای شما دارد انتخاب کنید. بعدا، میتوانید پروتکل‌ها و سرویس‌های اضافه مانند پروکسی DNS و SFTP را هم نصب کنید.</translation>
     </message>
 </context>
 <context>
@@ -5877,7 +5896,7 @@ Only one can be active at a time: VPN or local proxy</source>
     <message>
         <location filename="../ui/qml/Pages2/PageShare.qml" line="35"/>
         <source>Config revoked</source>
-        <translation>تنظیمات ابطال‎شد</translation>
+        <translation>تنظیمات ابطال‌شد</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageShare.qml" line="51"/>
@@ -5917,7 +5936,7 @@ Only one can be active at a time: VPN or local proxy</source>
     <message>
         <location filename="../ui/qml/Pages2/PageShare.qml" line="102"/>
         <source>For the AmneziaVPN app</source>
-        <translation>برای نرم‎افزار AmneziaVPN</translation>
+        <translation>برای نرم‌افزار AmneziaVPN</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageShare.qml" line="103"/>
@@ -5952,13 +5971,13 @@ Only one can be active at a time: VPN or local proxy</source>
     <message>
         <location filename="../ui/qml/Pages2/PageShare.qml" line="193"/>
         <source>Use for your own devices, or share with those you trust to manage the server.</source>
-        <translation>برای دستگاه‎های خودتان استفاده کنید یا با آنهایی که برای مدیریت سرور به آن‎ها اعتماد دارید به اشتراک بگذارید.</translation>
+        <translation>برای دستگاه‌های خودتان استفاده کنید یا با آنهایی که برای مدیریت سرور به آن‌ها اعتماد دارید به اشتراک بگذارید.</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageShare.qml" line="203"/>
         <location filename="../ui/qml/Pages2/PageShare.qml" line="512"/>
         <source>Share</source>
-        <translation>اشتراک‎گذاری</translation>
+        <translation>اشتراک‌گذاری</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageShare.qml" line="252"/>
@@ -6052,7 +6071,7 @@ Only one can be active at a time: VPN or local proxy</source>
     <message>
         <location filename="../ui/qml/Pages2/PageShare.qml" line="144"/>
         <source>The user will no longer be able to connect to your server.</source>
-        <translation>کاربر دیگر نمی‎تواند به سرور وصل شود.</translation>
+        <translation>کاربر دیگر نمی‌تواند به سرور وصل شود.</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageShare.qml" line="145"/>
@@ -6070,7 +6089,7 @@ Only one can be active at a time: VPN or local proxy</source>
     <message>
         <location filename="../ui/qml/Pages2/PageShareConnection.qml" line="25"/>
         <source>Share</source>
-        <translation>اشتراک‎گذاری</translation>
+        <translation>اشتراک‌گذاری</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageShareConnection.qml" line="26"/>
@@ -6085,7 +6104,7 @@ Only one can be active at a time: VPN or local proxy</source>
     <message>
         <location filename="../ui/qml/Pages2/PageShareConnection.qml" line="125"/>
         <source>Copy config string</source>
-        <translation>کپی‎کردن متن تنظیمات</translation>
+        <translation>کپی‌کردن متن تنظیمات</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageShareConnection.qml" line="142"/>
@@ -6119,13 +6138,13 @@ Only one can be active at a time: VPN or local proxy</source>
         <location filename="../ui/qml/Pages2/PageShareFullAccess.qml" line="44"/>
         <source>We recommend that you use full access to the server only for your own additional devices.
 </source>
-        <translation>ما پیشنهاد میکنیم که ازحالت دسترسی کامل به سرور فقط برای دستگاه‎های دیگر خودتان استفاده کنید.
+        <translation>ما پیشنهاد میکنیم که ازحالت دسترسی کامل به سرور فقط برای دستگاه‌های دیگر خودتان استفاده کنید.
 </translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageShareFullAccess.qml" line="45"/>
         <source>If you share full access with other people, they can remove and add protocols and services to the server, which will cause the VPN to work incorrectly for all users. </source>
-        <translation>اگر دسترسی کامل را با دیگران به اشتراک بگذارید، آن‎ها می‎توانند پروتکل‎ها و سرویس‎ها را حذف یا اضافه کنند که باعث می‎شود که VPN دیگر برای سایر کاربران کار نکند. </translation>
+        <translation>اگر دسترسی کامل را با دیگران به اشتراک بگذارید، آن‌ها می‌توانند پروتکل‌ها و سرویس‌ها را حذف یا اضافه کنند که باعث می‌شود که VPN دیگر برای سایر کاربران کار نکند. </translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageShareFullAccess.qml" line="60"/>
@@ -6146,7 +6165,7 @@ Only one can be active at a time: VPN or local proxy</source>
     <message>
         <location filename="../ui/qml/Pages2/PageShareFullAccess.qml" line="113"/>
         <source>Share</source>
-        <translation>اشتراک‎گذاری</translation>
+        <translation>اشتراک‌گذاری</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageShareFullAccess.qml" line="121"/>
@@ -6156,6 +6175,10 @@ Only one can be active at a time: VPN or local proxy</source>
 </context>
 <context>
     <name>PageStart</name>
+    <message>
+        <source>Servers</source>
+        <translation>سرورها</translation>
+    </message>
     <message>
         <location filename="../ui/qml/Pages2/PageStart.qml" line="199"/>
         <source>Logging was disabled after 14 days, log files were deleted</source>
@@ -6179,7 +6202,7 @@ Only one can be active at a time: VPN or local proxy</source>
     <message>
         <location filename="../ui/qml/Pages2/PageStart.qml" line="338"/>
         <source>Share</source>
-        <translation>اشتراک‎گذاری</translation>
+        <translation>اشتراک‌گذاری</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageStart.qml" line="349"/>
@@ -6380,7 +6403,7 @@ Only one can be active at a time: VPN or local proxy</source>
     <message>
         <location filename="../core/utils/errorStrings.cpp" line="106"/>
         <source>The config does not contain any containers and credentials for connecting to the server</source>
-        <translation>تنظیمات شامل هیچ کانتینر یا اعتبارنامه‎ای برای اتصال به سرور نیست</translation>
+        <translation>تنظیمات شامل هیچ کانتینر یا اعتبارنامه‌ای برای اتصال به سرور نیست</translation>
     </message>
     <message>
         <location filename="../core/utils/errorStrings.cpp" line="118"/>
@@ -6816,7 +6839,7 @@ Only one can be active at a time: VPN or local proxy</source>
     <message>
         <location filename="../core/utils/containers/containerUtils.cpp" line="89"/>
         <source>OpenVPN is the most popular VPN protocol, with flexible configuration options. It uses its own security protocol with SSL/TLS for key exchange.</source>
-        <translation>پروتکل OpenVPN یکی از پروتکل‎های VPN محبوب می‎باشد با تنظیمات و پیکربندی‎های قابل تغییر. از پروتکل امنیتی داخلی خود با تبادل کلید SSL/TLS استفاده می‎کند.</translation>
+        <translation>پروتکل OpenVPN یکی از پروتکل‌های VPN محبوب می‌باشد با تنظیمات و پیکربندی‌های قابل تغییر. از پروتکل امنیتی داخلی خود با تبادل کلید SSL/TLS استفاده می‌کند.</translation>
     </message>
     <message>
         <location filename="../core/utils/containers/containerUtils.cpp" line="92"/>
@@ -6983,12 +7006,12 @@ Features:
     <message>
         <location filename="../core/utils/containers/containerUtils.cpp" line="111"/>
         <source>Deploy a WordPress site on the Tor network in two clicks.</source>
-        <translation>با دو کلیک یک سایت وردپرس در شبکه Tor راه‎اندازی کنید.</translation>
+        <translation>با دو کلیک یک سایت وردپرس در شبکه Tor راه‌اندازی کنید.</translation>
     </message>
     <message>
         <location filename="../core/utils/containers/containerUtils.cpp" line="113"/>
         <source>Replace the current DNS server with your own. This will increase your privacy level.</source>
-        <translation>سرور DNS را با مال خودتان جایگزین کنید. این کار سطح حریم خصوصی شما را افزایش می‎دهد.</translation>
+        <translation>سرور DNS را با مال خودتان جایگزین کنید. این کار سطح حریم خصوصی شما را افزایش می‌دهد.</translation>
     </message>
     <message>
         <location filename="../core/utils/containers/containerUtils.cpp" line="189"/>
@@ -7537,7 +7560,7 @@ For more detailed information, you can
     <message>
         <location filename="../core/protocols/vpnProtocol.cpp" line="152"/>
         <source>Preparing</source>
-        <translation>درحال آماده‎سازی</translation>
+        <translation>درحال آماده‌سازی</translation>
     </message>
     <message>
         <location filename="../core/protocols/vpnProtocol.cpp" line="153"/>

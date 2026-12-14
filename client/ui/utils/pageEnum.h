@@ -10,6 +10,7 @@ namespace PageLoader
     enum class PageEnum {
         PageStart = 0,
         PageHome,
+        PageServers,
         PageShare,
         PageDeinstalling,
         PageAbout,

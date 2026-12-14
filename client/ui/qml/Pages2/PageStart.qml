@@ -269,6 +269,17 @@ PageType {
         }
 
         TabBarButtonType {
+            id: serversTabButton
+
+            text: qsTr("Servers")
+            icon.source: "qrc:/images/controls/server.svg"
+
+            onClicked: {
+                tabBarStackView.goToTabBarPage(PageEnum.PageServers)
+            }
+        }
+
+        TabBarButtonType {
             id: shareTabButton
 
             Connections {

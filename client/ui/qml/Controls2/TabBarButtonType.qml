@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Controls.impl
+import QtQuick.Layouts
 
 import Style 1.0
 
@@ -11,8 +12,7 @@ TabButton {
 
     implicitWidth: 44
     implicitHeight: 44
-    width: 44
-    height: 44
+    Layout.fillWidth: true
 
     hoverEnabled: true
 
