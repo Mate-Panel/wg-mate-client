@@ -4,7 +4,7 @@
         <file>../fonts/vazirmatn_vf.ttf</file>
     </qresource>
     <qresource prefix="/images">
-        <file>amneziaLogo.svg</file>
+        <file>matelinkMark.svg</file>
         <file>AmneziaVPN.png</file>
         <file>controls/alert-circle.svg</file>
         <file>controls/alert-triangle.svg</file>

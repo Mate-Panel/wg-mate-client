@@ -1,0 +1,295 @@
+#include "panelSubscriptionController.h"
+
+#include <QDateTime>
+#include <QJsonDocument>
+#include <QNetworkReply>
+#include <QNetworkRequest>
+#include <QUrlQuery>
+
+#include "core/controllers/selfhosted/importController.h"
+#include "core/repositories/secureAppSettingsRepository.h"
+#include "core/repositories/secureServersRepository.h"
+#include "core/utils/constants/configKeys.h"
+#include "core/utils/serverConfigUtils.h"
+#include "version.h"
+
+using namespace amnezia;
+
+namespace
+{
+    constexpr int refreshIntervalMsecs = 15 * 60 * 1000;
+    constexpr int requestTimeoutMsecs = 15000;
+
+    QString apiBase(const QUrl &baseUrl, const QString &token)
+    {
+        return baseUrl.toString(QUrl::StripTrailingSlash) + QStringLiteral("/api/sub/")
+                + QString::fromUtf8(QUrl::toPercentEncoding(token));
+    }
+}
+
+PanelSubscriptionController::PanelSubscriptionController(SecureServersRepository *serversRepository,
+                                                         SecureAppSettingsRepository *appSettingsRepository,
+                                                         ImportController *importController, QObject *parent)
+    : QObject(parent),
+      m_serversRepository(serversRepository),
+      m_appSettingsRepository(appSettingsRepository),
+      m_importController(importController)
+{
+    connect(&m_refreshTimer, &QTimer::timeout, this, &PanelSubscriptionController::refreshAll);
+    m_refreshTimer.start(refreshIntervalMsecs);
+    QTimer::singleShot(3000, this, &PanelSubscriptionController::refreshAll);
+
+    connect(m_serversRepository, &SecureServersRepository::serverRemoved, this, [this](const QString &serverId) {
+        if (m_syncing) {
+            return;
+        }
+        QJsonArray records = m_appSettingsRepository->panelSubscriptions();
+        for (int i = 0; i < records.size(); ++i) {
+            QJsonObject record = records.at(i).toObject();
+            QJsonObject servers = record.value(QStringLiteral("servers")).toObject();
+            for (auto it = servers.begin(); it != servers.end(); ++it) {
+                if (it.value().toString() != serverId) {
+                    continue;
+                }
+                QJsonArray hidden = record.value(QStringLiteral("hidden")).toArray();
+                hidden.append(it.key());
+                servers.erase(it);
+                record.insert(QStringLiteral("servers"), servers);
+                record.insert(QStringLiteral("hidden"), hidden);
+                records.replace(i, record);
+                m_appSettingsRepository->setPanelSubscriptions(records);
+                return;
+            }
+        }
+    });
+}
+
+bool PanelSubscriptionController::parseLink(const QString &link, QUrl &baseUrl, QString &token)
+{
+    QString text = link.trimmed();
+    if (text.startsWith(QStringLiteral("matelink://"), Qt::CaseInsensitive)) {
+        text = QUrlQuery(QUrl(text)).queryItemValue(QStringLiteral("url"), QUrl::FullyDecoded);
+    }
+
+    const QUrl url(text);
+    if (!url.isValid() || url.host().isEmpty()
+        || (url.scheme() != QLatin1String("https") && url.scheme() != QLatin1String("http"))) {
+        return false;
+    }
+
+    const QStringList parts = url.path().split(QLatin1Char('/'), Qt::SkipEmptyParts);
+    const int subIndex = parts.indexOf(QStringLiteral("sub"));
+    if (subIndex < 0 || subIndex + 1 >= parts.size() || parts.at(subIndex + 1) == QLatin1String("settings")) {
+        return false;
+    }
+
+    QStringList prefix = parts.mid(0, subIndex);
+    if (!prefix.isEmpty() && prefix.last() == QLatin1String("api")) {
+        prefix.removeLast();
+    }
+
+    token = parts.at(subIndex + 1);
+    baseUrl = url.adjusted(QUrl::RemovePath | QUrl::RemoveQuery | QUrl::RemoveFragment | QUrl::RemoveUserInfo);
+    if (!prefix.isEmpty()) {
+        baseUrl.setPath(QLatin1Char('/') + prefix.join(QLatin1Char('/')));
+    }
+    return !token.isEmpty();
+}
+
+void PanelSubscriptionController::fetchAccount(const QString &link)
+{
+    QUrl baseUrl;
+    QString token;
+    if (!parseLink(link, baseUrl, token)) {
+        emit accountFetchFailed(tr("This is not a valid subscription link."));
+        return;
+    }
+
+    requestAccount(
+            baseUrl, token, [this](const PanelAccount &account) { emit accountFetched(account); },
+            [this](const QString &message) { emit accountFetchFailed(message); });
+}
+
+void PanelSubscriptionController::requestAccount(const QUrl &baseUrl, const QString &token,
+                                                 const std::function<void(const PanelAccount &)> &onSuccess,
+                                                 const std::function<void(const QString &)> &onFailure)
+{
+    const QString base = apiBase(baseUrl, token);
+
+    getJson(QUrl(base), [=](int status, const QJsonObject &userJson) {
+        if (status == 0) {
+            onFailure(tr("Could not reach the panel. Check your internet connection and the link."));
+            return;
+        }
+        if (status == 404) {
+            onFailure(tr("This subscription was not found. Check the link."));
+            return;
+        }
+        if (status == 403) {
+            onFailure(tr("This subscription has expired or run out of data."));
+            return;
+        }
+        if (status != 200) {
+            onFailure(tr("The panel returned an unexpected response."));
+            return;
+        }
+
+        const QJsonObject user = userJson.value(QStringLiteral("data")).toObject();
+        PanelAccount account;
+        account.baseUrl = baseUrl;
+        account.token = token;
+        account.username = user.value(QStringLiteral("username")).toString();
+        account.status = user.value(QStringLiteral("status")).toString();
+        account.usedBytes = user.value(QStringLiteral("usedBytes")).toVariant().toLongLong();
+        const QJsonValue quota = user.value(QStringLiteral("quotaBytes"));
+        account.quotaBytes = quota.isNull() || quota.isUndefined() ? -1 : quota.toVariant().toLongLong();
+        account.expiresAt = user.value(QStringLiteral("expiresAt")).toString();
+
+        getJson(QUrl(base + QStringLiteral("/subscription?format=json")), [=](int subStatus, const QJsonObject &subJson) mutable {
+            if (subStatus == 403) {
+                onFailure(tr("This subscription has expired or run out of data."));
+                return;
+            }
+            if (subStatus != 200) {
+                onFailure(tr("Could not load the connection settings from the panel."));
+                return;
+            }
+            account.configs = subJson.value(QStringLiteral("data")).toObject().value(QStringLiteral("configs")).toArray();
+
+            QUrl settingsUrl(baseUrl.toString(QUrl::StripTrailingSlash) + QStringLiteral("/api/sub/settings"));
+            QUrlQuery query;
+            query.addQueryItem(QStringLiteral("token"), token);
+            settingsUrl.setQuery(query);
+
+            getJson(settingsUrl, [=](int settingsStatus, const QJsonObject &settingsJson) mutable {
+                if (settingsStatus == 200) {
+                    const QJsonObject settings = settingsJson.value(QStringLiteral("data")).toObject();
+                    account.brandName = settings.value(QStringLiteral("brandName")).toString().trimmed();
+                    account.supportUrl = settings.value(QStringLiteral("supportUrl")).toString().trimmed();
+                }
+                if (account.brandName.isEmpty()) {
+                    account.brandName = baseUrl.host();
+                }
+                onSuccess(account);
+            });
+        });
+    });
+}
+
+void PanelSubscriptionController::getJson(const QUrl &url, const std::function<void(int, const QJsonObject &)> &onDone)
+{
+    QNetworkRequest request(url);
+    request.setTransferTimeout(requestTimeoutMsecs);
+    request.setHeader(QNetworkRequest::UserAgentHeader, QStringLiteral("Matelink/%1").arg(QStringLiteral(APP_VERSION)));
+
+    QNetworkReply *reply = m_network.get(request);
+    connect(reply, &QNetworkReply::finished, this, [reply, onDone]() {
+        reply->deleteLater();
+        const int status = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
+        onDone(status, QJsonDocument::fromJson(reply->readAll()).object());
+    });
+}
+
+int PanelSubscriptionController::saveAccount(const PanelAccount &account)
+{
+    QJsonObject record = findRecord(account.baseUrl, account.token);
+    QJsonObject previousServers = record.value(QStringLiteral("servers")).toObject();
+    const QJsonArray hidden = record.value(QStringLiteral("hidden")).toArray();
+    QJsonObject currentServers;
+    int savedCount = 0;
+
+    m_syncing = true;
+    for (const QJsonValue &value : account.configs) {
+        const QJsonObject panelConfig = value.toObject();
+        const QString configText = panelConfig.value(QStringLiteral("config")).toString();
+        const QString key = panelConfig.value(QStringLiteral("serverId")).toString() + QLatin1Char('|')
+                + panelConfig.value(QStringLiteral("protocol")).toString();
+        if (configText.isEmpty() || hidden.contains(key)) {
+            continue;
+        }
+
+        const ImportController::ImportResult result =
+                m_importController->extractConfigFromData(configText, panelConfig.value(QStringLiteral("filename")).toString());
+        if (result.errorCode != ErrorCode::NoError || result.config.isEmpty()) {
+            continue;
+        }
+
+        QJsonObject serverJson = result.config;
+        const QString remark = panelConfig.value(QStringLiteral("remark")).toString().trimmed();
+        const QString protocol = panelConfig.value(QStringLiteral("protocol")).toString();
+        const QString protocolName = protocol == QLatin1String("openvpn")     ? QStringLiteral("OpenVPN")
+                : protocol == QLatin1String("amneziawg")                       ? QStringLiteral("AmneziaWG")
+                                                                               : QStringLiteral("WireGuard");
+        serverJson[configKey::description] = (remark.isEmpty() ? account.brandName : remark) + QStringLiteral(" · ") + protocolName;
+        const serverConfigUtils::ConfigType kind = serverConfigUtils::configTypeFromJson(serverJson);
+
+        const QString existingId = previousServers.value(key).toString();
+        if (!existingId.isEmpty() && m_serversRepository->indexOfServerId(existingId) >= 0) {
+            m_serversRepository->editServer(existingId, serverJson, kind);
+            currentServers.insert(key, existingId);
+            previousServers.remove(key);
+        } else {
+            currentServers.insert(key, m_serversRepository->addServer(QString(), serverJson, kind));
+        }
+        ++savedCount;
+    }
+
+    for (auto it = previousServers.begin(); it != previousServers.end(); ++it) {
+        m_serversRepository->removeServer(it.value().toString());
+    }
+    m_syncing = false;
+
+    record.insert(QStringLiteral("baseUrl"), account.baseUrl.toString(QUrl::StripTrailingSlash));
+    record.insert(QStringLiteral("token"), account.token);
+    record.insert(QStringLiteral("brandName"), account.brandName);
+    record.insert(QStringLiteral("supportUrl"), account.supportUrl);
+    record.insert(QStringLiteral("username"), account.username);
+    record.insert(QStringLiteral("status"), account.status);
+    record.insert(QStringLiteral("usedBytes"), static_cast<double>(account.usedBytes));
+    record.insert(QStringLiteral("quotaBytes"), static_cast<double>(account.quotaBytes));
+    record.insert(QStringLiteral("expiresAt"), account.expiresAt);
+    record.insert(QStringLiteral("servers"), currentServers);
+    record.insert(QStringLiteral("syncedAt"), QDateTime::currentDateTimeUtc().toString(Qt::ISODate));
+    storeRecord(record);
+
+    return savedCount;
+}
+
+void PanelSubscriptionController::refreshAll()
+{
+    const QJsonArray records = m_appSettingsRepository->panelSubscriptions();
+    for (const QJsonValue &value : records) {
+        const QJsonObject record = value.toObject();
+        requestAccount(
+                QUrl(record.value(QStringLiteral("baseUrl")).toString()), record.value(QStringLiteral("token")).toString(),
+                [this](const PanelAccount &account) { saveAccount(account); }, [](const QString &) {});
+    }
+}
+
+QJsonObject PanelSubscriptionController::findRecord(const QUrl &baseUrl, const QString &token) const
+{
+    const QString base = baseUrl.toString(QUrl::StripTrailingSlash);
+    for (const QJsonValue &value : m_appSettingsRepository->panelSubscriptions()) {
+        const QJsonObject record = value.toObject();
+        if (record.value(QStringLiteral("baseUrl")).toString() == base && record.value(QStringLiteral("token")).toString() == token) {
+            return record;
+        }
+    }
+    return {};
+}
+
+void PanelSubscriptionController::storeRecord(const QJsonObject &record)
+{
+    QJsonArray records = m_appSettingsRepository->panelSubscriptions();
+    for (int i = 0; i < records.size(); ++i) {
+        const QJsonObject existing = records.at(i).toObject();
+        if (existing.value(QStringLiteral("baseUrl")) == record.value(QStringLiteral("baseUrl"))
+            && existing.value(QStringLiteral("token")) == record.value(QStringLiteral("token"))) {
+            records.replace(i, record);
+            m_appSettingsRepository->setPanelSubscriptions(records);
+            return;
+        }
+    }
+    records.append(record);
+    m_appSettingsRepository->setPanelSubscriptions(records);
+}

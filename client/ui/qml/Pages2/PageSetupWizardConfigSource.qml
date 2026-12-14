@@ -75,7 +75,7 @@ PageType {
 
                     Layout.fillWidth: true
 
-                    headerText: qsTr("Insert key")
+                    headerText: qsTr("Insert key or subscription link")
                     buttonText: textField.text === "" ? qsTr("Insert") : ""
                     trailingIconSource: textField.text === "" ? "" : "qrc:/images/controls/close.svg"
 
@@ -100,6 +100,11 @@ PageType {
                     text: qsTr("Continue")
 
                     onClicked: {
+                        if (PanelLoginController.isPanelLink(textKey.textField.text)) {
+                            PanelLoginController.fetch(textKey.textField.text)
+                            PageController.goToPage(PageEnum.PageSetupWizardPanelLogin)
+                            return
+                        }
                         if (ImportController.extractConfigFromData(textKey.textField.text)) {
                             PageController.goToPage(PageEnum.PageSetupWizardViewConfig)
                         }

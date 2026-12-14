@@ -1,0 +1,65 @@
+#ifndef PANELSUBSCRIPTIONCONTROLLER_H
+#define PANELSUBSCRIPTIONCONTROLLER_H
+
+#include <functional>
+
+#include <QJsonArray>
+#include <QJsonObject>
+#include <QNetworkAccessManager>
+#include <QObject>
+#include <QTimer>
+#include <QUrl>
+
+class SecureServersRepository;
+class SecureAppSettingsRepository;
+class ImportController;
+
+struct PanelAccount
+{
+    QUrl baseUrl;
+    QString token;
+    QString brandName;
+    QString supportUrl;
+    QString username;
+    QString status;
+    qint64 usedBytes = 0;
+    qint64 quotaBytes = -1;
+    QString expiresAt;
+    QJsonArray configs;
+};
+
+class PanelSubscriptionController : public QObject
+{
+    Q_OBJECT
+
+public:
+    PanelSubscriptionController(SecureServersRepository *serversRepository, SecureAppSettingsRepository *appSettingsRepository,
+                                ImportController *importController, QObject *parent = nullptr);
+
+    static bool parseLink(const QString &link, QUrl &baseUrl, QString &token);
+
+    void fetchAccount(const QString &link);
+    int saveAccount(const PanelAccount &account);
+    void refreshAll();
+
+signals:
+    void accountFetched(const PanelAccount &account);
+    void accountFetchFailed(const QString &message);
+
+private:
+    void requestAccount(const QUrl &baseUrl, const QString &token,
+                        const std::function<void(const PanelAccount &)> &onSuccess,
+                        const std::function<void(const QString &)> &onFailure);
+    void getJson(const QUrl &url, const std::function<void(int, const QJsonObject &)> &onDone);
+    QJsonObject findRecord(const QUrl &baseUrl, const QString &token) const;
+    void storeRecord(const QJsonObject &record);
+
+    SecureServersRepository *m_serversRepository;
+    SecureAppSettingsRepository *m_appSettingsRepository;
+    ImportController *m_importController;
+    QNetworkAccessManager m_network;
+    QTimer m_refreshTimer;
+    bool m_syncing = false;
+};
+
+#endif // PANELSUBSCRIPTIONCONTROLLER_H

@@ -403,3 +403,12 @@ void SecureAppSettingsRepository::setXraySavedConfigs(const QByteArray &data)
     setValue("Xray/savedConfigs", data);
 }
 
+QJsonArray SecureAppSettingsRepository::panelSubscriptions() const
+{
+    return QJsonDocument::fromJson(value("Conf/panelSubscriptions").toByteArray()).array();
+}
+
+void SecureAppSettingsRepository::setPanelSubscriptions(const QJsonArray &subscriptions)
+{
+    setValue("Conf/panelSubscriptions", QJsonDocument(subscriptions).toJson(QJsonDocument::Compact));
+}

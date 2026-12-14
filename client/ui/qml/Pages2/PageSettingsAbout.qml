@@ -35,6 +35,16 @@ PageType {
                 Layout.fillWidth: true
             }
 
+            Image {
+                Layout.alignment: Qt.AlignHCenter
+                Layout.preferredWidth: 112
+                Layout.preferredHeight: 112
+
+                source: "qrc:/images/matelinkMark.svg"
+                sourceSize: Qt.size(112 * Screen.devicePixelRatio, 112 * Screen.devicePixelRatio)
+                fillMode: Image.PreserveAspectFit
+            }
+
             H1TextType {
                 Layout.fillWidth: true
                 Layout.leftMargin: 16

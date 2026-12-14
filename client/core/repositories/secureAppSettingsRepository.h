@@ -1,6 +1,7 @@
 #ifndef SECUREAPPSETTINGSREPOSITORY_H
 #define SECUREAPPSETTINGSREPOSITORY_H
 
+#include <QJsonArray>
 #include <QObject>
 #include <QLocale>
 #include <QString>
@@ -26,6 +27,9 @@ public:
 
     QLocale getAppLanguage() const;
     void setAppLanguage(QLocale locale);
+
+    QJsonArray panelSubscriptions() const;
+    void setPanelSubscriptions(const QJsonArray &subscriptions);
 
     bool useAmneziaDns() const;
     void setUseAmneziaDns(bool enabled);

@@ -48,6 +48,7 @@ namespace PageLoader
         PageSetupWizardProtocolSettings,
         PageSetupWizardInstalling,
         PageSetupWizardConfigSource,
+        PageSetupWizardPanelLogin,
         PageSetupWizardTextKey,
         PageSetupWizardViewConfig,
         PageSetupWizardQrReader,

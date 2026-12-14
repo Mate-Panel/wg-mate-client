@@ -2,6 +2,109 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="fa_IR">
 <context>
+    <name>PanelSubscriptionController</name>
+    <message>
+        <source>This is not a valid subscription link.</source>
+        <translation>این لینک اشتراک معتبر نیست.</translation>
+    </message>
+    <message>
+        <source>Could not reach the panel. Check your internet connection and the link.</source>
+        <translation>دسترسی به پنل ممکن نشد. اتصال اینترنت و لینک را بررسی کنید.</translation>
+    </message>
+    <message>
+        <source>This subscription was not found. Check the link.</source>
+        <translation>این اشتراک پیدا نشد. لینک را بررسی کنید.</translation>
+    </message>
+    <message>
+        <source>This subscription has expired or run out of data.</source>
+        <translation>این اشتراک منقضی شده یا حجم آن تمام شده است.</translation>
+    </message>
+    <message>
+        <source>The panel returned an unexpected response.</source>
+        <translation>پاسخ پنل نامعتبر بود.</translation>
+    </message>
+    <message>
+        <source>Could not load the connection settings from the panel.</source>
+        <translation>دریافت تنظیمات اتصال از پنل ممکن نشد.</translation>
+    </message>
+</context>
+<context>
+    <name>PanelLoginUiController</name>
+    <message>
+        <source>%1 used · unlimited</source>
+        <translation>%1 مصرف شده · نامحدود</translation>
+    </message>
+    <message>
+        <source>%1 of %2 used</source>
+        <translation>%1 از %2 مصرف شده</translation>
+    </message>
+    <message>
+        <source>No expiry date</source>
+        <translation>بدون تاریخ انقضا</translation>
+    </message>
+    <message>
+        <source>This subscription has no supported connections.</source>
+        <translation>این اشتراک هیچ اتصال قابل‌استفاده‌ای ندارد.</translation>
+    </message>
+</context>
+<context>
+    <name>PageSetupWizardPanelLogin</name>
+    <message>
+        <source>Subscription added</source>
+        <translation>اشتراک اضافه شد</translation>
+    </message>
+    <message>
+        <source>Sign in with subscription</source>
+        <translation>ورود با اشتراک</translation>
+    </message>
+    <message>
+        <source>Paste the subscription link you received from your provider</source>
+        <translation>لینک اشتراکی را که از فروشنده گرفته‌اید وارد کنید</translation>
+    </message>
+    <message>
+        <source>Subscription link</source>
+        <translation>لینک اشتراک</translation>
+    </message>
+    <message>
+        <source>Insert</source>
+        <translation>درج</translation>
+    </message>
+    <message>
+        <source>Continue</source>
+        <translation>ادامه</translation>
+    </message>
+    <message>
+        <source>Provider</source>
+        <translation>فروشنده</translation>
+    </message>
+    <message>
+        <source>Account</source>
+        <translation>حساب کاربری</translation>
+    </message>
+    <message>
+        <source>Data usage</source>
+        <translation>مصرف حجم</translation>
+    </message>
+    <message>
+        <source>Expires</source>
+        <translation>تاریخ انقضا</translation>
+    </message>
+    <message>
+        <source>Available servers</source>
+        <translation>سرورهای موجود</translation>
+    </message>
+    <message>
+        <source>Add subscription</source>
+        <translation>افزودن اشتراک</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n connection(s)</source>
+        <translation>
+            <numerusform>%n اتصال</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>PageServers</name>
     <message>
         <source>Servers</source>
@@ -5353,6 +5456,10 @@ Only one can be active at a time: VPN or local proxy</source>
 </context>
 <context>
     <name>PageSetupWizardConfigSource</name>
+    <message>
+        <source>Insert key or subscription link</source>
+        <translation>درج کلید یا لینک اشتراک</translation>
+    </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSetupWizardConfigSource.qml" line="52"/>
         <source>Connection</source>

@@ -26,15 +26,27 @@ PageType {
         anchors.topMargin: 16 + PageController.safeAreaTopMargin
         anchors.bottomMargin: 96 + PageController.safeAreaBottomMargin
 
-        Image {
+        ColumnLayout {
             anchors.centerIn: parent
 
-            width: 153
-            height: 131
+            spacing: 8
 
-            source: "qrc:/images/amneziaLogo.svg"
-            sourceSize: Qt.size(153 * Screen.devicePixelRatio, 131 * Screen.devicePixelRatio)
-            fillMode: Image.PreserveAspectFit
+            Image {
+                Layout.alignment: Qt.AlignHCenter
+                Layout.preferredWidth: 160
+                Layout.preferredHeight: 160
+
+                source: "qrc:/images/matelinkMark.svg"
+                sourceSize: Qt.size(160 * Screen.devicePixelRatio, 160 * Screen.devicePixelRatio)
+                fillMode: Image.PreserveAspectFit
+            }
+
+            H1TextType {
+                Layout.alignment: Qt.AlignHCenter
+
+                horizontalAlignment: Text.AlignHCenter
+                text: Qt.application.name
+            }
         }
     }
 
