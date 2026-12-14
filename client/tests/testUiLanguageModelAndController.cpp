@@ -54,7 +54,7 @@ private slots:
         QSignalSpy updateTranslationsSpy(m_coreController->m_languageUiController, &LanguageUiController::updateTranslations);
         QSignalSpy translationsUpdatedSpy(m_coreController->m_languageUiController, &LanguageUiController::translationsUpdated);
 
-        m_coreController->m_languageUiController->changeLanguage(LanguageSettings::AvailableLanguageEnum::China_cn);
+        m_coreController->m_languageUiController->changeLanguage(LanguageSettings::AvailableLanguageEnum::Persian);
         QVERIFY2(updateTranslationsSpy.count() == 1, "updateTranslations signal should be emitted");
         QVERIFY2(translationsUpdatedSpy.count() == 1, "translationsUpdated signal should be emitted");
 
@@ -63,24 +63,10 @@ private slots:
         QVERIFY2(translationsUpdatedSpy.count() == 2, "translationsUpdated signal should be emitted");
     }
 
-    void testUrl()
-    {
-        m_coreController->m_languageUiController->changeLanguage(LanguageSettings::AvailableLanguageEnum::Russian);
-        QString siteRU = m_coreController->m_languageUiController->getCurrentSiteUrl("test_path");
-        QString docsRU = m_coreController->m_languageUiController->getCurrentDocsUrl("test_path");
-
-        m_coreController->m_languageUiController->changeLanguage(LanguageSettings::AvailableLanguageEnum::English);
-        QString siteEN = m_coreController->m_languageUiController->getCurrentSiteUrl("test_path");
-        QString docsEN = m_coreController->m_languageUiController->getCurrentDocsUrl("test_path");
-
-        QVERIFY2(siteRU != siteEN, "site url's should not be same");
-        QVERIFY2(docsRU != docsEN, "docs url's should not be same");
-    }
-
     void testLineHeight()
     {
-        m_coreController->m_languageUiController->changeLanguage(LanguageSettings::AvailableLanguageEnum::Burmese);
-        QVERIFY2(m_coreController->m_languageUiController->getLineHeightAppend() == 10, "line height should be 10");
+        m_coreController->m_languageUiController->changeLanguage(LanguageSettings::AvailableLanguageEnum::Persian);
+        QVERIFY2(m_coreController->m_languageUiController->getLineHeightAppend() == 4, "line height should be 4");
 
         m_coreController->m_languageUiController->changeLanguage(LanguageSettings::AvailableLanguageEnum::English);
         QVERIFY2(m_coreController->m_languageUiController->getLineHeightAppend() == 0, "line height should be 0");

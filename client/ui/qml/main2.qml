@@ -52,6 +52,11 @@ Window  {
 
     color: AmneziaStyle.color.bgBase
 
+    Component.onCompleted: {
+        root.contentItem.LayoutMirroring.enabled = Qt.binding(function() { return Qt.application.layoutDirection === Qt.RightToLeft })
+        root.contentItem.LayoutMirroring.childrenInherit = true
+    }
+
     onClosing: function(close) {
         close.accepted = false
         PageController.closeWindow()

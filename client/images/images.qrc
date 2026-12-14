@@ -1,6 +1,7 @@
 <RCC>
     <qresource prefix="/">
         <file>../fonts/pt-root-ui_vf.ttf</file>
+        <file>../fonts/vazirmatn_vf.ttf</file>
     </qresource>
     <qresource prefix="/images">
         <file>amneziaLogo.svg</file>

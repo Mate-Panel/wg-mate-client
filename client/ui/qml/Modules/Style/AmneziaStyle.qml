@@ -3,6 +3,8 @@ pragma Singleton
 import QtQuick
 
 QtObject {
+    readonly property string fontFamily: Qt.application.layoutDirection === Qt.RightToLeft ? "Vazirmatn" : "PT Root UI VF"
+
     property QtObject color: QtObject {
         readonly property color transparent: 'transparent'
 

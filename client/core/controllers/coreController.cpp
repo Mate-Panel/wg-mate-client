@@ -2,6 +2,7 @@
 
 #include <QCoreApplication>
 #include <QDirIterator>
+#include <QGuiApplication>
 #include <QTranslator>
 #include <QTimer>
 
@@ -302,6 +303,8 @@ void CoreController::updateTranslator(const QLocale &locale)
             QCoreApplication::installTranslator(m_translator);
         }
     }
+
+    QGuiApplication::setLayoutDirection(locale.language() == QLocale::Persian ? Qt::RightToLeft : Qt::LeftToRight);
 
     if (m_engine) {
         m_engine->retranslate();

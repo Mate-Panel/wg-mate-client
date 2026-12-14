@@ -258,6 +258,7 @@ void AmneziaApplication::loadFonts()
     QQuickStyle::setStyle("Basic");
 
     QFontDatabase::addApplicationFont(QStringLiteral(APP_UI_FONT_RESOURCE));
+    QFontDatabase::addApplicationFont(QStringLiteral(":/fonts/vazirmatn_vf.ttf"));
 }
 
 bool AmneziaApplication::parseCommands()

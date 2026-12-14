@@ -21,19 +21,7 @@ int LanguageUiController::getCurrentLanguageIndex() const
     auto locale = m_settingsController->getAppLanguage();
     switch (locale.language()) {
     case QLocale::English: return static_cast<int>(LanguageSettings::AvailableLanguageEnum::English); break;
-    case QLocale::Russian: return static_cast<int>(LanguageSettings::AvailableLanguageEnum::Russian); break;
-    case QLocale::Chinese: return static_cast<int>(LanguageSettings::AvailableLanguageEnum::China_cn); break;
-    case QLocale::Ukrainian: return static_cast<int>(LanguageSettings::AvailableLanguageEnum::Ukrainian); break;
     case QLocale::Persian: return static_cast<int>(LanguageSettings::AvailableLanguageEnum::Persian); break;
-    case QLocale::Arabic: return static_cast<int>(LanguageSettings::AvailableLanguageEnum::Arabic); break;
-    case QLocale::Burmese: return static_cast<int>(LanguageSettings::AvailableLanguageEnum::Burmese); break;
-    case QLocale::Urdu: return static_cast<int>(LanguageSettings::AvailableLanguageEnum::Urdu); break;
-    case QLocale::Hindi: return static_cast<int>(LanguageSettings::AvailableLanguageEnum::Hindi); break;
-    case QLocale::Korean: return static_cast<int>(LanguageSettings::AvailableLanguageEnum::Korean); break;
-    case QLocale::Spanish: return static_cast<int>(LanguageSettings::AvailableLanguageEnum::Spanish); break;
-    case QLocale::French: return static_cast<int>(LanguageSettings::AvailableLanguageEnum::French); break;
-    case QLocale::Thai: return static_cast<int>(LanguageSettings::AvailableLanguageEnum::Thai); break;
-    case QLocale::Indonesian: return static_cast<int>(LanguageSettings::AvailableLanguageEnum::Indonesian); break;
     default: return static_cast<int>(LanguageSettings::AvailableLanguageEnum::English); break;
     }
 }
@@ -42,7 +30,7 @@ int LanguageUiController::getLineHeightAppend() const
 {
     auto locale = m_settingsController->getAppLanguage();
     switch (locale.language()) {
-    case QLocale::Burmese: return 10; break;
+    case QLocale::Persian: return 4; break;
     default: return 0; break;
     }
 }
@@ -57,20 +45,8 @@ LanguageSettings::AvailableLanguageEnum LanguageUiController::getSystemLanguageE
 {
     QLocale locale = QLocale::system();
     switch (locale.language()) {
-    case QLocale::Russian: return LanguageSettings::AvailableLanguageEnum::Russian;
-    case QLocale::Chinese: return LanguageSettings::AvailableLanguageEnum::China_cn;
-    case QLocale::Ukrainian: return LanguageSettings::AvailableLanguageEnum::Ukrainian;
     case QLocale::Persian: return LanguageSettings::AvailableLanguageEnum::Persian;
-    case QLocale::Arabic: return LanguageSettings::AvailableLanguageEnum::Arabic;
-    case QLocale::Burmese: return LanguageSettings::AvailableLanguageEnum::Burmese;
-    case QLocale::Urdu: return LanguageSettings::AvailableLanguageEnum::Urdu;
-    case QLocale::Hindi: return LanguageSettings::AvailableLanguageEnum::Hindi;
-    case QLocale::Korean: return LanguageSettings::AvailableLanguageEnum::Korean;
     case QLocale::English: return LanguageSettings::AvailableLanguageEnum::English;
-    case QLocale::Spanish: return LanguageSettings::AvailableLanguageEnum::Spanish;
-    case QLocale::French: return LanguageSettings::AvailableLanguageEnum::French;
-    case QLocale::Thai: return LanguageSettings::AvailableLanguageEnum::Thai;
-    case QLocale::Indonesian: return LanguageSettings::AvailableLanguageEnum::Indonesian;
     default: return LanguageSettings::AvailableLanguageEnum::English;
     }
 }
@@ -109,19 +85,7 @@ QString LanguageUiController::getLocalLanguageName(const LanguageSettings::Avail
     QString strLanguage("");
     switch (language) {
     case LanguageSettings::AvailableLanguageEnum::English: strLanguage = "English"; break;
-    case LanguageSettings::AvailableLanguageEnum::Russian: strLanguage = "Русский"; break;
-    case LanguageSettings::AvailableLanguageEnum::Ukrainian: strLanguage = "Українська"; break;
-    case LanguageSettings::AvailableLanguageEnum::China_cn: strLanguage = "\347\256\200\344\275\223\344\270\255\346\226\207"; break;
     case LanguageSettings::AvailableLanguageEnum::Persian: strLanguage = "فارسی"; break;
-    case LanguageSettings::AvailableLanguageEnum::Arabic: strLanguage = "العربية"; break;
-    case LanguageSettings::AvailableLanguageEnum::Burmese: strLanguage = "မြန်မာဘာသာ"; break;
-    case LanguageSettings::AvailableLanguageEnum::Urdu: strLanguage = "اُرْدُوْ"; break;
-    case LanguageSettings::AvailableLanguageEnum::Hindi: strLanguage = "हिन्दी"; break;
-    case LanguageSettings::AvailableLanguageEnum::Korean: strLanguage = "한국어"; break;
-    case LanguageSettings::AvailableLanguageEnum::Spanish: strLanguage = "Español"; break;
-    case LanguageSettings::AvailableLanguageEnum::French: strLanguage = "Français"; break;
-    case LanguageSettings::AvailableLanguageEnum::Thai: strLanguage = "ไทย"; break;
-    case LanguageSettings::AvailableLanguageEnum::Indonesian: strLanguage = "Bahasa Indonesia"; break;
     default: break;
     }
 
@@ -132,19 +96,7 @@ QLocale LanguageUiController::languageEnumToLocale(const LanguageSettings::Avail
 {
     switch (language) {
     case LanguageSettings::AvailableLanguageEnum::English: return QLocale::English;
-    case LanguageSettings::AvailableLanguageEnum::Russian: return QLocale::Russian;
-    case LanguageSettings::AvailableLanguageEnum::China_cn: return QLocale::Chinese;
-    case LanguageSettings::AvailableLanguageEnum::Ukrainian: return QLocale::Ukrainian;
     case LanguageSettings::AvailableLanguageEnum::Persian: return QLocale::Persian;
-    case LanguageSettings::AvailableLanguageEnum::Arabic: return QLocale::Arabic;
-    case LanguageSettings::AvailableLanguageEnum::Burmese: return QLocale::Burmese;
-    case LanguageSettings::AvailableLanguageEnum::Urdu: return QLocale::Urdu;
-    case LanguageSettings::AvailableLanguageEnum::Hindi: return QLocale::Hindi;
-    case LanguageSettings::AvailableLanguageEnum::Korean: return QLocale::Korean;
-    case LanguageSettings::AvailableLanguageEnum::Spanish: return QLocale::Spanish;
-    case LanguageSettings::AvailableLanguageEnum::French: return QLocale::French;
-    case LanguageSettings::AvailableLanguageEnum::Thai: return QLocale::Thai;
-    case LanguageSettings::AvailableLanguageEnum::Indonesian: return QLocale::Indonesian;
     default: return QLocale::English;
     }
 }
