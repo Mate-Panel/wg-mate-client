@@ -68,6 +68,7 @@ ItemDelegate {
             visible: root.icon.source.toString() !== ""
 
             IconImage {
+                rotation: AmneziaStyle.isMirroredIcon(root.icon.source) ? 180 : 0
                 anchors.centerIn: parent
                 width: root.icon.width
                 height: root.icon.height
@@ -147,6 +148,7 @@ ItemDelegate {
             }
 
             IconImage {
+                rotation: AmneziaStyle.isMirroredIcon(root.trailingIconSource) ? 180 : 0
                 anchors.centerIn: parent
                 width: 24
                 height: 24

@@ -71,6 +71,7 @@ RadioDelegate {
         }
 
         IconImage {
+            rotation: AmneziaStyle.isMirroredIcon(root.icon.source) ? 180 : 0
             anchors.centerIn: parent
             width: root.icon.width
             height: root.icon.height

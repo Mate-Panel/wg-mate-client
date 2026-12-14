@@ -24,8 +24,10 @@ Button {
 
     background: Rectangle {
         radius: 16
-        topLeftRadius: root.joined ? 0 : 16
-        bottomLeftRadius: root.joined ? 0 : 16
+        topLeftRadius: root.joined && !AmneziaStyle.isRightToLeft ? 0 : 16
+        bottomLeftRadius: root.joined && !AmneziaStyle.isRightToLeft ? 0 : 16
+        topRightRadius: root.joined && AmneziaStyle.isRightToLeft ? 0 : 16
+        bottomRightRadius: root.joined && AmneziaStyle.isRightToLeft ? 0 : 16
 
         color: {
             if (root.down) {
@@ -49,6 +51,7 @@ Button {
         implicitHeight: 24
 
         IconImage {
+            rotation: AmneziaStyle.isMirroredIcon(root.imageSource) ? 180 : 0
             anchors.centerIn: parent
 
             width: 24

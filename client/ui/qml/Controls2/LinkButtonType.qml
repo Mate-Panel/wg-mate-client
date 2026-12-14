@@ -57,6 +57,7 @@ AbstractButton {
             spacing: 8
 
             IconImage {
+                rotation: AmneziaStyle.isMirroredIcon(root.leftImageSource) ? 180 : 0
                 Layout.preferredWidth: 14
                 Layout.preferredHeight: 14
 
@@ -82,6 +83,7 @@ AbstractButton {
             }
 
             IconImage {
+                rotation: AmneziaStyle.isMirroredIcon(root.rightImageSource) ? 180 : 0
                 Layout.preferredWidth: 14
                 Layout.preferredHeight: 14
 

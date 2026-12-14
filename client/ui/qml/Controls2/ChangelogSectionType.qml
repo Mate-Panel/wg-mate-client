@@ -22,6 +22,7 @@ ColumnLayout {
         spacing: 8
 
         IconImage {
+            rotation: AmneziaStyle.isMirroredIcon(root.iconSource) ? 180 : 0
             Layout.preferredWidth: 18
             Layout.preferredHeight: 18
 

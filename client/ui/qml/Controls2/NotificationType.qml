@@ -36,6 +36,7 @@ Control {
         spacing: root.compact ? 8 : 12
 
         IconImage {
+            rotation: AmneziaStyle.isMirroredIcon(root.iconSource) ? 180 : 0
             readonly property int size: root.compact ? 18 : 24
 
             Layout.alignment: Qt.AlignTop

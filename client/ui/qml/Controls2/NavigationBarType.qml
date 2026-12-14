@@ -124,7 +124,8 @@ Item {
         IconButtonType {
             id: backButton
 
-            x: 4
+            anchors.left: parent.left
+            anchors.leftMargin: 4
             y: d.toolbarTop + 4
 
             visible: root.backButtonVisible

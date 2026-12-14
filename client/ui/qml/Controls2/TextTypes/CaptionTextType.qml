@@ -3,6 +3,7 @@ import QtQuick
 import Style 1.0
 
 Text {
+    horizontalAlignment: Text.AlignLeft
     id: root
 
     readonly property real halfLeading: (root.lineHeight - fontMetrics.height) / 2

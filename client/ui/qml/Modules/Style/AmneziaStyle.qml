@@ -3,7 +3,12 @@ pragma Singleton
 import QtQuick
 
 QtObject {
-    readonly property string fontFamily: Qt.application.layoutDirection === Qt.RightToLeft ? "Vazirmatn" : "PT Root UI VF"
+    readonly property bool isRightToLeft: Qt.application.layoutDirection === Qt.RightToLeft
+    readonly property string fontFamily: isRightToLeft ? "Vazirmatn" : "PT Root UI VF"
+
+    function isMirroredIcon(source) {
+        return isRightToLeft && /(chevron|arrow)-(left|right)\.svg$/.test(String(source))
+    }
 
     property QtObject color: QtObject {
         readonly property color transparent: 'transparent'

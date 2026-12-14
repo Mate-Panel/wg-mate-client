@@ -3330,7 +3330,11 @@ Create one from the current settings.</source>
     </message>
 </context>
 <context>
-    <name>PageSettings</name>
+    <name>SideMenu</name>
+    <message>
+        <source>Language</source>
+        <translation>زبان</translation>
+    </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSettings.qml" line="51"/>
         <source>Settings</source>

@@ -35,6 +35,7 @@ Item {
             spacing: 2
 
             IconImage {
+                rotation: AmneziaStyle.isMirroredIcon(root.iconSource) ? 180 : 0
                 Layout.alignment: Qt.AlignHCenter
                 Layout.preferredWidth: 50
                 Layout.preferredHeight: 50

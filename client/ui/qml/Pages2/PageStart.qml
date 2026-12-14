@@ -33,11 +33,6 @@ PageType {
             }
         }
 
-        function onGoToPageSettings() {
-            tabBar.setCurrentIndex(2)
-            tabBarStackView.goToTabBarPage(PageEnum.PageSettings)
-        }
-
         function onGoToPageViewConfig() {
             var pagePath = PageController.getPagePath(PageEnum.PageSetupWizardViewConfig)
             tabBarStackView.push(pagePath, { "objectName" : pagePath }, StackView.PushTransition)
@@ -96,7 +91,6 @@ PageType {
 
             var pageName = tabBarStackView.currentItem.objectName
             if ((pageName === PageController.getPagePath(PageEnum.PageShare)) ||
-                    (pageName === PageController.getPagePath(PageEnum.PageSettings)) ||
                     (pageName === PageController.getPagePath(PageEnum.PageSetupWizardConfigSource))) {
                 PageController.goToPageHome()
             } else {
@@ -299,17 +293,6 @@ PageType {
         }
 
         TabBarButtonType {
-            id: settingsTabButton
-
-            text: qsTr("Settings")
-            icon.source: "qrc:/images/controls/settings.svg"
-
-            onClicked: {
-                tabBarStackView.goToTabBarPage(PageEnum.PageSettings)
-            }
-        }
-
-        TabBarButtonType {
             id: plusTabButton
 
             text: qsTr("Add")
@@ -319,5 +302,23 @@ PageType {
                 tabBarStackView.goToTabBarPage(PageEnum.PageSetupWizardConfigSource)
             }
         }
+    }
+
+    IconButtonType {
+        anchors.top: parent.top
+        anchors.left: parent.left
+        anchors.topMargin: PageController.safeAreaTopMargin + 8
+        anchors.leftMargin: 8
+
+        visible: tabBar.visible && tabBar.currentIndex === 0
+
+        icon.source: "qrc:/images/controls/settings.svg"
+        Accessible.name: qsTr("Settings")
+
+        onClicked: sideMenu.open()
+    }
+
+    SideMenu {
+        id: sideMenu
     }
 }

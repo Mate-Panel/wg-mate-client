@@ -78,6 +78,7 @@ Button {
         implicitHeight: root.icon.height
 
         IconImage {
+            rotation: AmneziaStyle.isMirroredIcon(root.icon.source) ? 180 : 0
             anchors.centerIn: parent
 
             width: root.icon.width

@@ -81,8 +81,10 @@ Item {
 
                 background: Rectangle {
                     radius: 16
-                    topRightRadius: root.buttonJoined && attachedButton.visible ? 0 : 16
-                    bottomRightRadius: root.buttonJoined && attachedButton.visible ? 0 : 16
+                    topRightRadius: root.buttonJoined && attachedButton.visible && !AmneziaStyle.isRightToLeft ? 0 : 16
+                    bottomRightRadius: root.buttonJoined && attachedButton.visible && !AmneziaStyle.isRightToLeft ? 0 : 16
+                    topLeftRadius: root.buttonJoined && attachedButton.visible && AmneziaStyle.isRightToLeft ? 0 : 16
+                    bottomLeftRadius: root.buttonJoined && attachedButton.visible && AmneziaStyle.isRightToLeft ? 0 : 16
 
                     color: root.headerText !== "" ? AmneziaStyle.color.bgSurfaceAlt : AmneziaStyle.color.bgSurface
                     border.width: textField.activeFocus ? 2 : 1

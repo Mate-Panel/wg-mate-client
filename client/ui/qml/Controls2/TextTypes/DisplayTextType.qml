@@ -3,6 +3,7 @@ import QtQuick
 import Style 1.0
 
 Text {
+    horizontalAlignment: Text.AlignLeft
     color: AmneziaStyle.color.textStaticWhite
     font.pixelSize: 36
     font.weight: 500

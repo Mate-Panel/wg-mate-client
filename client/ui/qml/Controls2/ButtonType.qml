@@ -153,6 +153,7 @@ Button {
             }
 
             IconImage {
+                rotation: AmneziaStyle.isMirroredIcon(root.leftImageSource) ? 180 : 0
                 Layout.preferredWidth: d.iconSize
                 Layout.preferredHeight: d.iconSize
 
@@ -182,6 +183,7 @@ Button {
             }
 
             IconImage {
+                rotation: AmneziaStyle.isMirroredIcon(root.rightImageSource) ? 180 : 0
                 Layout.preferredWidth: d.iconSize
                 Layout.preferredHeight: d.iconSize
 

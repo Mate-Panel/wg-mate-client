@@ -104,6 +104,7 @@ AbstractButton {
             spacing: root.spacing
 
             IconImage {
+                rotation: AmneziaStyle.isMirroredIcon(root.icon.source) ? 180 : 0
                 Layout.alignment: Qt.AlignTop
                 Layout.preferredWidth: root.icon.width
                 Layout.preferredHeight: root.icon.height
