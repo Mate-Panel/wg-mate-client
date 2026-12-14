@@ -15,18 +15,6 @@ import "../Components"
 PageType {
     id: root
 
-    Connections {
-        target: UpdateController
-
-        function onUpdateNotFound() {
-            PageController.showNotificationMessage(qsTr("You have the latest version of AmneziaVPN"))
-        }
-
-        function onUpdateCheckFailed() {
-            PageController.showNotificationMessage(qsTr("Failed to check for updates"))
-        }
-    }
-
     FlickableType {
         id: flickable
 
@@ -47,26 +35,13 @@ PageType {
                 Layout.fillWidth: true
             }
 
-            Image {
-                id: image
-
-                Layout.alignment: Qt.AlignHCenter
-                Layout.preferredWidth: 153
-                Layout.preferredHeight: 131
-
-                source: "qrc:/images/amneziaLogo.svg"
-                sourceSize: Qt.size(153 * Screen.devicePixelRatio, 131 * Screen.devicePixelRatio)
-                fillMode: Image.PreserveAspectFit
-            }
-
             H1TextType {
                 Layout.fillWidth: true
-                Layout.topMargin: 12
                 Layout.leftMargin: 16
                 Layout.rightMargin: 16
 
                 horizontalAlignment: Text.AlignHCenter
-                text: qsTr("Support Amnezia")
+                text: Qt.application.name
             }
 
             BodyTextType {
@@ -77,7 +52,7 @@ PageType {
 
                 horizontalAlignment: Text.AlignHCenter
                 color: AmneziaStyle.color.textSecondary
-                text: qsTr("Amnezia is a free and open-source application. You can support the developers if you like it.")
+                text: qsTr("VPN client for WireGuard, AmneziaWG and OpenVPN")
             }
 
             ColumnLayout {
@@ -98,7 +73,7 @@ PageType {
                         Layout.fillWidth: true
 
                         color: AmneziaStyle.color.textTertiary
-                        text: qsTr("Contacts")
+                        text: qsTr("Contact us")
                     }
 
                     ColumnLayout {
@@ -109,111 +84,108 @@ PageType {
                         ListItemType {
                             Layout.fillWidth: true
 
+                            text: qsTr("Telegram channel")
+                            subtitle: "@WgMate"
+                            icon.source: "qrc:/images/controls/telegram.svg"
+
+                            onClicked: Qt.openUrlExternally("https://t.me/WgMate")
+                        }
+
+                        ListItemType {
+                            Layout.fillWidth: true
+
                             text: qsTr("Telegram group")
-                            subtitle: qsTr("To discuss features")
+                            subtitle: "@wgmategroup"
                             icon.source: "qrc:/images/controls/telegram.svg"
 
-                            onClicked: Qt.openUrlExternally(qsTr("https://telegram.me/amnezia_vpn_en"))
+                            onClicked: Qt.openUrlExternally("https://t.me/wgmategroup")
                         }
 
                         ListItemType {
                             Layout.fillWidth: true
 
-                            text: qsTr("Amnezia Hub Telegram Bot")
-                            subtitle: qsTr("Ask us anything")
-                            icon.source: "qrc:/images/controls/telegram.svg"
+                            text: qsTr("Support")
+                            subtitle: "@wgmatesupport"
+                            icon.source: "qrc:/images/controls/headphones.svg"
 
-                            onClicked: Qt.openUrlExternally("https://telegram.me/amneziahub_bot?start=utm_ioIdiSEUDN")
+                            onClicked: Qt.openUrlExternally("https://t.me/wgmatesupport")
                         }
 
                         ListItemType {
                             Layout.fillWidth: true
 
-                            text: qsTr("support@amnezia.org")
-                            subtitle: qsTr("For reviews and bug reports")
-                            icon.source: "qrc:/images/controls/mail.svg"
-
-                            onClicked: Qt.openUrlExternally(qsTr("mailto:support@amnezia.org"))
-                        }
-
-                        ListItemType {
-                            Layout.fillWidth: true
-
-                            text: qsTr("GitHub")
-                            subtitle: qsTr("Discover the source code")
+                            text: qsTr("Source code")
+                            subtitle: "github.com/Mate-Panel/wg-mate-client"
                             icon.source: "qrc:/images/controls/github.svg"
 
-                            onClicked: Qt.openUrlExternally(qsTr("https://github.com/amnezia-vpn/amnezia-client"))
-                        }
-
-                        ListItemType {
-                            Layout.fillWidth: true
-
-                            text: qsTr("Website")
-                            subtitle: qsTr("Visit official website")
-                            icon.source: "qrc:/images/controls/amnezia.svg"
-
-                            onClicked: Qt.openUrlExternally(LanguageUiController.getCurrentSiteUrl())
+                            onClicked: Qt.openUrlExternally("https://github.com/Mate-Panel/wg-mate-client")
                         }
                     }
                 }
 
                 ColumnLayout {
-                    Layout.alignment: Qt.AlignHCenter
-                    Layout.maximumWidth: content.width - 32
+                    Layout.fillWidth: true
 
                     spacing: 12
 
-                    RowLayout {
-                        Layout.alignment: Qt.AlignHCenter
+                    BodyTextType {
+                        Layout.fillWidth: true
 
-                        spacing: 4
-
-                        CaptionTextType {
-                            text: SettingsController.getAppVersion()
-                        }
-
-                        IconButtonType {
-                            size: IconButtonType.Small
-                            icon.source: "qrc:/images/controls/copy.svg"
-                            Accessible.name: qsTr("Copy version")
-
-                            onClicked: {
-                                GC.copyToClipBoard(SettingsController.getAppVersion())
-                                PageController.showNotificationMessage(qsTr("Copied"))
-                            }
-                        }
+                        color: AmneziaStyle.color.textTertiary
+                        text: qsTr("Based on AmneziaVPN")
                     }
 
-                    ButtonType {
-                        id: checkUpdatesButton
+                    BodyTextType {
+                        Layout.fillWidth: true
 
-                        Layout.alignment: Qt.AlignHCenter
-                        Layout.maximumWidth: content.width - 32
-
-                        variant: ButtonType.Text
-                        size: ButtonType.Medium
-                        loading: UpdateController.isCheckRunning
-                        enabled: !UpdateController.isCheckRunning
-
-                        text: UpdateController.isCheckRunning ? qsTr("Checking...") : qsTr("Check for updates")
-
-                        onClicked: {
-                            UpdateController.checkForUpdates()
-                        }
+                        color: AmneziaStyle.color.textSecondary
+                        text: qsTr("%1 is built on the open-source AmneziaVPN client and is distributed under the GNU General Public License version 3. It has been modified by the %1 team since December 2026, and its complete source code is available in our repository.").arg(Qt.application.name)
                     }
 
-                    ButtonType {
-                        id: privacyPolicyButton
+                    ColumnLayout {
+                        Layout.fillWidth: true
 
-                        Layout.alignment: Qt.AlignHCenter
+                        spacing: 0
 
-                        variant: ButtonType.Text
-                        size: ButtonType.Medium
-                        text: qsTr("Privacy Policy")
+                        ListItemType {
+                            Layout.fillWidth: true
+
+                            text: qsTr("AmneziaVPN source code")
+                            subtitle: "github.com/amnezia-vpn/amnezia-client"
+                            icon.source: "qrc:/images/controls/github.svg"
+
+                            onClicked: Qt.openUrlExternally("https://github.com/amnezia-vpn/amnezia-client")
+                        }
+
+                        ListItemType {
+                            Layout.fillWidth: true
+
+                            text: qsTr("GNU GPL version 3 license")
+                            subtitle: "gnu.org/licenses/gpl-3.0"
+                            icon.source: "qrc:/images/controls/file-check-2.svg"
+
+                            onClicked: Qt.openUrlExternally("https://www.gnu.org/licenses/gpl-3.0.html")
+                        }
+                    }
+                }
+
+                RowLayout {
+                    Layout.alignment: Qt.AlignHCenter
+
+                    spacing: 4
+
+                    CaptionTextType {
+                        text: SettingsController.getAppVersion()
+                    }
+
+                    IconButtonType {
+                        size: IconButtonType.Small
+                        icon.source: "qrc:/images/controls/copy.svg"
+                        Accessible.name: qsTr("Copy version")
 
                         onClicked: {
-                            Qt.openUrlExternally(LanguageUiController.getCurrentSiteUrl("policy"))
+                            GC.copyToClipBoard(SettingsController.getAppVersion())
+                            PageController.showNotificationMessage(qsTr("Copied"))
                         }
                     }
                 }

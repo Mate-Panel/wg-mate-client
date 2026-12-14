@@ -105,7 +105,7 @@ Drawer {
             Layout.leftMargin: 8
             Layout.rightMargin: 8
 
-            text: qsTr("About AmneziaVPN")
+            text: qsTr("About Matelink")
             icon.source: "qrc:/images/controls/amnezia.svg"
 
             onClicked: root.openPage(PageEnum.PageSettingsAbout)

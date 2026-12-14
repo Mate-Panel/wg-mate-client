@@ -3391,8 +3391,8 @@ Create one from the current settings.</source>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSettings.qml" line="126"/>
-        <source>About AmneziaVPN</source>
-        <translation>درباره Amnezia</translation>
+        <source>About Matelink</source>
+        <translation>درباره Matelink</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSettings.qml" line="140"/>
@@ -3403,119 +3403,52 @@ Create one from the current settings.</source>
 <context>
     <name>PageSettingsAbout</name>
     <message>
-        <location filename="../ui/qml/Pages2/PageSettingsAbout.qml" line="22"/>
-        <source>You have the latest version of AmneziaVPN</source>
-        <translation>آخرین نسخه AmneziaVPN را دارید</translation>
+        <source>VPN client for WireGuard, AmneziaWG and OpenVPN</source>
+        <translation>کلاینت VPN برای WireGuard، AmneziaWG و OpenVPN</translation>
     </message>
     <message>
-        <location filename="../ui/qml/Pages2/PageSettingsAbout.qml" line="26"/>
-        <source>Failed to check for updates</source>
-        <translation>بررسی به‌روزرسانی‌ها ناموفق بود</translation>
+        <source>Contact us</source>
+        <translation>ارتباط با ما</translation>
     </message>
     <message>
-        <location filename="../ui/qml/Pages2/PageSettingsAbout.qml" line="69"/>
-        <source>Support Amnezia</source>
-        <translation>پشتیبانی از Amnezia</translation>
+        <source>Telegram channel</source>
+        <translation>کانال تلگرام</translation>
     </message>
     <message>
-        <location filename="../ui/qml/Pages2/PageSettingsAbout.qml" line="80"/>
-        <source>Amnezia is a free and open-source application. You can support the developers if you like it.</source>
-        <translation>Amnezia یک برنامه رایگان و متن باز است. اگر دوست دارید می توانید از توسعه دهندگان حمایت کنید.</translation>
+        <source>Telegram group</source>
+        <translation>گروه تلگرام</translation>
     </message>
     <message>
-        <location filename="../ui/qml/Pages2/PageSettingsAbout.qml" line="101"/>
-        <source>Contacts</source>
-        <translation>مخاطب</translation>
+        <source>Support</source>
+        <translation>پشتیبانی</translation>
     </message>
     <message>
-        <location filename="../ui/qml/Pages2/PageSettingsAbout.qml" line="191"/>
+        <source>Source code</source>
+        <translation>سورس برنامه</translation>
+    </message>
+    <message>
+        <source>Based on AmneziaVPN</source>
+        <translation>بر پایه‌ی AmneziaVPN</translation>
+    </message>
+    <message>
+        <source>%1 is built on the open-source AmneziaVPN client and is distributed under the GNU General Public License version 3. It has been modified by the %1 team since December 2026, and its complete source code is available in our repository.</source>
+        <translation>برنامه‌ی %1 بر پایه‌ی کلاینت متن‌باز AmneziaVPN ساخته شده و تحت مجوز عمومی همگانی گنو (GNU GPL) نسخه‌ی ۳ منتشر می‌شود. این برنامه از آذر ۱۴۰۵ توسط تیم %1 تغییر داده شده و سورس کامل آن در مخزن ما در دسترس است.</translation>
+    </message>
+    <message>
+        <source>AmneziaVPN source code</source>
+        <translation>سورس اصلی AmneziaVPN</translation>
+    </message>
+    <message>
+        <source>GNU GPL version 3 license</source>
+        <translation>مجوز GNU GPL نسخه‌ی ۳</translation>
+    </message>
+    <message>
         <source>Copy version</source>
         <translation>کپی نسخه</translation>
     </message>
     <message>
-        <location filename="../ui/qml/Pages2/PageSettingsAbout.qml" line="195"/>
         <source>Copied</source>
         <translation>کپی شد</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsAbout.qml" line="211"/>
-        <source>Check for updates</source>
-        <translation>بررسی بروز‌رسانی</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsAbout.qml" line="211"/>
-        <source>Checking...</source>
-        <translation>در حال بررسی...</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsAbout.qml" line="225"/>
-        <source>Privacy Policy</source>
-        <translation>سیاست حفظ حریم خصوصی</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsAbout.qml" line="112"/>
-        <source>Telegram group</source>
-        <translation>گروه Telegram</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsAbout.qml" line="113"/>
-        <source>To discuss features</source>
-        <translation>برای گفتگو در مورد ویژگی‌ها</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsAbout.qml" line="116"/>
-        <source>https://telegram.me/amnezia_vpn_en</source>
-        <translation>https://telegram.me/amnezia_vpn_ir</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsAbout.qml" line="122"/>
-        <source>Amnezia Hub Telegram Bot</source>
-        <translation>ربات تلگرام Amnezia Hub</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsAbout.qml" line="123"/>
-        <source>Ask us anything</source>
-        <translation>هر سؤالی دارید از ما بپرسید</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsAbout.qml" line="132"/>
-        <source>support@amnezia.org</source>
-        <translation>support@amnezia.org</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsAbout.qml" line="133"/>
-        <source>For reviews and bug reports</source>
-        <translation>برای ارائه نظرات و گزارشات باگ</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsAbout.qml" line="136"/>
-        <source>mailto:support@amnezia.org</source>
-        <translation>mailto:support@amnezia.org</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsAbout.qml" line="142"/>
-        <source>GitHub</source>
-        <translation>GitHub</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsAbout.qml" line="143"/>
-        <source>Discover the source code</source>
-        <translation>مشاهده کد منبع</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsAbout.qml" line="146"/>
-        <source>https://github.com/amnezia-vpn/amnezia-client</source>
-        <translation>https://github.com/amnezia-vpn/amnezia-client</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsAbout.qml" line="152"/>
-        <source>Website</source>
-        <translation>وب سایت</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsAbout.qml" line="153"/>
-        <source>Visit official website</source>
-        <translation>مشاهده وب‌سایت رسمی</translation>
     </message>
 </context>
 <context>
