@@ -190,11 +190,11 @@ void PanelSubscriptionController::getJson(const QUrl &url, const std::function<v
     });
 }
 
-int PanelSubscriptionController::saveAccount(const PanelAccount &account)
+int PanelSubscriptionController::saveAccount(const PanelAccount &account, bool restoreHidden)
 {
     QJsonObject record = findRecord(account.baseUrl, account.token);
     QJsonObject previousServers = record.value(QStringLiteral("servers")).toObject();
-    const QJsonArray hidden = record.value(QStringLiteral("hidden")).toArray();
+    const QJsonArray hidden = restoreHidden ? QJsonArray() : record.value(QStringLiteral("hidden")).toArray();
     QJsonObject currentServers;
     int savedCount = 0;
 
@@ -249,6 +249,7 @@ int PanelSubscriptionController::saveAccount(const PanelAccount &account)
     record.insert(QStringLiteral("quotaBytes"), static_cast<double>(account.quotaBytes));
     record.insert(QStringLiteral("expiresAt"), account.expiresAt);
     record.insert(QStringLiteral("servers"), currentServers);
+    record.insert(QStringLiteral("hidden"), hidden);
     record.insert(QStringLiteral("syncedAt"), QDateTime::currentDateTimeUtc().toString(Qt::ISODate));
     storeRecord(record);
 

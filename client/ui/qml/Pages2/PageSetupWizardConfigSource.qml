@@ -16,16 +16,15 @@ import "../Config"
 PageType {
     id: root
 
-    property bool isRestoringBackup: false
-
     Connections {
         target: ImportController
 
-        function onQrDecodingFinished() {
+        function onPanelLinkScanned(link) {
             if (Qt.platform.os === "ios") {
                 PageController.closePage()
             }
-            PageController.goToPage(PageEnum.PageSetupWizardViewConfig)
+            PanelLoginController.fetch(link)
+            PageController.goToPage(PageEnum.PageSetupWizardPanelLogin)
         }
     }
 
@@ -50,7 +49,7 @@ PageType {
                 Layout.fillWidth: true
 
                 title: qsTr("Connection")
-                description: qsTr("Insert the key, add a configuration file or scan the QR-code")
+                description: qsTr("Paste your subscription link or scan its QR code")
                 backButtonVisible: !PageController.isStartPageVisible() && root.stackView !== null && root.stackView.depth > 1
 
                 IconButtonType {
@@ -75,7 +74,7 @@ PageType {
 
                     Layout.fillWidth: true
 
-                    headerText: qsTr("Insert key or subscription link")
+                    headerText: qsTr("Subscription link")
                     buttonText: textField.text === "" ? qsTr("Insert") : ""
                     trailingIconSource: textField.text === "" ? "" : "qrc:/images/controls/close.svg"
 
@@ -100,101 +99,19 @@ PageType {
                     text: qsTr("Continue")
 
                     onClicked: {
-                        if (PanelLoginController.isPanelLink(textKey.textField.text)) {
-                            PanelLoginController.fetch(textKey.textField.text)
-                            PageController.goToPage(PageEnum.PageSetupWizardPanelLogin)
+                        if (!PanelLoginController.isPanelLink(textKey.textField.text)) {
+                            PageController.showErrorMessage(qsTr("This is not a subscription link"))
                             return
                         }
-                        if (ImportController.extractConfigFromData(textKey.textField.text)) {
-                            PageController.goToPage(PageEnum.PageSetupWizardViewConfig)
-                        }
+                        PanelLoginController.fetch(textKey.textField.text)
+                        PageController.goToPage(PageEnum.PageSetupWizardPanelLogin)
                     }
                 }
             }
 
-            SmallTextType {
+            BasicCardType {
                 Layout.fillWidth: true
                 Layout.topMargin: 24
-                Layout.leftMargin: 16
-                Layout.rightMargin: 16
-
-                text: qsTr("Other connection options")
-            }
-
-            BasicCardType {
-                Layout.fillWidth: true
-                Layout.topMargin: 12
-                Layout.rightMargin: 16
-                Layout.leftMargin: 16
-
-                text: qsTr("Self-hosted VPN")
-                subtitle: qsTr("Configure Amnezia VPN on your own server")
-
-                icon.source: "qrc:/images/controls/server.svg"
-
-                enabled: !root.isRestoringBackup
-
-                onClicked: PageController.goToPage(PageEnum.PageSetupWizardCredentials)
-            }
-
-            BasicCardType {
-                Layout.fillWidth: true
-                Layout.topMargin: 12
-                Layout.rightMargin: 16
-                Layout.leftMargin: 16
-
-                visible: PageController.isStartPageVisible()
-
-                text: qsTr("Restore from backup")
-
-                icon.source: "qrc:/images/controls/archive-restore.svg"
-
-                enabled: !root.isRestoringBackup
-
-                onClicked: {
-                    if (root.isRestoringBackup) {
-                        return
-                    }
-                    var filePath = SystemController.getFileName(qsTr("Open backup file"),
-                                                                qsTr("Backup files (*.backup)"))
-                    if (filePath !== "") {
-                        root.isRestoringBackup = true
-                        PageController.showBusyIndicator(true)
-                        Qt.callLater(function() {
-                            SettingsController.restoreAppConfig(filePath)
-                            PageController.showBusyIndicator(false)
-                            root.isRestoringBackup = false
-                        })
-                    }
-                }
-            }
-
-            BasicCardType {
-                Layout.fillWidth: true
-                Layout.topMargin: 12
-                Layout.rightMargin: 16
-                Layout.leftMargin: 16
-
-                text: qsTr("File with connection settings")
-
-                icon.source: "qrc:/images/controls/folder-search-2.svg"
-
-                enabled: !root.isRestoringBackup
-
-                onClicked: {
-                    var nameFilter = "Config files (*.vpn *.ovpn *.conf *.json)"
-                    var fileName = SystemController.getFileName(qsTr("Open config file"), nameFilter)
-                    if (fileName !== "") {
-                        if (ImportController.extractConfigFromFile(fileName)) {
-                            PageController.goToPage(PageEnum.PageSetupWizardViewConfig)
-                        }
-                    }
-                }
-            }
-
-            BasicCardType {
-                Layout.fillWidth: true
-                Layout.topMargin: 12
                 Layout.rightMargin: 16
                 Layout.leftMargin: 16
 
@@ -204,8 +121,6 @@ PageType {
 
                 icon.source: "qrc:/images/controls/scan-line.svg"
 
-                enabled: !root.isRestoringBackup
-
                 onClicked: {
                     ImportController.startDecodingQr()
                     if (Qt.platform.os === "ios") {
@@ -214,45 +129,8 @@ PageType {
                 }
             }
 
-            BasicCardType {
-                Layout.fillWidth: true
-                Layout.topMargin: 12
-                Layout.rightMargin: 16
-                Layout.leftMargin: 16
-
-                visible: PageController.isStartPageVisible() && Qt.platform.os !== "ios" && !IsMacOsNeBuild
-
-                text: qsTr("I have nothing")
-
-                icon.source: "qrc:/images/controls/help-circle.svg"
-
-                enabled: !root.isRestoringBackup
-
-                onClicked: Qt.openUrlExternally(LanguageUiController.getCurrentSiteUrl())
-            }
-
             Item {
                 Layout.fillHeight: true
-            }
-
-            LinkButtonType {
-                id: siteLink2
-
-                Layout.topMargin: 24
-                Layout.bottomMargin: 24 + PageController.safeAreaBottomMargin
-                Layout.alignment: Qt.AlignHCenter
-
-                size: LinkButtonType.Medium
-
-                visible: Qt.platform.os !== "ios" && !IsMacOsNeBuild
-
-                text: qsTr("Site Amnezia")
-
-                rightImageSource: "qrc:/images/controls/external-link.svg"
-
-                onClicked: {
-                    Qt.openUrlExternally(LanguageUiController.getCurrentSiteUrl())
-                }
             }
         }
     }

@@ -39,7 +39,7 @@ public:
     static bool parseLink(const QString &link, QUrl &baseUrl, QString &token);
 
     void fetchAccount(const QString &link);
-    int saveAccount(const PanelAccount &account);
+    int saveAccount(const PanelAccount &account, bool restoreHidden = false);
     void refreshAll();
 
 signals:

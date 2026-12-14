@@ -5457,8 +5457,8 @@ Only one can be active at a time: VPN or local proxy</source>
 <context>
     <name>PageSetupWizardConfigSource</name>
     <message>
-        <source>Insert key or subscription link</source>
-        <translation>درج کلید یا لینک اشتراک</translation>
+        <source>Subscription link</source>
+        <translation>لینک اشتراک</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSetupWizardConfigSource.qml" line="52"/>
@@ -5508,8 +5508,12 @@ Only one can be active at a time: VPN or local proxy</source>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSetupWizardConfigSource.qml" line="53"/>
-        <source>Insert the key, add a configuration file or scan the QR-code</source>
-        <translation>کلید را وارد کنید، فایل پیکربندی را اضافه کنید یا کد QR را اسکن کنید</translation>
+        <source>Paste your subscription link or scan its QR code</source>
+        <translation>لینک اشتراک خود را وارد کنید یا کد QR آن را اسکن کنید</translation>
+    </message>
+    <message>
+        <source>This is not a subscription link</source>
+        <translation>این لینک اشتراک نیست</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSetupWizardConfigSource.qml" line="78"/>

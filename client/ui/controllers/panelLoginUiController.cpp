@@ -103,7 +103,7 @@ void PanelLoginUiController::confirm()
     if (!m_hasAccount) {
         return;
     }
-    const int count = m_panelSubscriptionController->saveAccount(m_account);
+    const int count = m_panelSubscriptionController->saveAccount(m_account, true);
     if (count == 0) {
         emit errorOccurred(tr("This subscription has no supported connections."));
         return;

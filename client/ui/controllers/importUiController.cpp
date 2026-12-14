@@ -7,6 +7,7 @@
 #include <QJsonDocument>
 
 #include "systemController.h"
+#include "core/controllers/panel/panelSubscriptionController.h"
 
 #ifdef Q_OS_ANDROID
     #include "platforms/android/android_controller.h"
@@ -158,17 +159,13 @@ void ImportUiController::stopDecodingQr()
 
 bool ImportUiController::parseQrCodeChunk(const QString &code)
 {
-    auto parseResult = m_importController->parseQrCodeChunk(code);
-    if (parseResult.success) {
-        m_config = parseResult.importResult.config;
-        m_configFileName = parseResult.importResult.configFileName;
-        m_maliciousWarningText = parseResult.importResult.maliciousWarningText;
-        m_isNativeWireGuardConfig = parseResult.importResult.isNativeWireGuardConfig;
-        emit importConfigChanged();
-        stopDecodingQr();
-        return true;
+    QUrl baseUrl;
+    QString token;
+    if (!PanelSubscriptionController::parseLink(code.trimmed(), baseUrl, token)) {
+        return false;
     }
-    return false;
+    emit panelLinkScanned(code.trimmed());
+    return true;
 }
 
 double ImportUiController::getQrCodeScanProgressBarValue()
