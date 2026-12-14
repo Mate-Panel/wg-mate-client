@@ -23,7 +23,6 @@
 #include "ui/controllers/languageUiController.h"
 #include "ui/controllers/selfhosted/installUiController.h"
 #include "ui/controllers/importUiController.h"
-#include "ui/controllers/api/subscriptionUiController.h"
 #include "ui/controllers/updateUiController.h"
 #include "ui/models/serversModel.h"
 #include "core/controllers/serversController.h"
@@ -34,9 +33,7 @@
 #include "core/controllers/selfhosted/installController.h"
 #include "core/controllers/selfhosted/exportController.h"
 #include "core/controllers/connectionController.h"
-#include "core/controllers/localProxyController.h"
 #include "ui/models/clientManagementModel.h"
-#include "ui/controllers/api/apiNewsUiController.h"
 #include "ui/models/containersModel.h"
 #include "core/utils/containerEnum.h"
 
@@ -67,10 +64,6 @@ void CoreSignalHandlers::initAllHandlers()
     initInstallControllerHandler();
     initExportControllerHandler();
     initImportControllerHandler();
-    initApiCountryModelUpdateHandler();
-    initCountryListSortModeHandler();
-    initCountryListStateHandler();
-    initSubscriptionRefreshHandler();
     initAdminConfigRevokedHandler();
     initPassphraseRequestHandler();
     initTranslationsUpdatedHandler();
@@ -83,7 +76,6 @@ void CoreSignalHandlers::initAllHandlers()
     initAllowedDnsModelUpdateHandler();
     initAppSplitTunnelingModelUpdateHandler();
     initPrepareConfigHandler();
-    initUnsupportedConnectDrawerHandler();
     initBackNavigationHandler();
     initStrictKillSwitchHandler();
     initAndroidSettingsHandler();
@@ -92,7 +84,6 @@ void CoreSignalHandlers::initAllHandlers()
     initIosSettingsHandler();
     initNotificationHandler();
     initUpdateFoundHandler();
-    initLocalProxyHandler();
 }
 
 void CoreSignalHandlers::initErrorMessagesHandler()
@@ -101,9 +92,6 @@ void CoreSignalHandlers::initErrorMessagesHandler()
         emit m_coreController->m_pageController->showErrorMessage(errorCode);
         m_coreController->m_connectionController->setConnectionState(Vpn::ConnectionState::Disconnected);
     });
-
-    connect(m_coreController->m_subscriptionUiController, &SubscriptionUiController::errorOccurred, m_coreController->m_pageController,
-            qOverload<ErrorCode>(&PageController::showErrorMessage));
 
     connect(m_coreController->m_settingsUiController, &SettingsUiController::errorOccurred, m_coreController->m_pageController,
             qOverload<ErrorCode>(&PageController::showErrorMessage));
@@ -180,115 +168,6 @@ void CoreSignalHandlers::initImportControllerHandler()
     });
 }
 
-void CoreSignalHandlers::initCountryListSortModeHandler()
-{
-    SecureAppSettingsRepository *repository = m_coreController->m_appSettingsRepository;
-
-    const QVector<ApiCountryListModel *> models { m_coreController->m_apiCountryListModel,
-                                                  m_coreController->m_apiConfigsCountryListModel };
-
-    const auto reloadSortModes = [repository, models]() {
-        for (ApiCountryListModel *model : models) {
-            model->setSortMode(repository->countryListSortMode(model->listId()));
-        }
-    };
-    reloadSortModes();
-
-    for (ApiCountryListModel *model : models) {
-        connect(model, &ApiCountryListModel::sortModeChanged, this, [repository, model]() {
-            repository->setCountryListSortMode(model->listId(), model->sortMode());
-        });
-    }
-
-    connect(m_coreController->m_settingsUiController, &SettingsUiController::restoreBackupFinished, this, reloadSortModes);
-    connect(repository, &SecureAppSettingsRepository::settingsCleared, this, reloadSortModes);
-}
-
-void CoreSignalHandlers::initCountryListStateHandler()
-{
-    SecureAppSettingsRepository *repository = m_coreController->m_appSettingsRepository;
-
-    const QVector<ApiCountryListModel *> models { m_coreController->m_apiCountryListModel,
-                                                  m_coreController->m_apiConfigsCountryListModel };
-
-    ApiCountryModel *countryModel = m_coreController->m_apiCountryModel;
-    SecureServersRepository *serversRepository = m_coreController->m_serversRepository;
-
-    const auto reloadFavorites = [repository, models, countryModel]() {
-        const QStringList codes = repository->favoriteLocations(countryModel->serverId());
-        for (ApiCountryListModel *model : models) {
-            model->setFavorites(codes);
-        }
-    };
-    const auto migrateLegacyFavorites = [repository, serversRepository]() {
-        QStringList apiServerIds;
-        for (const QString &serverId : serversRepository->orderedServerIds()) {
-            if (serversRepository->apiV2Config(serverId).has_value()) {
-                apiServerIds.append(serverId);
-            }
-        }
-        repository->migrateLegacyFavoriteLocations(apiServerIds);
-    };
-    migrateLegacyFavorites();
-    reloadFavorites();
-
-    connect(countryModel, &ApiCountryModel::serverIdChanged, this, reloadFavorites);
-    connect(m_coreController->m_settingsUiController, &SettingsUiController::restoreBackupFinished, this,
-            [migrateLegacyFavorites, reloadFavorites]() {
-                migrateLegacyFavorites();
-                reloadFavorites();
-            });
-    connect(repository, &SecureAppSettingsRepository::settingsCleared, this, reloadFavorites);
-    connect(serversRepository, &SecureServersRepository::serverRemoved, this,
-            [repository, countryModel](const QString &serverId) {
-                repository->removeFavoriteLocations(serverId);
-                if (countryModel->serverId() == serverId) {
-                    countryModel->setServerId(QString());
-                }
-            });
-
-    for (ApiCountryListModel *model : models) {
-        connect(model, &ApiCountryListModel::favoritesChanged, this, [repository, models, model, countryModel](const QStringList &codes) {
-            repository->setFavoriteLocations(countryModel->serverId(), codes);
-            for (ApiCountryListModel *other : models) {
-                if (other != model) {
-                    other->setFavorites(codes);
-                }
-            }
-        });
-    }
-}
-
-void CoreSignalHandlers::initApiCountryModelUpdateHandler()
-{
-    connect(m_coreController->m_serversUiController, &ServersUiController::updateApiCountryModel, this, [this]() {
-        const QString processedServerId = m_coreController->m_serversUiController->getProcessedServerId();
-        if (processedServerId.isEmpty()) {
-            return;
-        }
-
-        const auto apiV2 = m_coreController->m_serversRepository->apiV2Config(processedServerId);
-        if (!apiV2.has_value()) {
-            return;
-        }
-
-        m_coreController->m_apiCountryModel->setServerId(processedServerId);
-        m_coreController->m_apiCountryModel->updateModel(apiV2->apiConfig.availableCountries,
-                                                           apiV2->apiConfig.serverCountryCode,
-                                                           apiV2->apiConfig.userCountryCode);
-    });
-}
-
-void CoreSignalHandlers::initSubscriptionRefreshHandler()
-{
-    connect(m_coreController->m_subscriptionUiController, &SubscriptionUiController::subscriptionRefreshNeeded, this, [this]() {
-        const QString defaultServerId = m_coreController->m_serversController->getDefaultServerId();
-        if (!defaultServerId.isEmpty()) {
-            m_coreController->m_subscriptionUiController->getAccountInfo(defaultServerId, false);
-        }
-    });
-}
-
 void CoreSignalHandlers::initAdminConfigRevokedHandler()
 {
     connect(m_coreController->m_installController, &InstallController::clientRevocationRequested, this,
@@ -319,17 +198,6 @@ void CoreSignalHandlers::initTranslationsUpdatedHandler()
     connect(m_coreController, &CoreController::translationsUpdated, m_coreController->m_languageUiController, &LanguageUiController::translationsUpdated);
     connect(m_coreController, &CoreController::translationsUpdated, m_coreController->m_connectionUiController, &ConnectionUiController::onTranslationsUpdated);
     connect(m_coreController, &CoreController::translationsUpdated, m_coreController->m_logsUiController, &LogsUiController::refreshSizes);
-
-    const QVector<ApiCountryListModel *> countryListModels { m_coreController->m_apiCountryListModel,
-                                                             m_coreController->m_apiConfigsCountryListModel };
-    auto applyUiLanguage = [this, countryListModels]() {
-        const QString languageCode = QLocale::languageToCode(m_coreController->m_settingsController->getAppLanguage().language());
-        for (ApiCountryListModel *model : countryListModels) {
-            model->setUiLanguage(languageCode);
-        }
-    };
-    applyUiLanguage();
-    connect(m_coreController, &CoreController::translationsUpdated, this, applyUiLanguage);
 }
 
 void CoreSignalHandlers::initLanguageHandler()
@@ -367,18 +235,8 @@ void CoreSignalHandlers::initServersModelUpdateHandler()
     connect(m_coreController->m_serversRepository, &SecureServersRepository::defaultServerChanged,
             m_coreController->m_serversUiController, &ServersUiController::onDefaultServerChanged);
 
-    connect(m_coreController->m_serversRepository, &SecureServersRepository::serverAdded, this,
-            [this](const QString &serverId) {
-                if (m_coreController->m_serversRepository->apiV2Config(serverId).has_value()) {
-                    m_coreController->m_apiNewsUiController->fetchNews(false);
-                }
-            });
-
     connect(m_coreController->m_settingsUiController, &SettingsUiController::restoreBackupFinished, this, [this]() {
         m_coreController->m_serversUiController->updateModel();
-        if (m_coreController->m_serversUiController->hasServersFromGatewayApi()) {
-            m_coreController->m_apiNewsUiController->fetchNews(false);
-        }
     });
 }
 
@@ -422,22 +280,7 @@ void CoreSignalHandlers::initPrepareConfigHandler()
             return;
         }
 
-        const serverConfigUtils::ConfigType kind = m_coreController->m_serversRepository->serverKind(serverId);
-
-        if (serverConfigUtils::isApiV2Subscription(kind) || serverConfigUtils::isLegacyApiSubscription(kind)) {
-            m_coreController->m_subscriptionUiController->validateConfig();
-        } else {
-            m_coreController->m_installUiController->validateConfig();
-        }
-    });
-
-    connect(m_coreController->m_subscriptionUiController, &SubscriptionUiController::configValidated, this, [this](bool isValid) {
-        if (!isValid) {
-            m_coreController->m_connectionController->setConnectionState(Vpn::ConnectionState::Disconnected);
-            return;
-        }
-
-        m_coreController->m_connectionUiController->openConnection();
+        m_coreController->m_installUiController->validateConfig();
     });
 
     connect(m_coreController->m_installUiController, &InstallUiController::configValidated, this, [this](bool isValid) {
@@ -448,15 +291,6 @@ void CoreSignalHandlers::initPrepareConfigHandler()
 
         m_coreController->m_connectionUiController->openConnection();
     });
-}
-
-void CoreSignalHandlers::initUnsupportedConnectDrawerHandler()
-{
-    connect(m_coreController->m_subscriptionUiController, &SubscriptionUiController::unsupportedConnectDrawerRequested,
-            m_coreController->m_pageController, &PageController::unsupportedConnectDrawerRequested);
-
-    connect(m_coreController->m_connectionUiController, &ConnectionUiController::unsupportedConnectDrawerRequested,
-            m_coreController->m_pageController, &PageController::unsupportedConnectDrawerRequested);
 }
 
 void CoreSignalHandlers::initBackNavigationHandler()
@@ -552,14 +386,4 @@ void CoreSignalHandlers::initUpdateFoundHandler()
     connect(m_coreController->m_updateUiController, &UpdateUiController::updateFound, this, [this]() {
         emit m_coreController->m_pageController->goToPage(PageLoader::PageEnum::PageUpdate);
     });
-}
-
-void CoreSignalHandlers::initLocalProxyHandler()
-{
-    connect(m_coreController->m_connectionController, &ConnectionController::openConnectionRequested, m_coreController->m_localProxyController,
-            &LocalProxyController::onVpnConnectionRequested);
-    connect(m_coreController->m_localProxyController, &LocalProxyController::stoppedByVpn, m_coreController->m_pageController,
-            &PageController::showNotificationMessage);
-    connect(QCoreApplication::instance(), &QCoreApplication::aboutToQuit, m_coreController->m_localProxyController,
-            &LocalProxyController::disable);
 }

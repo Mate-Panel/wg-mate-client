@@ -14,21 +14,6 @@ import "../Config"
 PageType {
     id: root
 
-    Connections {
-        target: ApiNewsController
-        function onFetchNewsFinished() {
-            PageController.showBusyIndicator(false)
-        }
-        
-        function onErrorOccurred(errorCode, showError) {
-            if (showError) {
-                PageController.showErrorMessage(errorCode)
-                PageController.closePage()
-                PageController.showBusyIndicator(false)
-            }
-        }
-    }
-
     FlickableType {
         id: flickable
 
@@ -92,25 +77,6 @@ PageType {
                 Layout.leftMargin: 16
                 Layout.rightMargin: 16
 
-                visible: ServersUiController.hasServersFromGatewayApi
-
-                text: qsTr("News & Notifications")
-                icon.source: "qrc:/images/controls/news.svg"
-                showIconBadge: NewsModel.hasUnread && SettingsController.isNewsNotificationsEnabled()
-                trailingIconSource: "qrc:/images/controls/chevron-right.svg"
-
-                onClicked: {
-                    PageController.showBusyIndicator(true)
-                    ApiNewsController.fetchNews(true)
-                    PageController.goToPage(PageEnum.PageSettingsNewsNotifications)
-                }
-            }
-
-            ListItemType {
-                Layout.fillWidth: true
-                Layout.leftMargin: 16
-                Layout.rightMargin: 16
-
                 text: qsTr("Backup")
                 icon.source: "qrc:/images/controls/save.svg"
                 trailingIconSource: "qrc:/images/controls/chevron-right.svg"
@@ -128,20 +94,6 @@ PageType {
                 trailingIconSource: "qrc:/images/controls/chevron-right.svg"
 
                 onClicked: PageController.goToPage(PageEnum.PageSettingsAbout)
-            }
-
-            ListItemType {
-                Layout.fillWidth: true
-                Layout.leftMargin: 16
-                Layout.rightMargin: 16
-
-                visible: SettingsController.isDevModeEnabled
-
-                text: qsTr("Dev console")
-                icon.source: "qrc:/images/controls/bug.svg"
-                trailingIconSource: "qrc:/images/controls/chevron-right.svg"
-
-                onClicked: PageController.goToPage(PageEnum.PageDevMenu)
             }
 
             ListItemType {

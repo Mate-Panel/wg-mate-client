@@ -5,17 +5,11 @@
         <file>Components/ConfigContentSheet.qml</file>
         <file>Components/QrCodeCard.qml</file>
         <file>Components/ShareClientInfoSheet.qml</file>
-        <file>Components/CountryListItem.qml</file>
         <file>Components/FavoriteButton.qml</file>
         <file>Components/ServerListItem.qml</file>
         <file>Components/UpdateSupportDrawer.qml</file>
-        <file>Components/PromoBanner.qml</file>
         <file>Components/ConnectButton.qml</file>
-        <file>Components/CountryListStickyHeader.qml</file>
-        <file>Components/CountrySearchRow.qml</file>
-        <file>Components/CountrySectionHeader.qml</file>
         <file>Components/CountriesEmptyState.qml</file>
-        <file>Components/CountryUseCaseChips.qml</file>
         <file>Components/SortCountriesDrawer.qml</file>
         <file>Components/GamepadLoader.qml</file>
         <file>Components/HomeContainersListView.qml</file>
@@ -27,14 +21,10 @@
         <file>Components/SelectLanguageDrawer.qml</file>
         <file>Components/ServersListView.qml</file>
         <file>Components/SettingsContainersListView.qml</file>
-        <file>Components/BenefitRow.qml</file>
-        <file>Components/BenefitsPanel.qml</file>
-        <file>Components/SubscriptionExpiredDrawer.qml</file>
         <file>Components/TermsAndPrivacyText.qml</file>
         <file>Components/TransportProtoSelector.qml</file>
         <file>Components/AddSitePanel.qml</file>
         <file>Config/GlobalConfig.qml</file>
-        <file>Config/CountryRegionNames.qml</file>
         <file>Config/Dialogs.qml</file>
         <file>Config/qmldir</file>
         <file>Controls2/BackButtonType.qml</file>
@@ -45,7 +35,6 @@
         <file>Controls2/ListItemLabelType.qml</file>
         <file>Controls2/LoadingOverlayType.qml</file>
         <file>Controls2/LoaderRingType.qml</file>
-        <file>Controls2/CaptchaDialogType.qml</file>
         <file>Controls2/RecommendationBadgeType.qml</file>
         <file>Controls2/SelectableListItemType.qml</file>
         <file>Controls2/PurchaseOptionType.qml</file>
@@ -108,7 +97,6 @@
         <file>Modules/Style/AmneziaStyle.qml</file>
         <file>Modules/Style/qmldir</file>
         <file>Pages2/PageDeinstalling.qml</file>
-        <file>Pages2/PageDevMenu.qml</file>
         <file>Pages2/PageHome.qml</file>
         <file>Pages2/PageProtocolAwgSettings.qml</file>
         <file>Pages2/PageProtocolOpenVpnSettings.qml</file>
@@ -139,8 +127,6 @@
         <file>Pages2/PageServiceTorWebsiteSettings.qml</file>
         <file>Pages2/PageSettings.qml</file>
         <file>Pages2/PageSettingsAbout.qml</file>
-        <file>Pages2/PageSettingsApiAvailableCountries.qml</file>
-        <file>Pages2/PageSettingsApiServerInfo.qml</file>
         <file>Pages2/PageSettingsApplication.qml</file>
         <file>Pages2/PageSettingsAppSplitTunneling.qml</file>
         <file>Pages2/PageSettingsBackup.qml</file>
@@ -148,7 +134,6 @@
         <file>Pages2/PageSettingsDns.qml</file>
         <file>Pages2/PageSettingsKillSwitch.qml</file>
         <file>Pages2/PageSettingsKillSwitchExceptions.qml</file>
-        <file>Pages2/PageSettingsLocalProxy.qml</file>
         <file>Pages2/PageSettingsLogging.qml</file>
         <file>Pages2/PageSettingsLogViewer.qml</file>
         <file>Pages2/PageSettingsServerData.qml</file>
@@ -158,15 +143,9 @@
         <file>Pages2/PageSettingsServerServices.qml</file>
         <file>Pages2/PageSettingsServersList.qml</file>
         <file>Pages2/PageSettingsSplitTunneling.qml</file>
-        <file>Pages2/PageSettingsNewsNotifications.qml</file>
-        <file>Pages2/PageSettingsNewsDetail.qml</file>
         <file>Pages2/PageUpdate.qml</file>
         <file>Pages2/PageProtocolAwgClientSettings.qml</file>
         <file>Pages2/PageProtocolWireGuardClientSettings.qml</file>
-        <file>Pages2/PageSetupWizardApiFreeInfo.qml</file>
-        <file>Pages2/PageSetupWizardApiPremiumInfo.qml</file>
-        <file>Pages2/PageSetupWizardApiTrialEmail.qml</file>
-        <file>Pages2/PageSetupWizardApiServicesList.qml</file>
         <file>Pages2/PageSetupWizardConfigSource.qml</file>
         <file>Pages2/PageSetupWizardCredentials.qml</file>
         <file>Pages2/PageSetupWizardEasy.qml</file>
@@ -185,12 +164,7 @@
         <file>Controls2/ListViewType.qml</file>
         <file>Controls2/LinkButtonType.qml</file>
         <file>Controls2/SpinnerType.qml</file>
-        <file>Pages2/PageSettingsApiSupport.qml</file>
-        <file>Pages2/PageSettingsApiInstructions.qml</file>
-        <file>Pages2/PageSettingsApiNativeConfigs.qml</file>
-        <file>Pages2/PageSettingsApiDevices.qml</file>
         <file>Components/AwgTextField.qml</file>
-        <file>Pages2/PageSettingsApiSubscriptionKey.qml</file>
         <file>Components/SmartScroll.qml</file>
     </qresource>
 </RCC>

@@ -57,15 +57,6 @@ public:
     bool isAppsSplitTunnelingEnabled() const;
     void setAppsSplitTunnelingEnabled(bool enabled);
 
-    GatewayEnvironment gatewayEnvironment(bool isTestPurchase = false) const;
-    QString devGatewayEndpoint() const;
-    QString devGatewayProxyStorages() const;
-    QString devGatewayPublicKey() const;
-    void setDevGatewayConfig(const QString &endpoint, const QString &proxyStorages, const QString &publicKey);
-    bool isDevGatewayEnv() const;
-    void toggleDevGatewayEnv(bool enabled);
-    QByteArray readGatewayProxyUrls(const QString &cacheKey) const;
-    void writeGatewayProxyUrls(const QString &cacheKey, const QByteArray &proxyUrlsEncrypted);
 
     bool isKillSwitchEnabled() const;
     void setKillSwitchEnabled(bool enabled);
@@ -79,14 +70,6 @@ public:
     bool isScreenshotsEnabled() const;
     void setScreenshotsEnabled(bool enabled);
 
-    int countryListSortMode(const QString &listId) const;
-    void setCountryListSortMode(const QString &listId, int mode);
-    QStringList favoriteLocations(const QString &serverId) const;
-    void setFavoriteLocations(const QString &serverId, const QStringList &codes);
-    void removeFavoriteLocations(const QString &serverId);
-    void migrateLegacyFavoriteLocations(const QStringList &serverIds);
-    bool isNewsNotifications() const;
-    void setNewsNotifications(bool enabled);
 
     bool isAutoUpdateCheckEnabled() const;
     void setAutoUpdateCheckEnabled(bool enabled);
@@ -96,8 +79,6 @@ public:
     void setLogEnableDate(const QDateTime &date);
     
     QString getInstallationUuid(bool createIfNotExists) const;
-    QStringList getReadNewsIds() const;
-    void setReadNewsIds(const QStringList &ids);
 
     bool isHomeAdLabelVisible() const;
     void disableHomeAdLabel();
@@ -108,12 +89,6 @@ public:
     QByteArray xraySavedConfigs() const;
     void setXraySavedConfigs(const QByteArray &data);
 
-    QString localProxyOwnerId() const;
-    void setLocalProxyOwnerId(const QString &serverId);
-    quint16 localProxyPort() const;
-    void setLocalProxyPort(quint16 port);
-    bool isLocalProxyPortUserDefined() const;
-    void setLocalProxyPortUserDefined(bool userDefined);
 
 signals:
     void appLanguageChanged(QLocale locale);

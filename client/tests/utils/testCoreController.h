@@ -15,8 +15,6 @@ public:
         , m_appSettingsRepository(appSettingsRepositoryProtected())
         , m_serversModel(serversModelProtected())
         , m_containersModel(containersModelProtected())
-        , m_apiServicesModel(apiServicesModelProtected())
-        , m_newsModel(newsModelProtected())
         , m_allowedDnsModel(allowedDnsModelProtected())
         , m_appSplitTunnelingModel(appSplitTunnelingModelProtected())
         , m_ipSplitTunnelingModel(ipSplitTunnelingModelProtected())
@@ -37,12 +35,6 @@ public:
         , m_appSplitTunnelingController(appSplitTunnelingControllerProtected())
         , m_appSplitTunnelingUiController(appSplitTunnelingUiControllerProtected())
         , m_serversUiController(serversUiControllerProtected())
-        , m_servicesCatalogUiController(servicesCatalogUiControllerProtected())
-        , m_apiNewsUiController(apiNewsUiControllerProtected())
-        , m_subscriptionController(subscriptionControllerProtected())
-        , m_apiCountryModel(apiCountryModelProtected())
-        , m_apiCountryListModel(apiCountryListModelProtected())
-        , m_apiConfigsCountryListModel(apiConfigsCountryListModelProtected())
     {
     }
 
@@ -50,8 +42,6 @@ public:
     SecureAppSettingsRepository *m_appSettingsRepository;
     ServersModel *m_serversModel;
     ContainersModel *m_containersModel;
-    ApiServicesModel *m_apiServicesModel;
-    NewsModel *m_newsModel;
     AllowedDnsModel *m_allowedDnsModel;
     AppSplitTunnelingModel *m_appSplitTunnelingModel;
     IpSplitTunnelingModel *m_ipSplitTunnelingModel;
@@ -73,12 +63,6 @@ public:
     AppSplitTunnelingController *m_appSplitTunnelingController;
     AppSplitTunnelingUiController *m_appSplitTunnelingUiController;
     ServersUiController *m_serversUiController;
-    ServicesCatalogUiController *m_servicesCatalogUiController;
-    ApiNewsUiController *m_apiNewsUiController;
-    SubscriptionController *m_subscriptionController;
-    ApiCountryModel *m_apiCountryModel;
-    ApiCountryListModel *m_apiCountryListModel;
-    ApiCountryListModel *m_apiConfigsCountryListModel;
 };
 
 #endif // TESTCORECONTROLLER_H

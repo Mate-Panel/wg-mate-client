@@ -18,73 +18,11 @@ import "../Components"
 PageType {
     id: root
 
-    property var apiAvailableProtocols: []
-    property string apiCurrentProtocol: ""
-
-    readonly property bool isApiProtocolSelectionVisible: ServersUiController.isDefaultServerFromApi && root.apiAvailableProtocols.length > 0
     readonly property bool isOutdatedAwgWarningVisible: ServersUiController.defaultServerHasOutdatedAwgContainer
-
-    function updateApiProtocolState() {
-        if (ServersUiController.isDefaultServerFromApi) {
-            root.apiAvailableProtocols = SubscriptionUiController.availableProtocols(ServersUiController.defaultServerId)
-            root.apiCurrentProtocol = SubscriptionUiController.currentProtocol(ServersUiController.defaultServerId)
-        } else {
-            root.apiAvailableProtocols = []
-            root.apiCurrentProtocol = ""
-        }
-    }
 
     function openServerInfo() {
         ServersUiController.setProcessedServerId(ServersUiController.defaultServerId)
-
-        if (ServersUiController.isServerFromApi(ServersUiController.processedServerId)) {
-            if (ServersUiController.isServerCountrySelectionAvailable(ServersUiController.processedServerId)) {
-                PageController.goToPage(PageEnum.PageSettingsApiAvailableCountries)
-            } else {
-                PageController.showBusyIndicator(true)
-                let result = SubscriptionUiController.getAccountInfo(ServersUiController.processedServerId, false)
-                PageController.showBusyIndicator(false)
-                if (!result) {
-                    return
-                }
-
-                PageController.goToPage(PageEnum.PageSettingsApiServerInfo)
-            }
-        } else {
-            PageController.goToPage(PageEnum.PageSettingsServerInfo)
-        }
-    }
-
-    function openProtocolSelection() {
-        if (ConnectionController.isConnectionInProgress) {
-            PageController.showNotificationMessage(qsTr("Unable change protocol while trying to make an active connection"))
-            return
-        }
-        if (ConnectionController.isConnected) {
-            PageController.showNotificationMessage(qsTr("Cannot change protocol during active connection"))
-            return
-        }
-        protocolSelectionDrawer.open()
-    }
-
-    function protocolDisplayName(protocol) {
-        switch (protocol) {
-        case "awg": return "AmneziaWG"
-        case "vless": return "VLESS"
-        default: return protocol || ""
-        }
-    }
-
-    Component.onCompleted: {
-        root.updateApiProtocolState()
-    }
-
-    Connections {
-        target: ServersUiController
-
-        function onDefaultServerIdChanged() {
-            root.updateApiProtocolState()
-        }
+        PageController.goToPage(PageEnum.PageSettingsServerInfo)
     }
 
     Connections {
@@ -122,22 +60,6 @@ PageType {
 
                 onClicked: {
                     PageController.goToPage(PageEnum.PageSettingsLogging)
-                }
-            }
-
-            HomeInfoButton {
-                id: devGatewayButton
-
-                property bool isDevGatewayEnabled: SettingsController.isDevGatewayEnv
-
-                Layout.alignment: Qt.AlignHCenter
-
-                visible: SettingsController.isDevModeEnabled && isDevGatewayEnabled
-                largeText: true
-                text: qsTr("Dev gateway enabled")
-
-                onClicked: {
-                    PageController.goToPage(PageEnum.PageDevMenu)
                 }
             }
 
@@ -182,21 +104,6 @@ PageType {
 
                     parent: root
                 }
-            }
-
-            PromoBanner {
-                id: promoBanner
-
-                Layout.fillWidth: true
-                Layout.leftMargin: 16
-                Layout.rightMargin: 16
-                Layout.topMargin: 12
-
-                visible: ServersUiController.isAdVisible
-                text: ServersUiController.adHeader
-                subtitle: ServersUiController.adDescription
-
-                onClicked: Qt.openUrlExternally(ServersUiController.serverAdEndpoint(ServersUiController.defaultServerId))
             }
         }
     }
@@ -277,13 +184,9 @@ PageType {
             expanded: false
             pressed: collapsedBarMouseArea.pressed
             outdatedWarningVisible: root.isOutdatedAwgWarningVisible
-            protocolSelectionVisible: root.isApiProtocolSelectionVisible
-            protocolSelectable: root.apiAvailableProtocols.length > 1
-            protocolText: root.protocolDisplayName(root.apiAvailableProtocols.length > 1 ? root.apiCurrentProtocol : root.apiAvailableProtocols[0])
 
             onExpandRequested: drawer.open()
             onServerInfoRequested: root.openServerInfo()
-            onProtocolSelectionRequested: root.openProtocolSelection()
         }
     }
 
@@ -306,12 +209,8 @@ PageType {
                 anchors.right: parent.right
 
                 expanded: true
-                protocolSelectionVisible: root.isApiProtocolSelectionVisible
-                protocolSelectable: root.apiAvailableProtocols.length > 1
-                protocolText: root.protocolDisplayName(root.apiAvailableProtocols.length > 1 ? root.apiCurrentProtocol : root.apiAvailableProtocols[0])
 
                 onServerInfoRequested: root.openServerInfo()
-                onProtocolSelectionRequested: root.openProtocolSelection()
             }
 
             ColumnLayout {
@@ -329,8 +228,6 @@ PageType {
                     Layout.alignment: Qt.AlignHCenter
                     Layout.maximumWidth: parent.width - 32
                     Layout.topMargin: 16
-
-                    visible: !ServersUiController.isDefaultServerFromApi
 
                     text: ServersUiController.defaultServerDefaultContainerName
                     rightImageSource: "qrc:/images/controls/chevron-down.svg"
@@ -434,97 +331,6 @@ PageType {
                 }
 
                 Component.onCompleted: updateContainersModelFilters()
-            }
-        }
-    }
-
-    SheetType {
-        id: protocolSelectionDrawer
-
-        expandedHeight: Math.min(windowHeight * 0.9,
-                                 48 + 16 + protocolDrawerHeader.implicitHeight + 32
-                                 + protocolDrawerListView.contentHeight + protocolDrawerListView.bottomMargin)
-
-        ColumnLayout {
-            id: protocolDrawerContainer
-
-            anchors.fill: parent
-
-            spacing: 0
-
-            Item {
-                Layout.fillWidth: true
-                Layout.preferredHeight: 48
-
-                IconButtonType {
-                    id: protocolDrawerBackButton
-
-                    x: 4
-                    y: 0
-                    icon.source: "qrc:/images/controls/arrow-left.svg"
-                    Accessible.name: qsTr("Back")
-
-                    onClicked: protocolSelectionDrawer.close()
-                }
-            }
-
-            SectionHeaderType {
-                id: protocolDrawerHeader
-
-                Layout.fillWidth: true
-                Layout.topMargin: 16
-                Layout.leftMargin: 16
-                Layout.rightMargin: 16
-                Layout.bottomMargin: 32
-
-                headerText: qsTr("VPN protocol")
-            }
-
-            ListViewType {
-                id: protocolDrawerListView
-
-                Layout.fillWidth: true
-                Layout.fillHeight: true
-
-                leftMargin: 16
-                rightMargin: 16
-                bottomMargin: 16 + PageController.safeAreaBottomMargin
-
-                model: root.apiAvailableProtocols
-
-                delegate: RadioItemType {
-                    id: protocolDrawerRadioButton
-
-                    width: protocolDrawerListView.width - protocolDrawerListView.leftMargin - protocolDrawerListView.rightMargin
-
-                    showSeparator: index < protocolDrawerListView.count - 1
-
-                    text: root.protocolDisplayName(modelData)
-
-                    checked: modelData === root.apiCurrentProtocol
-
-                    onClicked: {
-                        protocolSelectionDrawer.close()
-
-                        if (modelData === root.apiCurrentProtocol) {
-                            return
-                        }
-
-                        if (ConnectionController.isConnected) {
-                            PageController.showNotificationMessage(qsTr("Cannot change protocol during active connection"))
-                            return
-                        }
-
-                        PageController.showBusyIndicator(true)
-                        ServersUiController.setProcessedServerId(ServersUiController.defaultServerId)
-                        SubscriptionUiController.setCurrentProtocol(ServersUiController.defaultServerId, modelData)
-                        if (!SubscriptionUiController.updateServiceFromGateway(ServersUiController.defaultServerId, "", "", true)) {
-                            SubscriptionUiController.setCurrentProtocol(ServersUiController.defaultServerId, root.apiCurrentProtocol)
-                        }
-                        root.updateApiProtocolState()
-                        PageController.showBusyIndicator(false)
-                    }
-                }
             }
         }
     }

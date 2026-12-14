@@ -176,35 +176,6 @@ PageType {
                 }
 
                 ListItemType {
-                    id: switcherNewsNotificationEnabledRow
-
-                    Layout.fillWidth: true
-
-                    visible: ServersUiController.hasServersFromGatewayApi
-
-                    text: qsTr("News Notification")
-                    subtitle: qsTr("Show a notification icon for unread news")
-
-                    onClicked: {
-                        switcherNewsNotificationEnabled.toggle()
-                        switcherNewsNotificationEnabled.toggled()
-                    }
-
-                    SwitchType {
-                        id: switcherNewsNotificationEnabled
-
-                        focusPolicy: Qt.NoFocus
-
-                        checked: SettingsController.isNewsNotificationsEnabled()
-                        onToggled: function() {
-                            if (checked !== SettingsController.isNewsNotificationsEnabled()) {
-                                SettingsController.toggleNewsNotificationsEnabled(checked)
-                            }
-                        }
-                    }
-                }
-
-                ListItemType {
                     id: switcherAutoUpdateCheckRow
 
                     Layout.fillWidth: true

@@ -38,7 +38,6 @@ SettingsController::SettingsController(SecureServersRepository* serversRepositor
       m_appSettingsRepository(appSettingsRepository)
 {
     m_appVersion = QString("%1 (%2, %3)").arg(QString(APP_VERSION), __DATE__, GIT_COMMIT_HASH);
-    m_isDevModeEnabled = m_appSettingsRepository->isDevGatewayEnv();
 }
 
 void SettingsController::toggleAmneziaDns(bool enable)
@@ -245,16 +244,6 @@ void SettingsController::toggleScreenshotsEnabled(bool enable)
     m_appSettingsRepository->setScreenshotsEnabled(enable);
 }
 
-bool SettingsController::isNewsNotificationsEnabled() const
-{
-    return m_appSettingsRepository->isNewsNotifications();
-}
-
-void SettingsController::toggleNewsNotificationsEnabled(bool enable)
-{
-    m_appSettingsRepository->setNewsNotifications(enable);
-}
-
 bool SettingsController::isAutoUpdateCheckEnabled() const
 {
     return m_appSettingsRepository->isAutoUpdateCheckEnabled();
@@ -288,47 +277,6 @@ void SettingsController::toggleStrictKillSwitch(bool enable)
 QString SettingsController::getInstallationUuid(bool createIfNotExists) const
 {
     return m_appSettingsRepository->getInstallationUuid(createIfNotExists);
-}
-
-void SettingsController::enableDevMode()
-{
-    m_isDevModeEnabled = true;
-}
-
-bool SettingsController::isDevModeEnabled() const
-{
-    return m_isDevModeEnabled;
-}
-
-QString SettingsController::devGatewayEndpoint() const
-{
-    return m_appSettingsRepository->devGatewayEndpoint();
-}
-
-QString SettingsController::devGatewayProxyStorages() const
-{
-    return m_appSettingsRepository->devGatewayProxyStorages();
-}
-
-QString SettingsController::devGatewayPublicKey() const
-{
-    return m_appSettingsRepository->devGatewayPublicKey();
-}
-
-void SettingsController::setDevGatewayConfig(const QString &endpoint, const QString &proxyStorages,
-                                             const QString &publicKey)
-{
-    m_appSettingsRepository->setDevGatewayConfig(endpoint, proxyStorages, publicKey);
-}
-
-bool SettingsController::isDevGatewayEnv() const
-{
-    return m_appSettingsRepository->isDevGatewayEnv();
-}
-
-void SettingsController::toggleDevGatewayEnv(bool enabled)
-{
-    m_appSettingsRepository->toggleDevGatewayEnv(enabled);
 }
 
 bool SettingsController::isHomeAdLabelVisible() const

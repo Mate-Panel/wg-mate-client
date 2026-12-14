@@ -227,39 +227,6 @@ PageType {
                 }
             }
 
-            ListItemType {
-                Layout.fillWidth: true
-                Layout.leftMargin: 16
-                Layout.rightMargin: 16
-
-                visible: ServersUiController.isServerFromApi(ServersUiController.processedServerId)
-
-                text: qsTr("Reset API config")
-                destructive: true
-
-                onClicked: {
-                    var headerText = qsTr("Do you want to reset API config?")
-                    var descriptionText = ""
-                    var yesButtonText = qsTr("Continue")
-                    var noButtonText = qsTr("Cancel")
-
-                    var yesButtonFunction = function() {
-                        if (ServersUiController.isDefaultServerCurrentlyProcessed() && ConnectionController.isConnected) {
-                            PageController.showNotificationMessage(qsTr("Cannot reset API config during active connection"))
-                        } else {
-                            PageController.showBusyIndicator(true)
-                            SubscriptionUiController.removeApiConfig(ServersUiController.processedServerId)
-                            PageController.showBusyIndicator(false)
-                        }
-                    }
-                    var noButtonFunction = function() {
-
-                    }
-
-                    Dialogs.askQuestion(headerText, descriptionText, yesButtonText, noButtonText, yesButtonFunction, noButtonFunction)
-                }
-            }
-
             Item {
                 Layout.fillWidth: true
                 Layout.preferredHeight: 16 + PageController.safeAreaBottomMargin

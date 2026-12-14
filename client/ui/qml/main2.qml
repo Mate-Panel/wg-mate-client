@@ -138,21 +138,6 @@ Window  {
         duration: 0
     }
 
-    CaptchaDialogType {
-        id: captchaDialog
-
-        onCaptchaSolved: function(captchaId, solution) {
-            PageController.showBusyIndicator(true)
-            Qt.callLater(function() {
-                SubscriptionUiController.onCaptchaSolved(captchaId, solution)
-            })
-        }
-
-        onRefreshCaptchaRequested: function() {
-            SubscriptionUiController.onRefreshCaptchaRequested()
-        }
-    }
-
     SheetType {
         id: privateKeyPassphraseDrawer
 
@@ -217,55 +202,6 @@ Window  {
         id: questionDrawer
     }
 
-    SubscriptionExpiredDrawer {
-        id: subscriptionExpiredDrawer
-    }
-
-    Connections {
-        target: PageController
-
-        function onUnsupportedConnectDrawerRequested() {
-            root.showUnsupportedConnectDrawer()
-        }
-    }
-
-    Connections {
-        target: SubscriptionUiController
-
-        function onSubscriptionExpiredOnServer() {
-            subscriptionExpiredDrawer.open()
-        }
-
-        function onCaptchaRequired(captchaId, captchaImageBase64, hint) {
-            if (captchaDialog.opened) {
-                PageController.showBusyIndicator(false)
-            }
-            captchaDialog.captchaId = captchaId
-            captchaDialog.captchaImageBase64 = captchaImageBase64
-            captchaDialog.hint = hint
-            captchaDialog.open()
-        }
-
-        function onCaptchaFlowDismissRequested() {
-            PageController.showBusyIndicator(false)
-            captchaDialog.close()
-        }
-
-        function onErrorOccurred(error) {
-            if (captchaDialog.opened) {
-                PageController.showBusyIndicator(false)
-            }
-        }
-    }
-
-    Connections {
-        target: SubscriptionUiController
-
-        function onRenewalLinkReceived(url) {
-            Qt.openUrlExternally(url)
-        }
-    }
-
     LoadingOverlayType {
         id: busyIndicator
 
@@ -273,28 +209,6 @@ Window  {
         z: 1
 
         blurSource: pageStart
-    }
-
-    function showUnsupportedConnectDrawer() {
-        let headerText = qsTr("This subscription format is no longer supported")
-        let descriptionText = qsTr("This legacy Amnezia subscription type can no longer be used to connect in this application version.\nRemove the server from the app to continue.")
-        let yesButtonText = qsTr("Continue")
-        let noButtonText = qsTr("Cancel")
-
-        let yesButtonFunction = function() {
-            if (ConnectionController.isConnected) {
-                PageController.showNotificationMessage(qsTr("Cannot remove server during active connection"))
-                return
-            }
-
-            PageController.showBusyIndicator(true)
-            InstallController.removeServer(ServersUiController.defaultServerId)
-            PageController.showBusyIndicator(false)
-        }
-        let noButtonFunction = function() {
-        }
-
-        showQuestionDrawer(headerText, descriptionText, yesButtonText, noButtonText, yesButtonFunction, noButtonFunction)
     }
 
     Connections {

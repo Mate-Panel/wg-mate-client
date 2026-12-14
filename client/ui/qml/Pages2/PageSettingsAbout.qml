@@ -171,18 +171,6 @@ PageType {
 
                         CaptionTextType {
                             text: SettingsController.getAppVersion()
-
-                            MouseArea {
-                                property int clickCount: 0
-                                anchors.fill: parent
-                                onClicked: {
-                                    if (clickCount > 10) {
-                                        SettingsController.enableDevMode()
-                                    } else {
-                                        clickCount++
-                                    }
-                                }
-                            }
                         }
 
                         IconButtonType {

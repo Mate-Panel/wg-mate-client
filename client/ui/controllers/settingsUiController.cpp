@@ -34,9 +34,6 @@ SettingsUiController::SettingsUiController(SettingsController* settingsControlle
 #endif
 
     m_settingsController->checkIfNeedDisableLogs();
-    if (m_settingsController->isDevGatewayEnv()) {
-        m_settingsController->enableDevMode();
-    }
 }
 
 void SettingsUiController::toggleAmneziaDns(bool enable)
@@ -206,16 +203,6 @@ void SettingsUiController::toggleScreenshotsEnabled(bool enable)
     m_settingsController->toggleScreenshotsEnabled(enable);
 }
 
-bool SettingsUiController::isNewsNotificationsEnabled()
-{
-    return m_settingsController->isNewsNotificationsEnabled();
-}
-
-void SettingsUiController::toggleNewsNotificationsEnabled(bool enable)
-{
-    m_settingsController->toggleNewsNotificationsEnabled(enable);
-}
-
 bool SettingsUiController::isAutoUpdateCheckEnabled()
 {
     return m_settingsController->isAutoUpdateCheckEnabled();
@@ -283,50 +270,6 @@ void SettingsUiController::requestNotificationPermission()
 QString SettingsUiController::getInstallationUuid()
 {
     return m_settingsController->getInstallationUuid();
-}
-
-void SettingsUiController::enableDevMode()
-{
-    m_settingsController->enableDevMode();
-    emit devModeEnabled();
-}
-
-bool SettingsUiController::isDevModeEnabled()
-{
-    return m_settingsController->isDevModeEnabled();
-}
-
-QString SettingsUiController::getDevGatewayEndpoint()
-{
-    return m_settingsController->devGatewayEndpoint();
-}
-
-QString SettingsUiController::getDevGatewayProxyStorages()
-{
-    return m_settingsController->devGatewayProxyStorages();
-}
-
-QString SettingsUiController::getDevGatewayPublicKey()
-{
-    return m_settingsController->devGatewayPublicKey();
-}
-
-void SettingsUiController::saveDevGatewayConfig(const QString &endpoint, const QString &proxyStorages,
-                                                const QString &publicKey)
-{
-    m_settingsController->setDevGatewayConfig(endpoint, proxyStorages, publicKey);
-    emit devGatewayConfigChanged();
-}
-
-bool SettingsUiController::isDevGatewayEnv()
-{
-    return m_settingsController->isDevGatewayEnv();
-}
-
-void SettingsUiController::toggleDevGatewayEnv(bool enabled)
-{
-    m_settingsController->toggleDevGatewayEnv(enabled);
-    emit devGatewayEnvChanged(enabled);
 }
 
 bool SettingsUiController::isOnTv()

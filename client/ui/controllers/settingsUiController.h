@@ -24,11 +24,6 @@ public:
     Q_PROPERTY(bool isKillSwitchEnabled READ isKillSwitchEnabled WRITE toggleKillSwitch NOTIFY killSwitchEnabledChanged)
     Q_PROPERTY(bool strictKillSwitchEnabled READ isStrictKillSwitchEnabled WRITE toggleStrictKillSwitch NOTIFY strictKillSwitchEnabledChanged)
 
-    Q_PROPERTY(bool isDevModeEnabled READ isDevModeEnabled NOTIFY devModeEnabled)
-    Q_PROPERTY(QString devGatewayEndpoint READ getDevGatewayEndpoint NOTIFY devGatewayConfigChanged)
-    Q_PROPERTY(QString devGatewayProxyStorages READ getDevGatewayProxyStorages NOTIFY devGatewayConfigChanged)
-    Q_PROPERTY(QString devGatewayPublicKey READ getDevGatewayPublicKey NOTIFY devGatewayConfigChanged)
-    Q_PROPERTY(bool isDevGatewayEnv READ isDevGatewayEnv WRITE toggleDevGatewayEnv NOTIFY devGatewayEnvChanged)
 
     Q_PROPERTY(bool isHomeAdLabelVisible READ isHomeAdLabelVisible NOTIFY isHomeAdLabelVisibleChanged)
     Q_PROPERTY(bool autoStartEnabled READ isAutoStartEnabled NOTIFY autoStartChanged)
@@ -67,8 +62,6 @@ public slots:
     bool isStartMinimizedEnabled();
     void toggleStartMinimized(bool enable);
 
-    bool isNewsNotificationsEnabled();
-    void toggleNewsNotificationsEnabled(bool enable);
 
     bool isAutoUpdateCheckEnabled();
     void toggleAutoUpdateCheckEnabled(bool enable);
@@ -89,15 +82,7 @@ public slots:
 
     QString getInstallationUuid();
 
-    void enableDevMode();
-    bool isDevModeEnabled();
 
-    QString getDevGatewayEndpoint();
-    QString getDevGatewayProxyStorages();
-    QString getDevGatewayPublicKey();
-    void saveDevGatewayConfig(const QString &endpoint, const QString &proxyStorages, const QString &publicKey);
-    bool isDevGatewayEnv();
-    void toggleDevGatewayEnv(bool enabled);
 
     bool isOnTv();
 
@@ -128,9 +113,6 @@ signals:
 
     void onNotificationStateChanged();
 
-    void devModeEnabled();
-    void devGatewayConfigChanged();
-    void devGatewayEnvChanged(bool enabled);
 
     void activityPaused();
     void activityResumed();

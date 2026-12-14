@@ -9,16 +9,10 @@
 #include "core/utils/routeModes.h"
 #include "core/utils/commonStructs.h"
 #include "core/utils/serverConfigUtils.h"
-#include "core/utils/constants/apiKeys.h"
-#include "core/utils/constants/apiConstants.h"
 #include "core/utils/constants/configKeys.h"
 #include "core/utils/networkUtilities.h"
 
 using namespace amnezia;
-
-namespace {
-    constexpr char prodGatewayEndpoint[] = "http://gw.amnezia.org:80/";
-}
 
 SecureAppSettingsRepository::SecureAppSettingsRepository(SecureQSettings* settings, QObject *parent)
     : QObject(parent), m_settings(settings)
@@ -268,71 +262,6 @@ void SecureAppSettingsRepository::setAppsSplitTunnelingEnabled(bool enabled)
     emit appsSplitTunnelingEnabledChanged(enabled);
 }
 
-GatewayEnvironment SecureAppSettingsRepository::gatewayEnvironment(bool isTestPurchase) const
-{
-    if (isTestPurchase) {
-        return { SANDBOX_AGW_ENDPOINT, QByteArray::fromBase64(SANDBOX_AGW_PUBLIC_KEY_B64), SANDBOX_S3_ENDPOINT, {}, true };
-    }
-    if (isDevGatewayEnv()) {
-        return {
-            devGatewayEndpoint(), QByteArray::fromBase64(devGatewayPublicKey().toUtf8()), devGatewayProxyStorages(), {}, true
-        };
-    }
-    return { prodGatewayEndpoint, QByteArray::fromBase64(PROD_AGW_PUBLIC_KEY_B64), PROD_S3_ENDPOINT,
-             FALLBACK_S3_ENDPOINT, false };
-}
-
-QString SecureAppSettingsRepository::devGatewayEndpoint() const
-{
-    return value("Conf/devGatewayEndpoint").toString();
-}
-
-QString SecureAppSettingsRepository::devGatewayProxyStorages() const
-{
-    return value("Conf/devGatewayProxyStorages").toString();
-}
-
-QString SecureAppSettingsRepository::devGatewayPublicKey() const
-{
-    return value("Conf/devGatewayPublicKey").toString();
-}
-
-void SecureAppSettingsRepository::setDevGatewayConfig(const QString &endpoint, const QString &proxyStorages,
-                                                      const QString &publicKey)
-{
-    setValue("Conf/devGatewayEndpoint", endpoint);
-    setValue("Conf/devGatewayProxyStorages", proxyStorages);
-    setValue("Conf/devGatewayPublicKey", publicKey);
-}
-
-bool SecureAppSettingsRepository::isDevGatewayEnv() const
-{
-    return value("Conf/devGatewayEnv", false).toBool();
-}
-
-void SecureAppSettingsRepository::toggleDevGatewayEnv(bool enabled)
-{
-    setValue("Conf/devGatewayEnv", enabled);
-}
-
-QByteArray SecureAppSettingsRepository::readGatewayProxyUrls(const QString &cacheKey) const
-{
-    if (cacheKey.isEmpty()) {
-        return {};
-    }
-
-    return value(QStringLiteral("Conf/proxyUrls/") + cacheKey).toByteArray();
-}
-
-void SecureAppSettingsRepository::writeGatewayProxyUrls(const QString &cacheKey, const QByteArray &proxyUrlsEncrypted)
-{
-    if (cacheKey.isEmpty()) {
-        return;
-    }
-
-    setValue(QStringLiteral("Conf/proxyUrls/") + cacheKey, proxyUrlsEncrypted);
-}
-
 bool SecureAppSettingsRepository::isKillSwitchEnabled() const
 {
     return value("Conf/killSwitchEnabled", true).toBool();
@@ -384,79 +313,6 @@ void SecureAppSettingsRepository::setScreenshotsEnabled(bool enabled)
     emit screenshotsEnabledChanged(enabled);
 }
 
-int SecureAppSettingsRepository::countryListSortMode(const QString &listId) const
-{
-    return value("Conf/countryListSortMode/" + listId, 0).toInt();
-}
-
-void SecureAppSettingsRepository::setCountryListSortMode(const QString &listId, int mode)
-{
-    setValue("Conf/countryListSortMode/" + listId, mode);
-}
-
-QStringList SecureAppSettingsRepository::favoriteLocations(const QString &serverId) const
-{
-    QStringList codes = value("Conf/favoriteLocations").toMap().value(serverId).toStringList();
-    codes.removeAll(QString());
-    codes.removeDuplicates();
-    codes.sort();
-    return codes;
-}
-
-void SecureAppSettingsRepository::setFavoriteLocations(const QString &serverId, const QStringList &codes)
-{
-    if (serverId.isEmpty()) {
-        return;
-    }
-    QVariantMap favorites = value("Conf/favoriteLocations").toMap();
-    if (codes.isEmpty()) {
-        favorites.remove(serverId);
-    } else {
-        favorites.insert(serverId, codes);
-    }
-    setValue("Conf/favoriteLocations", favorites);
-}
-
-void SecureAppSettingsRepository::removeFavoriteLocations(const QString &serverId)
-{
-    QVariantMap favorites = value("Conf/favoriteLocations").toMap();
-    if (favorites.remove(serverId) > 0) {
-        setValue("Conf/favoriteLocations", favorites);
-    }
-}
-
-void SecureAppSettingsRepository::migrateLegacyFavoriteLocations(const QStringList &serverIds)
-{
-    // Before per-subscription favorites the key held one list shared by all servers
-    const QVariant stored = value("Conf/favoriteLocations");
-    const int type = stored.typeId();
-    if (type != QMetaType::QStringList && type != QMetaType::QVariantList && type != QMetaType::QString) {
-        return;
-    }
-
-    QStringList codes = stored.toStringList();
-    codes.removeAll(QString());
-    codes.removeDuplicates();
-
-    QVariantMap favorites;
-    if (!codes.isEmpty()) {
-        for (const QString &serverId : serverIds) {
-            favorites.insert(serverId, codes);
-        }
-    }
-    setValue("Conf/favoriteLocations", favorites);
-}
-
-bool SecureAppSettingsRepository::isNewsNotifications() const
-{
-    return value("Conf/newsNotifications", true).toBool();
-}
-
-void SecureAppSettingsRepository::setNewsNotifications(bool enabled)
-{
-    setValue("Conf/newsNotifications", enabled);
-}
-
 bool SecureAppSettingsRepository::isAutoUpdateCheckEnabled() const
 {
     return value("Conf/autoUpdateCheck", true).toBool();
@@ -504,16 +360,6 @@ QString SecureAppSettingsRepository::getInstallationUuid(bool createIfNotExists)
     return uuid;
 }
 
-QStringList SecureAppSettingsRepository::getReadNewsIds() const
-{
-    return value("News/readIds").toStringList();
-}
-
-void SecureAppSettingsRepository::setReadNewsIds(const QStringList &ids)
-{
-    setValue("News/readIds", ids);
-}
-
 bool SecureAppSettingsRepository::isHomeAdLabelVisible() const
 {
     return value("Conf/homeAdLabelVisible", true).toBool();
@@ -557,32 +403,3 @@ void SecureAppSettingsRepository::setXraySavedConfigs(const QByteArray &data)
     setValue("Xray/savedConfigs", data);
 }
 
-QString SecureAppSettingsRepository::localProxyOwnerId() const
-{
-    return value("Conf/localProxyOwnerId", "").toString();
-}
-
-void SecureAppSettingsRepository::setLocalProxyOwnerId(const QString &serverId)
-{
-    setValue("Conf/localProxyOwnerId", serverId);
-}
-
-quint16 SecureAppSettingsRepository::localProxyPort() const
-{
-    return static_cast<quint16>(value("Conf/localProxyPort", 10808).toUInt());
-}
-
-void SecureAppSettingsRepository::setLocalProxyPort(quint16 port)
-{
-    setValue("Conf/localProxyPort", port);
-}
-
-bool SecureAppSettingsRepository::isLocalProxyPortUserDefined() const
-{
-    return value("Conf/localProxyPortUserDefined", false).toBool();
-}
-
-void SecureAppSettingsRepository::setLocalProxyPortUserDefined(bool userDefined)
-{
-    setValue("Conf/localProxyPortUserDefined", userDefined);
-}

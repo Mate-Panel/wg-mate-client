@@ -12,13 +12,9 @@ ColumnLayout {
     property bool expanded: false
     property bool pressed: false
     property bool outdatedWarningVisible: false
-    property bool protocolSelectionVisible: false
-    property bool protocolSelectable: false
-    property string protocolText
 
     signal expandRequested()
     signal serverInfoRequested()
-    signal protocolSelectionRequested()
 
 
     spacing: 0
@@ -63,17 +59,13 @@ ColumnLayout {
         Layout.topMargin: root.expanded ? 8 : 6
         Layout.leftMargin: 16
         Layout.rightMargin: 16
-        Layout.bottomMargin: (root.outdatedWarningVisible || root.protocolSelectionVisible) ? 8 : 16
+        Layout.bottomMargin: root.outdatedWarningVisible ? 8 : 16
 
-        enabled: ServersUiController.defaultServerImagePathCollapsed !== ""
+        enabled: false
 
         largeText: true
         maximumLineCount: 2
         text: ServersUiController.defaultServerDescriptionCollapsed
-        leftImageSource: ServersUiController.defaultServerImagePathCollapsed
-        leftImageColor: AmneziaStyle.color.transparent
-        leftImageWidth: 20
-        leftImageHeight: 15
         rightImageSource: enabled ? (root.expanded ? "qrc:/images/controls/chevron-down.svg" : "qrc:/images/controls/chevron-right.svg") : ""
 
         onClicked: root.serverInfoRequested()
@@ -91,23 +83,4 @@ ColumnLayout {
         text: qsTr("AmneziaWG 2.0 is outdated and no longer supported. Continued use requires a fresh installation of the AmneziaWG 3.1 container.")
     }
 
-    HomeInfoButton {
-        Layout.fillWidth: true
-        Layout.maximumWidth: implicitWidth
-        Layout.alignment: Qt.AlignHCenter
-        Layout.leftMargin: 16
-        Layout.rightMargin: 16
-        Layout.bottomMargin: 16
-
-        visible: root.protocolSelectionVisible
-        enabled: root.protocolSelectable
-
-        largeText: true
-        text: root.protocolText
-        leftImageSource: "qrc:/images/controls/arrow-left-right.svg"
-        leftImageColor: AmneziaStyle.color.iconSecondary
-        rightImageSource: enabled ? "qrc:/images/controls/chevron-down.svg" : ""
-
-        onClicked: root.protocolSelectionRequested()
-    }
 }

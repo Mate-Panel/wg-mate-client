@@ -34,9 +34,7 @@ PageType {
         return tabs
     }
 
-    property int currentTab: (ServersUiController.isServerFromApi(ServersUiController.processedServerId)
-                              && !ServersUiController.serverHasInstalledContainers(ServersUiController.processedServerId)) ?
-                                 root.pageSettingsServerData : root.pageSettingsServerProtocols
+    property int currentTab: root.pageSettingsServerProtocols
 
     property var processedServer
 
@@ -95,9 +93,7 @@ PageType {
                 if (root.processedServer == null) {
                     return ""
                 }
-                if (ServersUiController.isServerFromApi(ServersUiController.processedServerId)) {
-                    return root.processedServer.serverDescription
-                } else if (ServersUiController.isProcessedServerHasWriteAccess()) {
+                if (ServersUiController.isProcessedServerHasWriteAccess()) {
                     return root.processedServer.credentialsLogin + " · " + root.processedServer.hostName
                 } else {
                     return root.processedServer.hostName

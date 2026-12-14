@@ -10,11 +10,7 @@
 
 #include "amneziaApplication.h"
 #include "logger.h"
-#include "core/controllers/gatewayController.h"
-#include "core/utils/api/gatewayPayloadBuilder.h"
 #include "core/utils/appUiConfig.h"
-#include "core/utils/constants/apiConstants.h"
-#include "core/utils/constants/apiKeys.h"
 #include "core/utils/selfhosted/scriptsRegistry.h"
 
 #if defined(Q_OS_ANDROID)
@@ -35,18 +31,6 @@ namespace
     const QLatin1String kInstallerRemoteFileNamePattern("AmneziaVPN_%1_linux_x64.run");
     const QString kInstallerLocalPath = QStandardPaths::writableLocation(QStandardPaths::TempLocation) + "/AmneziaVPN.run";
 #endif
-
-    QStringList stringListFromJsonValue(const QJsonValue &value)
-    {
-        QStringList result;
-        for (const QJsonValue &item : value.toArray()) {
-            const QString text = item.toString();
-            if (!text.isEmpty()) {
-                result.append(text);
-            }
-        }
-        return result;
-    }
 }
 
 UpdateController::UpdateController(SecureAppSettingsRepository* appSettingsRepository, QObject *parent)
@@ -130,65 +114,7 @@ void UpdateController::setUpdateCheckRunning(bool running)
 
 void UpdateController::checkForUpdates()
 {
-#if !CLIENT_ENABLE_APP_UPDATES
-    return;
-#endif
-
-    if (m_updateCheckRunning || !m_appSettingsRepository) {
-        return;
-    }
-    setUpdateCheckRunning(true);
-
-    auto gatewayController = QSharedPointer<GatewayController>::create(
-            m_appSettingsRepository->gatewayEnvironment(), apiDefs::requestTimeoutMsecs,
-            m_appSettingsRepository->isStrictKillSwitchEnabled(), m_appSettingsRepository);
-
-    QJsonObject apiPayload = GatewayPayloadBuilder(m_appSettingsRepository).build();
-
-    // Workaround: wait before contacting gateway to avoid rate limit triggered by other requests (news etc.)
-    QTimer::singleShot(1000, this, [this, gatewayController, apiPayload]() {
-        gatewayController->postAsync(QStringLiteral("%1v1/app_update"), apiPayload)
-            .then(this, [this, gatewayController](QPair<ErrorCode, QByteArray> result) {
-                setUpdateCheckRunning(false);
-
-                auto [err, gatewayResponse] = result;
-                if (err != ErrorCode::NoError) {
-                    logger.error() << "Gateway request failed, error code:" << static_cast<int>(err);
-                    emit updateCheckFailed();
-                    return;
-                }
-
-                QJsonObject gatewayData = QJsonDocument::fromJson(gatewayResponse).object();
-                if (!gatewayData.value(apiDefs::key::updateAvailable).toBool()) {
-                    logger.info() << "No application update available";
-                    emit updateNotFound();
-                    return;
-                }
-
-                m_version = gatewayData.value(apiDefs::key::updateVersion).toString();
-                m_releaseDate = gatewayData.value(apiDefs::key::releaseDate).toString();
-                m_description = gatewayData.value(apiDefs::key::updateDescription).toString();
-                m_tags = stringListFromJsonValue(gatewayData.value(apiDefs::key::updateTags));
-                m_newFeatures = stringListFromJsonValue(gatewayData.value(apiDefs::key::newFeatures));
-                m_improvements = stringListFromJsonValue(gatewayData.value(apiDefs::key::improvements));
-                m_bugFixes = stringListFromJsonValue(gatewayData.value(apiDefs::key::bugFixes));
-                m_downloadBaseUrl = gatewayData.value(apiDefs::key::downloadBaseUrl).toString();
-                if (m_downloadBaseUrl.endsWith('/')) {
-                    m_downloadBaseUrl.chop(1);
-                }
-                m_releasePageUrl = gatewayData.value(apiDefs::key::releasePageUrl).toString();
-
-                if (m_version.isEmpty()) {
-                    logger.error() << "Update response has no version, ignoring";
-                    emit updateCheckFailed();
-                    return;
-                }
-
-                logger.info() << "Application update available:" << m_version;
-                setUpdateState(UpdateState::State::Idle);
-                emit updateFound();
-            });
-    });
+    emit updateNotFound();
 }
 
 void UpdateController::openStorePage() const

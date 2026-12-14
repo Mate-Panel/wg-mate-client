@@ -213,54 +213,6 @@ PageType {
         }
     }
 
-    Connections {
-        target: SubscriptionUiController
-
-        function onErrorOccurred(error) {
-            PageController.showErrorMessage(error)
-        }
-    }
-
-    Connections {
-        target: SubscriptionUiController
-
-        function onApiConfigRemoved(message) {
-            PageController.showNotificationMessage(message)
-        }
-
-        function onApiServerRemoved(message) {
-            if (!ServersUiController.getServersCount()) {
-                PageController.goToPageHome()
-            } else {
-                PageController.goToStartPage()
-                PageController.goToPage(PageEnum.PageSettingsServersList)
-            }
-            PageController.showNotificationMessage(message)
-        }
-
-        function onInstallServerFromApiFinished(message, preferredDefaultIndex) {
-            PageController.goToPageHome()
-            PageController.showNotificationMessage(message)
-        }
-
-        function onBackgroundPurchaseCompleted(message) {
-            if (!root.isTabBarShown) {
-                PageController.goToPageHome()
-            }
-            PageController.showNotificationMessage(message)
-        }
-
-        function onChangeApiCountryFinished(message) {
-            PageController.goToPageHome()
-            PageController.showNotificationMessage(message)
-        }
-
-        function onReloadServerFromApiFinished(message) {
-            PageController.goToPageHome()
-            PageController.showNotificationMessage(message)
-        }
-    }
-
     StackViewType {
         id: tabBarStackView
 
@@ -351,7 +303,6 @@ PageType {
 
             text: qsTr("Settings")
             icon.source: "qrc:/images/controls/settings.svg"
-            showBadge: ServersUiController.hasServersFromGatewayApi && NewsModel.hasUnread && SettingsController.isNewsNotificationsEnabled()
 
             onClicked: {
                 tabBarStackView.goToTabBarPage(PageEnum.PageSettings)

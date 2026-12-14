@@ -155,26 +155,24 @@ ProtocolConfig OpenVpnConfigurator::processConfigWithLocalSettings(const Connect
 
     QString config = protocolConfig.nativeConfig();
 
-    if (!settings.isApiConfig) {
-        QRegularExpression regex("redirect-gateway.*");
-        config.replace(regex, "");
+    QRegularExpression regex("redirect-gateway.*");
+    config.replace(regex, "");
 
-        if (settings.dns.primaryDns.contains(protocols::dns::amneziaDnsIp)) {
-            QRegularExpression dnsRegex("dhcp-option DNS " + settings.dns.secondaryDns);
-            config.replace(dnsRegex, "");
-        }
+    if (settings.dns.primaryDns.contains(protocols::dns::amneziaDnsIp)) {
+        QRegularExpression dnsRegex("dhcp-option DNS " + settings.dns.secondaryDns);
+        config.replace(dnsRegex, "");
+    }
 
-        if (!settings.splitTunneling.isSitesSplitTunnelingEnabled) {
-            config.append("\nredirect-gateway def1 ipv6 bypass-dhcp\n");
-            config.append("block-ipv6\n");
-        } else if (settings.splitTunneling.routeMode == RouteMode::VpnOnlyForwardSites) {
-            // no redirect-gateway
-        } else if (settings.splitTunneling.routeMode == RouteMode::VpnAllExceptSites) {
+    if (!settings.splitTunneling.isSitesSplitTunnelingEnabled) {
+        config.append("\nredirect-gateway def1 ipv6 bypass-dhcp\n");
+        config.append("block-ipv6\n");
+    } else if (settings.splitTunneling.routeMode == RouteMode::VpnOnlyForwardSites) {
+        // no redirect-gateway
+    } else if (settings.splitTunneling.routeMode == RouteMode::VpnAllExceptSites) {
 #if !defined(Q_OS_ANDROID) && !defined(Q_OS_IOS) && !defined(MACOS_NE)
-            config.append("\nredirect-gateway ipv6 !ipv4 bypass-dhcp\n");
+        config.append("\nredirect-gateway ipv6 !ipv4 bypass-dhcp\n");
 #endif
-            config.append("block-ipv6\n");
-        }
+        config.append("block-ipv6\n");
     }
 
 #ifndef MZ_WINDOWS

@@ -24,14 +24,12 @@ PageType {
     property string configContentHeaderText
     property string shareButtonText: qsTr("Share")
     property string copyButtonText: qsTr("Copy")
-    property bool isSelfHostedConfig: true
 
     property string configExtension: ".vpn"
     property string configCaption: qsTr("Save AmneziaVPN config")
     property string configFileName: "amnezia_config"
 
-    readonly property bool isQrCodeVisible: pageShareConnection.isSelfHostedConfig ? ExportController.qrCodesCount > 0
-                                                                                   : SubscriptionUiController.qrCodesCount > 0
+    readonly property bool isQrCodeVisible: ExportController.qrCodesCount > 0
 
     function copyText(field) {
         field.selectAll()
@@ -136,8 +134,6 @@ PageType {
                 Layout.leftMargin: 16
                 Layout.rightMargin: 16
 
-                visible: pageShareConnection.isSelfHostedConfig
-
                 variant: ButtonType.Secondary
                 text: qsTr("Show connection settings")
 
@@ -159,7 +155,7 @@ PageType {
                 visible: pageShareConnection.isQrCodeVisible
 
                 source: pageShareConnection.isQrCodeVisible
-                        ? (pageShareConnection.isSelfHostedConfig ? ExportController.qrCodes[0] : SubscriptionUiController.qrCodes[0])
+                        ? ExportController.qrCodes[0]
                         : ""
 
                 Timer {
@@ -170,13 +166,11 @@ PageType {
                     onTriggered: {
                         if (pageShareConnection.isQrCodeVisible) {
                             qrCodeCard.index++
-                            let qrCodesCount = pageShareConnection.isSelfHostedConfig ? ExportController.qrCodesCount
-                                                                                      : SubscriptionUiController.qrCodesCount
+                            let qrCodesCount = ExportController.qrCodesCount
                             if (qrCodeCard.index >= qrCodesCount) {
                                 qrCodeCard.index = 0
                             }
-                            qrCodeCard.source = pageShareConnection.isSelfHostedConfig ? ExportController.qrCodes[qrCodeCard.index]
-                                                                                       : SubscriptionUiController.qrCodes[qrCodeCard.index]
+                            qrCodeCard.source = ExportController.qrCodes[qrCodeCard.index]
                         }
                     }
                 }
@@ -189,9 +183,8 @@ PageType {
                 Layout.rightMargin: 16
 
                 visible: pageShareConnection.isQrCodeVisible
-                         && !(pageShareConnection.isSelfHostedConfig
-                              && (ExportController.config.startsWith("tg://")
-                                  || ExportController.config.startsWith("https://t.me")))
+                         && !(ExportController.config.startsWith("tg://")
+                              || ExportController.config.startsWith("https://t.me"))
 
                 horizontalAlignment: Text.AlignHCenter
                 color: AmneziaStyle.color.textTertiary
@@ -204,8 +197,7 @@ PageType {
                 Layout.leftMargin: 16
                 Layout.rightMargin: 16
 
-                visible: pageShareConnection.isSelfHostedConfig
-                         && pageShareConnection.configExtension === ".conf"
+                visible: pageShareConnection.configExtension === ".conf"
                          && !pageShareConnection.isQrCodeVisible
                          && ExportController.config !== ""
 

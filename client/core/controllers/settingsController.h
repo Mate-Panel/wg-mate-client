@@ -57,8 +57,6 @@ public:
     bool isScreenshotsEnabled() const;
     void toggleScreenshotsEnabled(bool enable);
 
-    bool isNewsNotificationsEnabled() const;
-    void toggleNewsNotificationsEnabled(bool enable);
 
     bool isAutoUpdateCheckEnabled() const;
     void toggleAutoUpdateCheckEnabled(bool enable);
@@ -71,17 +69,9 @@ public:
 
     QString getInstallationUuid(bool createIfNotExists = true) const;
 
-    void enableDevMode();
     
     QString nextAvailableServerName() const;
-    bool isDevModeEnabled() const;
 
-    QString devGatewayEndpoint() const;
-    QString devGatewayProxyStorages() const;
-    QString devGatewayPublicKey() const;
-    void setDevGatewayConfig(const QString &endpoint, const QString &proxyStorages, const QString &publicKey);
-    bool isDevGatewayEnv() const;
-    void toggleDevGatewayEnv(bool enabled);
 
     bool isHomeAdLabelVisible() const;
     void disableHomeAdLabel();
@@ -106,7 +96,6 @@ private:
 
     QString m_appVersion;
     QDateTime m_loggingDisableDate;
-    bool m_isDevModeEnabled = false;
 };
 
 #endif

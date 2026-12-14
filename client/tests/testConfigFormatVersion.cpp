@@ -6,7 +6,6 @@
 #include <QUuid>
 
 #include "utils/testCoreController.h"
-#include "core/models/api/apiV2ServerConfig.h"
 #include "core/models/selfhosted/nativeServerConfig.h"
 #include "core/models/selfhosted/selfHostedAdminServerConfig.h"
 #include "core/models/selfhosted/selfHostedUserServerConfig.h"
@@ -96,10 +95,6 @@ private slots:
         NativeServerConfig native;
         native.hostName = "1.1.1.1";
         QCOMPARE(native.toJson().value(configKey::formatVersion).toInt(-1), serverConfigUtils::currentConfigFormatVersion);
-
-        ApiV2ServerConfig api;
-        api.hostName = "1.1.1.1";
-        QCOMPARE(api.toJson().value(configKey::formatVersion).toInt(-1), serverConfigUtils::currentConfigFormatVersion);
     }
 
     void testImportAcceptsMissingAndCurrentVersion()

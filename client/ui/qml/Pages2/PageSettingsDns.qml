@@ -13,14 +13,6 @@ import "../Components"
 PageType {
     id: root
 
-    property bool isServerFromApi: ServersUiController.isDefaultServerFromApi
-
-    Component.onCompleted: {
-        if (root.isServerFromApi) {
-            PageController.showNotificationMessage(qsTr("Default server does not support custom DNS"))
-        }
-    }
-
     FlickableType {
         id: flickable
 
@@ -52,8 +44,6 @@ PageType {
                 Layout.bottomMargin: 24
 
                 spacing: 12
-
-                enabled: !root.isServerFromApi
 
                 TextFieldType {
                     id: primaryDns
@@ -95,8 +85,6 @@ PageType {
         anchors.bottomMargin: 8 + PageController.safeAreaBottomMargin
 
         spacing: 12
-
-        enabled: !root.isServerFromApi
 
         ButtonType {
             id: restoreDefaultButton
