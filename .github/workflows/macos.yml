@@ -2,11 +2,10 @@ name: macOS
 
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - macos
-    tags:
-      - 'v*'
+  workflow_call:
+    inputs:
+      version:
+        type: string
 
 permissions:
   contents: read
@@ -21,6 +20,7 @@ jobs:
     timeout-minutes: 180
     env:
       QT_VERSION: 6.10.3
+      MATELINK_VERSION: ${{ inputs.version }}
 
     steps:
       - uses: actions/checkout@v4
@@ -85,6 +85,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: check-results
+          name: check-macos
           path: deploy/check/
           if-no-files-found: ignore

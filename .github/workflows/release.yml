@@ -1,0 +1,89 @@
+name: Release
+
+on:
+  workflow_dispatch:
+  release:
+    types:
+      - published
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ github.event.release.tag_name }}
+    steps:
+      - name: Read version from tag
+        id: version
+        if: github.event_name == 'release'
+        run: |
+          if ! [[ "$TAG" =~ ^v[0-9]+\.[0-9]+(\.[0-9]+)?$ ]]; then
+            echo "::error::The release tag must look like v0.2 or v0.2.1"
+            exit 1
+          fi
+          echo "version=${TAG#v}" >> "$GITHUB_OUTPUT"
+
+      - name: Hide release from users until files are ready
+        if: github.event_name == 'release'
+        run: gh release edit "$TAG" --prerelease
+
+  android:
+    needs: prepare
+    uses: ./.github/workflows/android.yml
+    with:
+      version: ${{ needs.prepare.outputs.version }}
+    secrets:
+      ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+      ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+
+  windows:
+    needs: prepare
+    uses: ./.github/workflows/windows.yml
+    with:
+      version: ${{ needs.prepare.outputs.version }}
+
+  macos:
+    needs: prepare
+    uses: ./.github/workflows/macos.yml
+    with:
+      version: ${{ needs.prepare.outputs.version }}
+
+  publish:
+    if: github.event_name == 'release'
+    needs: [prepare, android, windows, macos]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ github.event.release.tag_name }}
+    steps:
+      - name: Download files
+        uses: actions/download-artifact@v4
+        with:
+          pattern: Matelink-*
+          path: files
+          merge-multiple: true
+
+      - name: Add files to release
+        run: |
+          cd files
+          test "$(ls | wc -l)" -eq 6
+          sha256sum * > SHA256SUMS.txt
+          gh release upload "$TAG" * --clobber
+
+      - name: Show release to users
+        if: ${{ !github.event.release.prerelease }}
+        run: gh release edit "$TAG" --prerelease=false --latest
