@@ -23,6 +23,7 @@ namespace PageLoader
         PageSettingsAppSplitTunneling,
         PageSettingsKillSwitch,
         PageSettingsKillSwitchExceptions,
+        PageSettingsKillSwitchAndroid,
 
         PageSetupWizardConfigSource,
         PageSetupWizardPanelLogin,

@@ -56,6 +56,7 @@ public:
     QPixmap getAppIcon(const QString &package, QSize *size, const QSize &requestedSize);
     bool isNotificationPermissionGranted();
     void setNotificationEnabled(bool enabled);
+    void openVpnSettings();
     void setAppLanguage(const QString &tag);
     bool requestAuthentication();
     void sendTouch(float x, float y);

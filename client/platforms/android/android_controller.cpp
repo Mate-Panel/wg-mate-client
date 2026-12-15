@@ -334,6 +334,11 @@ void AndroidController::setNotificationEnabled(bool enabled)
     callActivityMethod("setNotificationEnabled", "(Z)V", enabled);
 }
 
+void AndroidController::openVpnSettings()
+{
+    callActivityMethod("openVpnSettings", "()V");
+}
+
 bool AndroidController::requestAuthentication()
 {
     QEventLoop wait;

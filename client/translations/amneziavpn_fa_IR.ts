@@ -1157,6 +1157,41 @@
     </message>
 </context>
 <context>
+    <name>PageSettingsKillSwitchAndroid</name>
+    <message>
+        <source>KillSwitch</source>
+        <translation>KillSwitch</translation>
+    </message>
+    <message>
+        <source>Android can block the internet by itself whenever the VPN is off. You turn this on in your phone settings:</source>
+        <translation>اندروید خودش می‌تواند هر وقت VPN قطع است جلوی اینترنت را بگیرد. این گزینه را باید در تنظیمات گوشی روشن کنید:</translation>
+    </message>
+    <message>
+        <source>Connect to a server once, then open the VPN settings with the button below</source>
+        <translation>یک بار به سرور وصل شوید، بعد با دکمه‌ی پایین تنظیمات VPN را باز کنید</translation>
+    </message>
+    <message>
+        <source>Tap the gear next to Matelink</source>
+        <translation>چرخ‌دنده‌ی کنار Matelink را بزنید</translation>
+    </message>
+    <message>
+        <source>Turn on “Always-on VPN” and “Block connections without VPN”</source>
+        <translation>گزینه‌های «Always-on VPN» و «Block connections without VPN» را روشن کنید</translation>
+    </message>
+    <message>
+        <source>While this is on, nothing works without the VPN, including apps you excluded from it. To use the internet without the VPN, turn it off in the same place.</source>
+        <translation>تا وقتی این گزینه روشن است، هیچ برنامه‌ای بدون VPN اینترنت ندارد؛ حتی برنامه‌هایی که از VPN جدا کرده‌اید. برای استفاده از اینترنت بدون VPN، آن را از همان‌جا خاموش کنید.</translation>
+    </message>
+    <message>
+        <source>If you can&apos;t find these options, your phone doesn&apos;t support them.</source>
+        <translation>اگر این گزینه‌ها را پیدا نکردید، گوشی شما از آن‌ها پشتیبانی نمی‌کند.</translation>
+    </message>
+    <message>
+        <source>Open VPN settings</source>
+        <translation>باز کردن تنظیمات VPN</translation>
+    </message>
+</context>
+<context>
     <name>PageSettingsKillSwitch</name>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsKillSwitch.qml" line="37"/>

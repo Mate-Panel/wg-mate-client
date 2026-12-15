@@ -238,6 +238,15 @@ open class AmneziaVpnService : VpnService() {
 
         if (isAlwaysOn) {
             Log.d(TAG, "Start service via Always-on")
+            val serviceClass = savedServiceClass()
+            if (serviceClass != null && serviceClass != javaClass) {
+                ContextCompat.startForegroundService(
+                    this,
+                    Intent(this, serviceClass).putExtra(AFTER_PERMISSION_CHECK, true)
+                )
+                stopSelf(startId)
+                return START_NOT_STICKY
+            }
             connect()
         } else if (intent?.getBooleanExtra(AFTER_PERMISSION_CHECK, false) == true) {
             Log.d(TAG, "Start service after permission check")
@@ -630,6 +639,14 @@ open class AmneziaVpnService : VpnService() {
                 }
             }
         }
+    }
+
+    private fun savedServiceClass(): Class<out AmneziaVpnService>? = try {
+        VpnProto.get(JSONObject(Prefs.load<String>(PREFS_CONFIG_KEY)).getString("protocol")).serviceClass
+    } catch (e: JSONException) {
+        null
+    } catch (e: IllegalArgumentException) {
+        null
     }
 
     private fun parseConfigToJson(vpnConfig: String): JSONObject? =

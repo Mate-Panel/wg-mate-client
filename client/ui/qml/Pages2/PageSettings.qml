@@ -131,11 +131,11 @@ PageType {
                 }
 
                 SettingsRow {
-                    visible: !GC.isMobile()
+                    visible: !GC.isMobile() || Qt.platform.os === "android"
                     iconSource: "qrc:/images/controls/shield-check.svg"
                     text: qsTr("KillSwitch")
 
-                    onClicked: PageController.goToPage(PageEnum.PageSettingsKillSwitch)
+                    onClicked: PageController.goToPage(GC.isMobile() ? PageEnum.PageSettingsKillSwitchAndroid : PageEnum.PageSettingsKillSwitch)
                 }
             }
 

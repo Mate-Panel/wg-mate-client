@@ -1120,6 +1120,11 @@ class AmneziaActivity : QtActivity() {
             .show()
     }
 
+    @Suppress("unused")
+    fun openVpnSettings() {
+        startActivity(Intent(Settings.ACTION_VPN_SETTINGS))
+    }
+
     private fun openNotificationSettings() {
         startActivity(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).apply {
             putExtra(Settings.EXTRA_APP_PACKAGE, packageName)

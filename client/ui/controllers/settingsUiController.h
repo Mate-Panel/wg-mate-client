@@ -81,6 +81,7 @@ public slots:
 
     bool isNotificationPermissionGranted();
     void setNotificationEnabled(bool enabled);
+    void openVpnSettings();
 
     QString getInstallationUuid();
 

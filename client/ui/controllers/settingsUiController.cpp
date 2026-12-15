@@ -274,6 +274,13 @@ void SettingsUiController::setNotificationEnabled(bool enabled)
 #endif
 }
 
+void SettingsUiController::openVpnSettings()
+{
+#ifdef Q_OS_ANDROID
+    AndroidController::instance()->openVpnSettings();
+#endif
+}
+
 QString SettingsUiController::getInstallationUuid()
 {
     return m_settingsController->getInstallationUuid();
