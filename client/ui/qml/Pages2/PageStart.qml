@@ -212,6 +212,9 @@ PageType {
         target: UpdateNoticeController
 
         function onVersionChanged() {
+            if (UpdateNoticeController.version === "") {
+                return
+            }
             PageController.showNotificationMessage(qsTr("Version %1 is available. Open the menu to download it.").arg(UpdateNoticeController.version))
         }
     }

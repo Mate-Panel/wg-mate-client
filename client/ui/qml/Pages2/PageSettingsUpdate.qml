@@ -172,18 +172,21 @@ PageType {
                 }
             }
 
-            Text {
-                Layout.fillWidth: true
-                Layout.leftMargin: 4
-                Layout.rightMargin: 4
+            PageNote {
                 visible: root.available && UpdateNoticeController.canInstall
-                horizontalAlignment: Text.AlignLeft
-                wrapMode: Text.WordWrap
-                lineHeight: 1.25
                 text: qsTr("The VPN disconnects during the installation. The first time, your phone asks you to allow Matelink to install apps.")
-                color: "#A1A1AA"
-                font.family: AmneziaStyle.fontFamily
-                font.pixelSize: 13
+            }
+
+            SettingsGroup {
+                SettingsRow {
+                    enabled: !UpdateNoticeController.checking && !UpdateNoticeController.downloading
+                    text: qsTr("Get test versions")
+                    note: qsTr("New features sooner, may have problems")
+                    isSwitch: true
+                    switchedOn: UpdateNoticeController.testVersions
+
+                    onClicked: UpdateNoticeController.testVersions = !UpdateNoticeController.testVersions
+                }
             }
         }
     }

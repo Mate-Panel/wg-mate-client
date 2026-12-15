@@ -1167,6 +1167,14 @@
 <context>
     <name>PageSettingsUpdate</name>
     <message>
+        <source>Get test versions</source>
+        <translation>دریافت نسخه‌های آزمایشی</translation>
+    </message>
+    <message>
+        <source>New features sooner, may have problems</source>
+        <translation>امکانات زودتر، با احتمال ایراد</translation>
+    </message>
+    <message>
         <source>Checking for a new version…</source>
         <translation>در حال بررسی نسخه‌ی جدید…</translation>
     </message>

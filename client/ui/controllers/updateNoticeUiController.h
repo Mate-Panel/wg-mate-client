@@ -9,12 +9,15 @@
 #include <QPointer>
 
 class QNetworkReply;
+class QVersionNumber;
+class SecureAppSettingsRepository;
 
 class UpdateNoticeUiController : public QObject
 {
     Q_OBJECT
 
     Q_PROPERTY(QString version READ version NOTIFY versionChanged)
+    Q_PROPERTY(bool testVersions READ testVersions WRITE setTestVersions NOTIFY testVersionsChanged)
     Q_PROPERTY(bool canInstall READ canInstall CONSTANT)
     Q_PROPERTY(bool checking READ isChecking NOTIFY checkingChanged)
     Q_PROPERTY(bool downloading READ isDownloading NOTIFY downloadingChanged)
@@ -22,9 +25,11 @@ class UpdateNoticeUiController : public QObject
     Q_PROPERTY(double progress READ progress NOTIFY progressChanged)
 
 public:
-    explicit UpdateNoticeUiController(QObject *parent = nullptr);
+    explicit UpdateNoticeUiController(SecureAppSettingsRepository *appSettingsRepository, QObject *parent = nullptr);
 
     QString version() const;
+    bool testVersions() const;
+    void setTestVersions(bool enabled);
     bool canInstall() const;
     bool isChecking() const;
     bool isDownloading() const;
@@ -40,6 +45,7 @@ public slots:
 
 signals:
     void versionChanged();
+    void testVersionsChanged();
     void checkingChanged();
     void downloadingChanged();
     void readyChanged();
@@ -49,11 +55,15 @@ signals:
 
 private:
     void checkDaily();
+    void findFinalVersion();
+    void findTestVersion();
+    void checkPackage(const QVersionNumber &latest);
+    void finishCheck(bool success, const QVersionNumber &latest);
     void downloadPackage(const QByteArray &expectedHash);
     void finishDownload(bool success);
-    QNetworkReply *get(const QString &fileName);
-    QString packageName() const;
+    QNetworkReply *get(const QString &version, const QString &fileName);
 
+    SecureAppSettingsRepository *m_appSettingsRepository;
     QNetworkAccessManager m_network;
     QElapsedTimer m_lastCheck;
     QString m_version;

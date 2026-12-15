@@ -110,7 +110,7 @@ void CoreController::initControllers()
     m_panelLoginUiController = new PanelLoginUiController(m_panelSubscriptionController, this);
     setQmlContextProperty("PanelLoginController", m_panelLoginUiController);
 
-    m_updateNoticeUiController = new UpdateNoticeUiController(this);
+    m_updateNoticeUiController = new UpdateNoticeUiController(m_appSettingsRepository, this);
     setQmlContextProperty("UpdateNoticeController", m_updateNoticeUiController);
 
     m_toolsUiController = new ToolsUiController(this);
