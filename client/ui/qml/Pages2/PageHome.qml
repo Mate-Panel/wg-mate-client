@@ -2,7 +2,6 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Controls.impl
 import QtQuick.Layouts
-import QtQuick.Shapes
 
 import PageEnum 1.0
 import Style 1.0
@@ -88,32 +87,6 @@ PageType {
         color: "#0E0E11"
     }
 
-    Shape {
-        width: 560
-        height: 560
-        anchors.horizontalCenter: parent.horizontalCenter
-        y: column.y + connectArea.y + connectArea.height / 2 - 280
-        opacity: root.connected ? 1 : 0
-
-        Behavior on opacity {
-            NumberAnimation { duration: 300 }
-        }
-
-        ShapePath {
-            strokeWidth: -1
-            fillGradient: RadialGradient {
-                centerX: 280
-                centerY: 280
-                centerRadius: 280
-                focalX: 280
-                focalY: 280
-                GradientStop { position: 0; color: "#3DFB923C" }
-                GradientStop { position: 1; color: "#00FB923C" }
-            }
-            PathAngleArc { centerX: 280; centerY: 280; radiusX: 280; radiusY: 280; startAngle: 0; sweepAngle: 360 }
-        }
-    }
-
     ColumnLayout {
         id: column
 
@@ -131,15 +104,15 @@ PageType {
 
             Row {
                 anchors.centerIn: parent
-                spacing: 2
+                spacing: -5
                 LayoutMirroring.enabled: false
 
                 Image {
                     anchors.verticalCenter: parent.verticalCenter
-                    width: 40
-                    height: 40
+                    width: 52
+                    height: 52
                     source: "qrc:/images/matelinkMark.svg"
-                    sourceSize: Qt.size(40, 40)
+                    sourceSize: Qt.size(52, 52)
                 }
 
                 Text {
@@ -231,8 +204,6 @@ PageType {
         }
 
         Item {
-            id: connectArea
-
             Layout.fillWidth: true
             Layout.fillHeight: true
             Layout.minimumHeight: 120

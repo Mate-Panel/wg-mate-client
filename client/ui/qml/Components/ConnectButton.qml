@@ -12,14 +12,14 @@ Button {
 
     readonly property bool inProgress: ConnectionController.isConnectionInProgress
     readonly property bool connected: ConnectionController.isConnected && !inProgress
-    readonly property real coreSize: width * 160 / 208
+    readonly property real coreSize: width * 156 / 192
 
-    implicitWidth: 208
-    implicitHeight: 208
+    implicitWidth: 192
+    implicitHeight: 192
 
     padding: 0
     hoverEnabled: true
-    scale: root.down ? 0.97 : 1
+    scale: root.down ? 0.96 : 1
 
     Accessible.name: root.inProgress ? qsTr("Cancel") : root.connected ? qsTr("Disconnect") : qsTr("Connect")
 
@@ -36,48 +36,17 @@ Button {
     }
 
     background: Item {
-        Shape {
-            id: halo
-
-            readonly property real haloRadius: root.width * 0.64
-
-            anchors.centerIn: parent
-            width: haloRadius * 2
-            height: haloRadius * 2
-            opacity: root.connected ? 1 : 0
-
-            Behavior on opacity {
-                NumberAnimation { duration: 300 }
-            }
-
-            ShapePath {
-                strokeWidth: -1
-                fillGradient: RadialGradient {
-                    centerX: halo.haloRadius
-                    centerY: halo.haloRadius
-                    centerRadius: halo.haloRadius
-                    focalX: halo.haloRadius
-                    focalY: halo.haloRadius
-                    GradientStop { position: 0.55; color: "#80FB923C" }
-                    GradientStop { position: 1; color: "#00FB923C" }
-                }
-                PathAngleArc {
-                    centerX: halo.haloRadius
-                    centerY: halo.haloRadius
-                    radiusX: halo.haloRadius
-                    radiusY: halo.haloRadius
-                    startAngle: 0
-                    sweepAngle: 360
-                }
-            }
-        }
-
         Rectangle {
             anchors.fill: parent
             radius: width / 2
-            color: root.connected ? "#1FFB923C" : "#131318"
-            border.width: root.inProgress ? 4 : 1
-            border.color: root.connected ? "#66FB923C" : root.inProgress ? "#26262E" : "#23232B"
+            color: AmneziaStyle.color.transparent
+            border.width: root.inProgress ? 3 : 2
+            border.color: root.inProgress ? "#26262E" : "#7C4A22"
+            opacity: root.connected || root.inProgress ? 1 : 0
+
+            Behavior on opacity {
+                NumberAnimation { duration: 250 }
+            }
         }
 
         Shape {
@@ -88,16 +57,16 @@ Button {
             ShapePath {
                 fillColor: AmneziaStyle.color.transparent
                 strokeColor: "#FB923C"
-                strokeWidth: 4
+                strokeWidth: 3
                 capStyle: ShapePath.RoundCap
 
                 PathAngleArc {
                     centerX: root.width / 2
                     centerY: root.height / 2
-                    radiusX: root.width / 2 - 2
-                    radiusY: root.height / 2 - 2
+                    radiusX: root.width / 2 - 1.5
+                    radiusY: root.height / 2 - 1.5
                     startAngle: -90
-                    sweepAngle: 108
+                    sweepAngle: 94
                 }
             }
 
@@ -123,37 +92,19 @@ Button {
             width: root.coreSize
             height: root.coreSize
             radius: width / 2
-            border.width: 1
-            border.color: root.inProgress ? "#4A3420" : "#34343E"
-            gradient: Gradient {
-                GradientStop { position: 0; color: root.inProgress ? "#33261B" : "#2A2A33" }
-                GradientStop { position: 1; color: root.inProgress ? "#1C1712" : "#18181D" }
-            }
-        }
+            color: root.connected ? "#FB923C" : "#26262E"
 
-        Rectangle {
-            anchors.centerIn: parent
-            width: root.coreSize
-            height: root.coreSize
-            radius: width / 2
-            opacity: root.connected ? 1 : 0
-            gradient: Gradient {
-                GradientStop { position: 0; color: "#FDBA74" }
-                GradientStop { position: 0.45; color: "#FB923C" }
-                GradientStop { position: 1; color: "#E8590C" }
-            }
-
-            Behavior on opacity {
-                NumberAnimation { duration: 300 }
+            Behavior on color {
+                ColorAnimation { duration: 250 }
             }
         }
 
         IconImage {
             anchors.centerIn: parent
-            width: root.coreSize * 0.375
-            height: width
+            width: 54
+            height: 54
             source: "qrc:/images/controls/power.svg"
-            sourceSize: Qt.size(60, 60)
+            sourceSize: Qt.size(54, 54)
             color: root.connected ? "#1C0D02" : root.inProgress ? "#FDBA74" : "#F4F4F5"
         }
     }
