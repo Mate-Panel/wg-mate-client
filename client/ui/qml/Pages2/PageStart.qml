@@ -306,6 +306,19 @@ PageType {
     }
 
     Connections {
+        target: SmartConnectController
+
+        function onBestFound(serverName, latencyMsecs) {
+            PageController.showNotificationMessage(latencyMsecs > 0 ? qsTr("Best server: %1 (%2 ms)").arg(serverName).arg(latencyMsecs)
+                                                                    : qsTr("Best server: %1").arg(serverName))
+        }
+
+        function onNothingFound() {
+            PageController.showErrorMessage(qsTr("None of the servers responded. Check your internet connection."))
+        }
+    }
+
+    Connections {
         target: tabBarStackView.currentItem
         ignoreUnknownSignals: true
 

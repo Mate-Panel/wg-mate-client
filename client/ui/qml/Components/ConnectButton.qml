@@ -10,7 +10,7 @@ import "../Controls2"
 Button {
     id: root
 
-    readonly property bool inProgress: ConnectionController.isConnectionInProgress
+    readonly property bool inProgress: ConnectionController.isConnectionInProgress || SmartConnectController.running
     readonly property bool connected: ConnectionController.isConnected && !inProgress
     readonly property real coreSize: width * 156 / 192
     readonly property bool animating: connected && visible && Qt.application.state === Qt.ApplicationActive
@@ -127,7 +127,7 @@ Button {
                         PauseAnimation { duration: index * 1200 }
 
                         ParallelAnimation {
-                            loops: Animation.Infinite
+                            loops: 3
 
                             NumberAnimation {
                                 target: wave
@@ -166,7 +166,13 @@ Button {
         cursorShape: Qt.PointingHandCursor
     }
 
-    onClicked: ConnectionController.connectButtonClicked()
+    onClicked: {
+        if (SmartConnectController.running) {
+            SmartConnectController.cancel()
+        } else {
+            ConnectionController.connectButtonClicked()
+        }
+    }
 
     Keys.onEnterPressed: root.clicked()
     Keys.onReturnPressed: root.clicked()

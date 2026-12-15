@@ -33,6 +33,7 @@ public:
     bool isConnected() const;
     bool isConnectionInProgress() const;
     bool isCancellable() const;
+    bool isPreparing() const;
     QString connectionStateText() const;
 
 public slots:

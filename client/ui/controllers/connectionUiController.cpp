@@ -235,6 +235,11 @@ bool ConnectionUiController::isCancellable() const
     return m_state == Vpn::ConnectionState::Connecting || m_state == Vpn::ConnectionState::Reconnecting;
 }
 
+bool ConnectionUiController::isPreparing() const
+{
+    return m_state == Vpn::ConnectionState::Preparing;
+}
+
 bool ConnectionUiController::isConnected() const
 {
     return m_isConnected;

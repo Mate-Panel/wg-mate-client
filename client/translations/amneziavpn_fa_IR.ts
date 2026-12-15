@@ -410,37 +410,6 @@
     </message>
 </context>
 <context>
-    <name>HomeSplitTunnelingDrawer</name>
-    <message>
-        <source>Split tunneling</source>
-        <translation>جداسازی ترافیک</translation>
-    </message>
-    <message>
-        <source>This server sets its own split tunneling, so the site list has no effect.</source>
-        <translation>این سرور جداسازی خودش را دارد و لیست سایت‌ها اثری ندارد.</translation>
-    </message>
-    <message>
-        <source>Choose which sites and apps go through the VPN.</source>
-        <translation>مشخص کنید کدام سایت‌ها و برنامه‌ها از VPN رد شوند.</translation>
-    </message>
-    <message>
-        <source>Split by site</source>
-        <translation>جداسازی بر اساس سایت</translation>
-    </message>
-    <message>
-        <source>Split by app</source>
-        <translation>جداسازی بر اساس برنامه</translation>
-    </message>
-    <message>
-        <source>On</source>
-        <translation>روشن</translation>
-    </message>
-    <message>
-        <source>Off</source>
-        <translation>خاموش</translation>
-    </message>
-</context>
-<context>
     <name>ListEntryRow</name>
     <message>
         <source>Remove %1</source>
@@ -766,6 +735,22 @@
 </context>
 <context>
     <name>PageServers</name>
+    <message>
+        <source>Connect to the best server</source>
+        <translation>اتصال به بهترین سرور</translation>
+    </message>
+    <message>
+        <source>Connecting to the best server…</source>
+        <translation>اتصال به بهترین سرور…</translation>
+    </message>
+    <message>
+        <source>Testing server %1 of %2</source>
+        <translation>تست سرور %1 از %2</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>انصراف</translation>
+    </message>
     <message>
         <source>Connection method</source>
         <translation>روش اتصال</translation>
@@ -1665,6 +1650,34 @@ Already installed containers were found on the server. All installed containers 
 <context>
     <name>PageHome</name>
     <message>
+        <source>Ping</source>
+        <translation>پینگ</translation>
+    </message>
+    <message>
+        <source>Measuring…</source>
+        <translation>در حال اندازه‌گیری…</translation>
+    </message>
+    <message>
+        <source>Tap to check</source>
+        <translation>برای تست بزنید</translation>
+    </message>
+    <message>
+        <source>No response</source>
+        <translation>بدون پاسخ</translation>
+    </message>
+    <message>
+        <source>Connecting to the best server…</source>
+        <translation>اتصال به بهترین سرور…</translation>
+    </message>
+    <message>
+        <source>Finding the best server…</source>
+        <translation>پیدا کردن بهترین سرور…</translation>
+    </message>
+    <message>
+        <source>Testing server %1 of %2</source>
+        <translation>تست سرور %1 از %2</translation>
+    </message>
+    <message>
         <source>Automatic</source>
         <translation>خودکار</translation>
     </message>
@@ -1703,18 +1716,6 @@ Already installed containers were found on the server. All installed containers 
     <message>
         <source>Change server</source>
         <translation>تغییر سرور</translation>
-    </message>
-    <message>
-        <source>Split tunneling</source>
-        <translation>جداسازی ترافیک</translation>
-    </message>
-    <message>
-        <source>On</source>
-        <translation>روشن</translation>
-    </message>
-    <message>
-        <source>Off</source>
-        <translation>خاموش</translation>
     </message>
     <message>
         <source>of %1</source>
@@ -6085,6 +6086,18 @@ Only one can be active at a time: VPN or local proxy</source>
 </context>
 <context>
     <name>PageStart</name>
+    <message>
+        <source>Best server: %1 (%2 ms)</source>
+        <translation>بهترین سرور: %1 (%2 ms)</translation>
+    </message>
+    <message>
+        <source>Best server: %1</source>
+        <translation>بهترین سرور: %1</translation>
+    </message>
+    <message>
+        <source>None of the servers responded. Check your internet connection.</source>
+        <translation>هیچ سروری جواب نداد. اتصال اینترنت را بررسی کنید.</translation>
+    </message>
     <message>
         <source>Servers</source>
         <translation>سرورها</translation>

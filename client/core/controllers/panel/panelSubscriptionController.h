@@ -3,6 +3,7 @@
 
 #include <functional>
 
+#include <QElapsedTimer>
 #include <QJsonArray>
 #include <QJsonObject>
 #include <QNetworkAccessManager>
@@ -78,6 +79,7 @@ private:
     ImportController *m_importController;
     QNetworkAccessManager m_network;
     QTimer m_refreshTimer;
+    QElapsedTimer m_lastRefresh;
     bool m_syncing = false;
     int m_pendingRefreshes = 0;
     bool m_refreshFailed = false;

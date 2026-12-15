@@ -16,11 +16,14 @@ PageType {
 
     signal serversTabRequested()
 
-    readonly property bool inProgress: ConnectionController.isConnectionInProgress
+    readonly property bool inProgress: ConnectionController.isConnectionInProgress || SmartConnectController.running
+    readonly property string progressTitle: !SmartConnectController.running ? ConnectionController.connectionStateText
+                                            : SmartConnectController.finishing ? qsTr("Connecting to the best server…") : qsTr("Finding the best server…")
+    readonly property string progressNote: SmartConnectController.running && !SmartConnectController.finishing
+                                           ? root.localDigits(qsTr("Testing server %1 of %2").arg(SmartConnectController.step).arg(SmartConnectController.total))
+                                           : SmartConnectController.running || ConnectionController.isCancellable ? qsTr("Tap again to cancel") : qsTr("Please wait a moment")
     readonly property bool connected: ConnectionController.isConnected && !inProgress
-    readonly property bool splitTunneling: IpSplitTunnelingController.isSplitTunnelingEnabled
-                                           || AppSplitTunnelingController.isSplitTunnelingEnabled
-                                           || ServersUiController.isDefaultServerDefaultContainerHasSplitTunneling
+    readonly property int latency: LatencyController.latency
     readonly property string protocolName: ServersUiController.defaultServerDefaultContainerName
     readonly property string serverName: ServersUiController.serverTitle(ServersUiController.defaultServerId)
     readonly property string serverFlag: ServersUiController.serverFlag(ServersUiController.defaultServerId)
@@ -30,9 +33,6 @@ PageType {
         const parts = [root.protocolName]
         if (LocationController.currentId === "") {
             parts.unshift(qsTr("Automatic"))
-        }
-        if (root.location.ping > 0) {
-            parts.push(root.localDigits(String(root.location.ping)) + " ms")
         }
         return parts.join(" · ")
     }
@@ -82,7 +82,7 @@ PageType {
     Timer {
         interval: 1000
         repeat: true
-        running: root.connected
+        running: root.connected && Qt.application.state === Qt.ApplicationActive
         triggeredOnStart: true
         onTriggered: root.now = Date.now()
     }
@@ -185,7 +185,7 @@ PageType {
 
             Text {
                 text: root.connected ? qsTr("You are connected")
-                                     : root.inProgress ? ConnectionController.connectionStateText : qsTr("You are not connected")
+                                     : root.inProgress ? root.progressTitle : qsTr("You are not connected")
                 color: "#F4F4F5"
                 font.family: AmneziaStyle.fontFamily
                 font.pixelSize: 22
@@ -201,7 +201,7 @@ PageType {
 
             text: root.connected ? root.clockText()
                                  : !root.inProgress ? qsTr("Tap the button to connect")
-                                                    : ConnectionController.isCancellable ? qsTr("Tap again to cancel") : qsTr("Please wait a moment")
+                                                    : root.progressNote
             color: root.connected ? "#FDBA74" : "#A1A1AA"
             font.family: AmneziaStyle.fontFamily
             font.pixelSize: root.connected ? 16 : 14
@@ -277,7 +277,7 @@ PageType {
                                 property real mbps: index === 0 ? ConnectionController.downloadMbps : ConnectionController.uploadMbps
 
                                 Behavior on mbps {
-                                    NumberAnimation { duration: 950; easing.type: Easing.InOutSine }
+                                    NumberAnimation { duration: 500; easing.type: Easing.InOutSine }
                                 }
 
                                 Layout.fillWidth: true
@@ -421,7 +421,7 @@ PageType {
                 leftPadding: 16
                 rightPadding: 16
                 opacity: down ? 0.6 : 1
-                Accessible.name: qsTr("Split tunneling")
+                Accessible.name: qsTr("Ping")
 
                 contentItem: RowLayout {
                     spacing: 12
@@ -434,9 +434,9 @@ PageType {
                             anchors.centerIn: parent
                             width: 20
                             height: 20
-                            source: "qrc:/images/controls/split-tunneling.svg"
+                            source: "qrc:/images/controls/gauge.svg"
                             sourceSize: Qt.size(20, 20)
-                            color: root.splitTunneling ? "#FB923C" : "#A1A1AA"
+                            color: root.connected ? "#FB923C" : "#A1A1AA"
                         }
                     }
 
@@ -444,7 +444,7 @@ PageType {
                         Layout.fillWidth: true
                         horizontalAlignment: Text.AlignLeft
                         elide: Text.ElideRight
-                        text: qsTr("Split tunneling")
+                        text: qsTr("Ping")
                         color: "#F4F4F5"
                         font.family: AmneziaStyle.fontFamily
                         font.pixelSize: 14
@@ -452,23 +452,18 @@ PageType {
                     }
 
                     Text {
-                        text: root.splitTunneling ? qsTr("On") : qsTr("Off")
-                        color: root.splitTunneling ? "#FDBA74" : "#A1A1AA"
+                        text: LatencyController.measuring ? qsTr("Measuring…") : root.latency > 0 ? root.localDigits(String(root.latency)) + " ms"
+                              : root.latency < 0 ? qsTr("No response") : root.connected ? qsTr("Tap to check") : "—"
+                        color: LatencyController.measuring || root.latency === 0 ? "#A1A1AA" : root.latency > 0 && root.latency < 150 ? "#4ADE80"
+                               : root.latency > 0 && root.latency < 300 ? "#FDBA74" : "#F87171"
                         font.family: AmneziaStyle.fontFamily
-                        font.pixelSize: 13
-                    }
-
-                    IconImage {
-                        Layout.preferredWidth: 18
-                        Layout.preferredHeight: 18
-                        source: "qrc:/images/controls/chevron-right.svg"
-                        sourceSize: Qt.size(18, 18)
-                        rotation: root.rightToLeft ? 180 : 0
-                        color: "#8B8B94"
+                        font.pixelSize: 14
+                        font.weight: Font.Bold
+                        font.features: { "tnum": 1 }
                     }
                 }
 
-                onClicked: homeSplitTunnelingDrawer.open()
+                onClicked: LatencyController.measure()
             }
         }
 
@@ -547,11 +542,5 @@ PageType {
                 }
             }
         }
-    }
-
-    HomeSplitTunnelingDrawer {
-        id: homeSplitTunnelingDrawer
-
-        parent: root
     }
 }

@@ -198,6 +198,13 @@ void CoreController::initControllers()
     m_serversUiController = new ServersUiController(m_serversController, m_settingsController, m_serversModel, m_containersModel, m_defaultServerContainersModel, this);
     setQmlContextProperty("ServersUiController", m_serversUiController);
 
+    m_smartConnectUiController = new SmartConnectUiController(m_connectionUiController, m_serversUiController, m_appSettingsRepository, this);
+    setQmlContextProperty("SmartConnectController", m_smartConnectUiController);
+
+    m_latencyUiController = new LatencyUiController(m_connectionUiController, m_appSettingsRepository, this);
+    connect(m_locationUiController, &LocationUiController::selected, m_latencyUiController, &LatencyUiController::reset);
+    setQmlContextProperty("LatencyController", m_latencyUiController);
+
     m_ipSplitTunnelingUiController = new IpSplitTunnelingUiController(m_ipSplitTunnelingController, m_ipSplitTunnelingModel, this);
     setQmlContextProperty("IpSplitTunnelingController", m_ipSplitTunnelingUiController);
 

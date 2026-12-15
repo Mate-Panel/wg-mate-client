@@ -1,9 +1,11 @@
 #include "panelSubscriptionController.h"
 
 #include <QDateTime>
+#include <QGuiApplication>
 #include <QJsonDocument>
 #include <QNetworkReply>
 #include <QNetworkRequest>
+#include <QSysInfo>
 #include <QUrlQuery>
 
 #include "core/controllers/selfhosted/importController.h"
@@ -14,6 +16,8 @@
 #include "version.h"
 
 #ifdef Q_OS_ANDROID
+    #include <QJniObject>
+
     #include "platforms/android/android_controller.h"
 #endif
 
@@ -29,6 +33,45 @@ namespace
         return baseUrl.toString(QUrl::StripTrailingSlash) + QStringLiteral("/api/sub/")
                 + QString::fromUtf8(QUrl::toPercentEncoding(token));
     }
+
+    QString deviceId()
+    {
+#ifdef Q_OS_ANDROID
+        const QJniObject context = QNativeInterface::QAndroidApplication::context();
+        const QJniObject resolver = context.callObjectMethod("getContentResolver", "()Landroid/content/ContentResolver;");
+        return QJniObject::callStaticObjectMethod("android/provider/Settings$Secure", "getString",
+                                                  "(Landroid/content/ContentResolver;Ljava/lang/String;)Ljava/lang/String;",
+                                                  resolver.object(), QJniObject::fromString(QStringLiteral("android_id")).object<jstring>())
+                .toString();
+#else
+        return QString::fromLatin1(QSysInfo::machineUniqueId());
+#endif
+    }
+
+    QString deviceModel()
+    {
+#ifdef Q_OS_ANDROID
+        QString maker = QJniObject::getStaticObjectField<jstring>("android/os/Build", "MANUFACTURER").toString();
+        const QString model = QJniObject::getStaticObjectField<jstring>("android/os/Build", "MODEL").toString();
+        if (maker.isEmpty() || model.startsWith(maker, Qt::CaseInsensitive)) {
+            return model;
+        }
+        maker[0] = maker.at(0).toUpper();
+        return maker + QLatin1Char(' ') + model;
+#else
+        return QSysInfo::prettyProductName();
+#endif
+    }
+
+    void setDeviceHeaders(QNetworkRequest &request)
+    {
+        static const QByteArray id = deviceId().toLatin1();
+        static const QByteArray model = QUrl::toPercentEncoding(deviceModel(), " ");
+        request.setRawHeader("X-Hwid", id);
+        request.setRawHeader("X-Device-Os", QSysInfo::productType().toLatin1());
+        request.setRawHeader("X-Ver-Os", QSysInfo::productVersion().toLatin1());
+        request.setRawHeader("X-Device-Model", model);
+    }
 }
 
 PanelSubscriptionController::PanelSubscriptionController(SecureServersRepository *serversRepository,
@@ -39,7 +82,16 @@ PanelSubscriptionController::PanelSubscriptionController(SecureServersRepository
       m_appSettingsRepository(appSettingsRepository),
       m_importController(importController)
 {
-    connect(&m_refreshTimer, &QTimer::timeout, this, &PanelSubscriptionController::refreshAll);
+    connect(&m_refreshTimer, &QTimer::timeout, this, [this]() {
+        if (QGuiApplication::applicationState() == Qt::ApplicationActive) {
+            refreshAll();
+        }
+    });
+    connect(qApp, &QGuiApplication::applicationStateChanged, this, [this](Qt::ApplicationState state) {
+        if (state == Qt::ApplicationActive && m_lastRefresh.isValid() && m_lastRefresh.hasExpired(refreshIntervalMsecs)) {
+            refreshAll();
+        }
+    });
     m_refreshTimer.start(refreshIntervalMsecs);
     QTimer::singleShot(3000, this, &PanelSubscriptionController::refreshAll);
 
@@ -191,6 +243,7 @@ void PanelSubscriptionController::requestJson(const QByteArray &method, const QU
     QNetworkRequest request(url);
     request.setTransferTimeout(requestTimeoutMsecs);
     request.setHeader(QNetworkRequest::UserAgentHeader, QStringLiteral("Matelink/%1").arg(QStringLiteral(APP_VERSION)));
+    setDeviceHeaders(request);
 
     QByteArray payload;
     if (!body.isEmpty()) {
@@ -281,6 +334,7 @@ void PanelSubscriptionController::refreshAll()
 
     m_pendingRefreshes = records.size();
     m_refreshFailed = false;
+    m_lastRefresh.start();
     emit refreshStarted();
     for (const QJsonValue &value : records) {
         const QJsonObject record = value.toObject();

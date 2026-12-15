@@ -18,8 +18,10 @@
 #include "core/controllers/selfhosted/exportController.h"
 #include "ui/controllers/qml/focusController.h"
 #include "ui/controllers/importUiController.h"
+#include "ui/controllers/latencyUiController.h"
 #include "ui/controllers/locationUiController.h"
 #include "ui/controllers/panelLoginUiController.h"
+#include "ui/controllers/smartConnectUiController.h"
 #include "core/controllers/panel/panelSubscriptionController.h"
 #include "core/controllers/selfhosted/importController.h"
 #include "ui/controllers/selfhosted/installUiController.h"
@@ -159,6 +161,8 @@ private:
     PanelSubscriptionController* m_panelSubscriptionController;
     PanelLoginUiController* m_panelLoginUiController;
     LocationUiController* m_locationUiController;
+    SmartConnectUiController* m_smartConnectUiController;
+    LatencyUiController* m_latencyUiController;
     ExportUiController* m_exportUiController;
     SettingsUiController* m_settingsUiController;
     LogsUiController* m_logsUiController;

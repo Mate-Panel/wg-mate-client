@@ -17,6 +17,7 @@ PageType {
     property double now: Date.now()
     property var groups: []
 
+    readonly property int serverCount: groups.reduce((count, group) => count + group.servers.length, 0)
     readonly property bool compact: LocationController.available && groups.length === 1 && groups[0].nodeCount === 1 && groups[0].servers.length <= 3
 
     function localDigits(text) {
@@ -100,7 +101,7 @@ PageType {
     Timer {
         interval: 30000
         repeat: true
-        running: true
+        running: Qt.application.state === Qt.ApplicationActive
         onTriggered: root.now = Date.now()
     }
 
@@ -191,6 +192,65 @@ PageType {
 
             spacing: 28
 
+            Button {
+                id: bestServerButton
+
+                Layout.fillWidth: true
+                Layout.preferredHeight: 56
+
+                visible: root.serverCount > 1
+
+                background: Rectangle {
+                    radius: 16
+                    color: SmartConnectController.running ? "#18181D" : bestServerButton.down ? "#F97316" : "#FB923C"
+                    border.width: SmartConnectController.running ? 1 : 0
+                    border.color: "#FB923C"
+
+                    Behavior on color {
+                        ColorAnimation { duration: 150 }
+                    }
+                }
+
+                contentItem: Item {
+                    Row {
+                        anchors.centerIn: parent
+                        spacing: 10
+
+                        IconImage {
+                            anchors.verticalCenter: parent.verticalCenter
+                            width: 20
+                            height: 20
+                            visible: !SmartConnectController.running
+                            source: "qrc:/images/controls/bolt.svg"
+                            sourceSize: Qt.size(20, 20)
+                            color: "#1C0D02"
+                        }
+
+                        SpinnerType {
+                            anchors.verticalCenter: parent.verticalCenter
+                            visible: SmartConnectController.running
+                            size: SpinnerType.Regular
+                            color: "#FB923C"
+                        }
+
+                        Text {
+                            anchors.verticalCenter: parent.verticalCenter
+                            text: !SmartConnectController.running ? qsTr("Connect to the best server")
+                                  : SmartConnectController.finishing ? qsTr("Connecting to the best server…")
+                                  : root.localDigits(qsTr("Testing server %1 of %2").arg(SmartConnectController.step).arg(SmartConnectController.total))
+                            color: SmartConnectController.running ? "#F4F4F5" : "#1C0D02"
+                            font.family: AmneziaStyle.fontFamily
+                            font.pixelSize: 15
+                            font.weight: Font.Bold
+                        }
+                    }
+                }
+
+                Accessible.name: SmartConnectController.running ? qsTr("Cancel") : qsTr("Connect to the best server")
+
+                onClicked: SmartConnectController.running ? SmartConnectController.cancel() : SmartConnectController.start()
+            }
+
             ColumnLayout {
                 Layout.fillWidth: true
                 visible: root.compact && root.groups[0].servers.length > 1
@@ -252,6 +312,7 @@ PageType {
 
                                 onClicked: {
                                     if (!methodButton.current) {
+                                        SmartConnectController.stop()
                                         ConnectionController.switchServer(modelData.id)
                                     }
                                 }
@@ -329,7 +390,7 @@ PageType {
                             id: card
 
                             readonly property bool selected: modelData.id === ServersUiController.defaultServerId
-                            readonly property bool inProgress: selected && ConnectionController.isConnectionInProgress
+                            readonly property bool inProgress: selected && (ConnectionController.isConnectionInProgress || SmartConnectController.running)
                             readonly property bool connected: selected && ConnectionController.isConnected && !inProgress
 
                             Layout.fillWidth: true
@@ -451,6 +512,7 @@ PageType {
 
                                 onClicked: {
                                     if (!card.selected) {
+                                        SmartConnectController.stop()
                                         ConnectionController.switchServer(modelData.id)
                                     }
                                 }
