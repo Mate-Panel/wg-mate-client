@@ -71,6 +71,7 @@ public:
 
     void openConnectionByIndex(int serverIndex);
     void importConfigFromData(const QString &data);
+    void openPanelLink(const QString &link);
     void updateTranslator(const QLocale &locale);
 
 signals:

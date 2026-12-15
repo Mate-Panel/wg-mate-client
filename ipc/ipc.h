@@ -8,7 +8,7 @@
 
 #include "../client/core/utils/utilities.h"
 
-#define IPC_SERVICE_URL "local:AmneziaVpnIpcInterface"
+#define IPC_SERVICE_URL "local:MatelinkIpcInterface"
 
 namespace amnezia {
 
@@ -16,7 +16,6 @@ enum PermittedProcess {
     Invalid,
     OpenVPN,
     Wireguard,
-    Tun2Socks,
     CertUtil,
     PermittedProcessCount
 };
@@ -30,8 +29,6 @@ inline QString permittedProcessPath(PermittedProcess pid)
             return Utils::wireguardExecPath();
         case PermittedProcess::CertUtil:
             return Utils::certUtilPath();
-        case PermittedProcess::Tun2Socks:
-            return Utils::tun2socksPath();
         default:
             return "";
     }
@@ -71,10 +68,6 @@ inline QStringList sanitizeArguments(PermittedProcess proc, const QStringList &a
         });
         break;
     }
-    case Tun2Socks:
-        namedArgs["-device"] = [](const QString& v) { return v.startsWith("tun://"); };
-        namedArgs["-proxy"] = [](const QString& v) { return v.startsWith("socks5://"); };
-        break;
     case CertUtil:
         return args;
     default:

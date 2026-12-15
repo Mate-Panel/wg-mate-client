@@ -9,6 +9,11 @@
 
 #include "mozilla/localsocketcontroller.h"
 
+namespace
+{
+    constexpr int statusIntervalMsecs = 1000;
+}
+
 WireguardProtocol::WireguardProtocol(const QJsonObject &configuration, QObject *parent)
     : VpnProtocol(configuration, parent)
 {
@@ -16,7 +21,9 @@ WireguardProtocol::WireguardProtocol(const QJsonObject &configuration, QObject *
     connect(m_impl.get(), &ControllerImpl::connected, this,
             [this](const QString &pubkey, const QDateTime &connectionTimestamp) {
                 setConnectionState(Vpn::ConnectionState::Connected);
+                m_statusTimer.start(statusIntervalMsecs);
             });
+    connect(&m_statusTimer, &QTimer::timeout, m_impl.get(), &ControllerImpl::checkStatus);
     connect(m_impl.get(), &ControllerImpl::statusUpdated, this,
             [this](const QString& serverIpv4Gateway,
                    const QString& deviceIpv4Address, uint64_t txBytes,
@@ -26,6 +33,9 @@ WireguardProtocol::WireguardProtocol(const QJsonObject &configuration, QObject *
 
                 if (!serverIpv4Gateway.isEmpty()) {
                     m_vpnGateway = serverIpv4Gateway;
+                }
+                if (!serverIpv4Gateway.isEmpty()) {
+                    setBytesChanged(rxBytes, txBytes);
                 }
                 if (!deviceIpv4Address.isEmpty()) {
                     m_vpnLocalAddress = deviceIpv4Address;
@@ -38,7 +48,10 @@ WireguardProtocol::WireguardProtocol(const QJsonObject &configuration, QObject *
             });
 
     connect(m_impl.get(), &ControllerImpl::disconnected, this,
-            [this]() { setConnectionState(Vpn::ConnectionState::Disconnected); });
+            [this]() {
+                m_statusTimer.stop();
+                setConnectionState(Vpn::ConnectionState::Disconnected);
+            });
     m_impl->initialize(nullptr, nullptr);
 }
 

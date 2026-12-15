@@ -30,6 +30,10 @@ ConnectionUiController::ConnectionUiController(ConnectionController* connectionC
 
 #ifdef Q_OS_ANDROID
     connect(AndroidController::instance(), &AndroidController::statisticsUpdated, this, &ConnectionUiController::onStatisticsUpdated);
+#else
+    connect(m_connectionController, &ConnectionController::bytesChanged, this, [this](quint64 receivedBytes, quint64 sentBytes) {
+        onStatisticsUpdated(m_rxBytes + receivedBytes, m_txBytes + sentBytes, static_cast<qint64>(m_connectedAt));
+    });
 #endif
 
     m_state = Vpn::ConnectionState::Disconnected;

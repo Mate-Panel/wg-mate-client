@@ -32,7 +32,6 @@ public:
     static QString openVpnExecPath();
     static QString wireguardExecPath();
     static QString certUtilPath();
-    static QString tun2socksPath();
 
     static void logException(const std::exception &e);
     static void logException(const std::exception_ptr &eptr = std::current_exception());

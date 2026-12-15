@@ -203,6 +203,10 @@ void AmneziaApplication::init()
     });
 #endif
 
+#ifdef AMNEZIA_DESKTOP
+    m_coreController->openPanelLink(arguments().last());
+#endif
+
     if (m_parser.isSet(m_optConnect)) {
         bool ok = false;
         int idx = m_parser.value(m_optConnect).toInt(&ok);
@@ -277,7 +281,12 @@ void AmneziaApplication::startLocalServer() {
     QObject::connect(server, &QLocalServer::newConnection, this, [server, this]() {
         if (server) {
             QLocalSocket *clientConnection = server->nextPendingConnection();
-            clientConnection->deleteLater();
+            connect(clientConnection, &QLocalSocket::disconnected, this, [clientConnection, this]() {
+                if (m_coreController) {
+                    m_coreController->openPanelLink(QString::fromUtf8(clientConnection->readAll()));
+                }
+                clientConnection->deleteLater();
+            });
         }
         emit m_coreController->pageController()->raiseMainWindow(); //TODO
     });

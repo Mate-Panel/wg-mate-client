@@ -349,7 +349,8 @@ PageType {
                 horizontalAlignment: Text.AlignHCenter
                 wrapMode: Text.WordWrap
                 lineHeight: 1.4
-                text: qsTr("When you continue, your phone model, Android version, app version and a device ID are sent to your provider.")
+                text: GC.isMobile() ? qsTr("When you continue, your phone model, Android version, app version and a device ID are sent to your provider.")
+                                    : qsTr("When you continue, your system version, app version and a device ID are sent to your provider.")
                 color: "#A1A1AA"
                 font.family: AmneziaStyle.fontFamily
                 font.pixelSize: 12

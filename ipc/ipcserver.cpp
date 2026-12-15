@@ -12,12 +12,10 @@
 #include <QRemoteObjectNode>
 #include <QString>
 #include <QStringList>
-#include <QTcpServer>
 
 #include "logger.h"
 #include "router.h"
 #include "killswitch.h"
-#include "xray.h"
 
 #ifdef Q_OS_WIN
     #include "tapcontroller_win.h"
@@ -303,65 +301,4 @@ bool IpcServer::refreshKillSwitch(bool enabled)
 #endif
 
     return KillSwitch::instance()->refresh(enabled);
-}
-
-bool IpcServer::xrayStart(const QString& cfg)
-{
-#ifdef MZ_DEBUG
-    qDebug() << "IpcServer::xrayStart";
-#endif
-
-    return Xray::getInstance().start(cfg) != 0;
-}
-
-bool IpcServer::xrayStop()
-{
-#ifdef MZ_DEBUG
-    qDebug() << "IpcServer::xrayStop";
-#endif
-
-    return Xray::getInstance().stopAny();
-}
-
-qint64 IpcServer::xrayStartOwned(const QString& cfg)
-{
-#ifdef MZ_DEBUG
-    qDebug() << "IpcServer::xrayStartOwned";
-#endif
-
-    return Xray::getInstance().start(cfg);
-}
-
-bool IpcServer::xrayStopOwned(qint64 token)
-{
-#ifdef MZ_DEBUG
-    qDebug() << "IpcServer::xrayStopOwned";
-#endif
-
-    return Xray::getInstance().stop(token);
-}
-
-qint64 IpcServer::xrayCurrentToken()
-{
-#ifdef MZ_DEBUG
-    qDebug() << "IpcServer::xrayCurrentToken";
-#endif
-
-    return Xray::getInstance().currentToken();
-}
-
-bool IpcServer::isTcpPortAvailable(int port)
-{
-#ifdef MZ_DEBUG
-    qDebug() << "IpcServer::isTcpPortAvailable" << port;
-#endif
-
-    if (port < 1 || port > 65535) {
-        return false;
-    }
-
-    QTcpServer server;
-    const bool available = server.listen(QHostAddress::LocalHost, static_cast<quint16>(port));
-    server.close();
-    return available;
 }

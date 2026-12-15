@@ -27,6 +27,8 @@ bool isAnotherInstanceRunning()
     QLocalSocket socket;
     socket.connectToServer(APP_INSTANCE_NAME);
     if (socket.waitForConnected(500)) {
+        socket.write(QCoreApplication::arguments().last().toUtf8());
+        socket.waitForBytesWritten(500);
         qWarning() << APPLICATION_NAME << "is already running";
         return true;
     }

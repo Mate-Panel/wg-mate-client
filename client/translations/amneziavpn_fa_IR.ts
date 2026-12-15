@@ -1356,6 +1356,10 @@
 <context>
     <name>PageSetupWizardConfigSource</name>
     <message>
+        <source>When you continue, your system version, app version and a device ID are sent to your provider.</source>
+        <translation>با ادامه، نسخه‌ی سیستم، نسخه‌ی برنامه و یک شناسه‌ی دستگاه برای سرویس‌دهنده‌ی شما فرستاده می‌شود.</translation>
+    </message>
+    <message>
         <source>When you continue, your phone model, Android version, app version and a device ID are sent to your provider.</source>
         <translation>با ادامه، مدل گوشی، نسخه‌ی اندروید، نسخه‌ی برنامه و یک شناسه‌ی دستگاه برای سرویس‌دهنده‌ی شما فرستاده می‌شود.</translation>
     </message>

@@ -277,6 +277,13 @@ void CoreController::openConnectionByIndex(int serverIndex)
     m_connectionUiController->toggleConnection();
 }
 
+void CoreController::openPanelLink(const QString &link)
+{
+    if (link.startsWith(QStringLiteral("matelink://"), Qt::CaseInsensitive)) {
+        m_panelLoginUiController->openLink(link);
+    }
+}
+
 void CoreController::importConfigFromData(const QString &data)
 {
     if (!m_importController)

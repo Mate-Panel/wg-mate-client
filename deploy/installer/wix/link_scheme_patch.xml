@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CPackWiXPatch>
+    <CPackWiXFragment Id="CM_CP_AmneziaVPN.Matelink.exe">
+        <RegistryKey Root="HKLM" Key="SOFTWARE\Classes\matelink">
+            <RegistryValue Type="string" Value="URL:Matelink" />
+            <RegistryValue Name="URL Protocol" Type="string" Value="" />
+            <RegistryValue Key="shell\open\command" Type="string" Value="&quot;[#CM_FP_AmneziaVPN.Matelink.exe]&quot; &quot;%1&quot;" />
+        </RegistryKey>
+    </CPackWiXFragment>
+</CPackWiXPatch>
