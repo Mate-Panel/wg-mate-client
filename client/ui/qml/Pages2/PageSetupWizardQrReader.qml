@@ -1,7 +1,6 @@
 import QtQuick
-import QtQuick.Controls
+import QtQuick.Controls.Basic
 import QtQuick.Layouts
-import QtQuick.Dialogs
 
 import PageEnum 1.0
 import QRCodeReader 1.0

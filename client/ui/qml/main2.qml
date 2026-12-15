@@ -1,8 +1,7 @@
 import QtQuick
 import QtQuick.Window
-import QtQuick.Controls
+import QtQuick.Controls.Basic
 import QtQuick.Layouts
-import QtQuick.Dialogs
 
 import PageEnum 1.0
 import Style 1.0
@@ -189,16 +188,9 @@ Window  {
         questionDrawer.open()
     }
 
-    FileDialog {
-        id: mainFileDialog
-        objectName: "mainFileDialog"
-
-        property bool isSaveMode: false
-
-        fileMode: isSaveMode ? FileDialog.SaveFile : FileDialog.OpenFile
-
-        onAccepted: SystemController.fileDialogClosed(true)
-        onRejected: SystemController.fileDialogClosed(false)
+    Loader {
+        active: GC.isDesktop()
+        source: "qrc:/ui/desktop/MainFileDialog.qml"
     }
 
     Loader {

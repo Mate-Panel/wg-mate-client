@@ -32,6 +32,9 @@ android {
     packaging {
         // compress .so binary libraries
         jniLibs.useLegacyPackaging = true
+        dex.useLegacyPackaging = true
+        jniLibs.excludes += listOf("gif", "icns", "ico", "jpeg", "tga", "tiff", "wbmp", "webp")
+            .map { "**/libplugins_imageformats_q${it}_*.so" }
     }
 
     val abiList = qtTargetAbiList.split(",")
@@ -65,6 +68,11 @@ android {
                 resources.excludes += "DebugProbesKt.bin"
             }
             signingConfig = signingConfigs["release"]
+            isMinifyEnabled = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            packaging {
+                jniLibs.excludes += "**/libplugins_qmltooling_*.so"
+            }
         }
 
         create("fdroid") {

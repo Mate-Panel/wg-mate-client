@@ -91,4 +91,7 @@
         <file>Controls2/ListViewType.qml</file>
         <file>Controls2/SpinnerType.qml</file>
     </qresource>
+    <qresource prefix="/ui/desktop">
+        <file alias="MainFileDialog.qml">../desktop/MainFileDialog.qml</file>
+    </qresource>
 </RCC>

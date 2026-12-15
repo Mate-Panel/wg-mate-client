@@ -1,0 +1,6 @@
+-dontobfuscate
+-keepattributes *Annotation*,Signature,InnerClasses,EnclosingMethod,SourceFile,LineNumberTable
+-keep class org.qtproject.** { *; }
+-keep class org.amnezia.** { *; }
+-keep class net.openvpn.** { *; }
+-dontwarn org.qtproject.**

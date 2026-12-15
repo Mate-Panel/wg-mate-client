@@ -5,7 +5,6 @@
 #include <QMetaObject>
 #include <QString>
 #include <QScopedPointer>
-#include <QRemoteObjectNode>
 #include <QTimer>
 
 #include "core/protocols/vpnProtocol.h"
@@ -16,6 +15,8 @@
 #include "core/repositories/secureAppSettingsRepository.h"
 
 #ifdef AMNEZIA_DESKTOP
+#include <QRemoteObjectNode>
+
 #include "core/utils/ipcClient.h"
 #endif
 
