@@ -86,12 +86,12 @@ GitHub می‌پرسد که نسخه‌ی جدیدی آمده یا نه.
 
 ## مجوز
 
-Matelink نسخه‌ی تغییریافته‌ی
+این برنامه نسخه‌ی تغییریافته‌ی
 [AmneziaVPN](https://github.com/amnezia-vpn/amnezia-client) است که تیم WG-Mate از
-دسامبر ۲۰۲۶ آن را تغییر داده است. این برنامه با مجوز
+دسامبر ۲۰۲۶ آن را تغییر داده است. کد آن با مجوز
 [GNU GPL نسخه‌ی ۳](LICENSE) منتشر می‌شود. مجوز بخش‌های دیگر در
 [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) آمده است.
 
-Matelink وابسته به Amnezia نیست و مورد تأیید آن هم نیست.
+این برنامه وابسته به Amnezia نیست و مورد تأیید آن هم نیست.
 
 </div>
