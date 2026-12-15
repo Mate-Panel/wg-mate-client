@@ -15,11 +15,7 @@ namespace PageLoader
         PageDeinstalling,
         PageAbout,
 
-        PageSettingsServersList,
-        PageSettingsServerData,
         PageSettingsServerInfo,
-        PageSettingsServerProtocols,
-        PageSettingsServerServices,
         PageSettingsServerProtocol,
         PageSettings,
         PageSettingsDns,
@@ -55,7 +51,6 @@ namespace PageLoader
         PageProtocolWireGuardSettings,
         PageProtocolAwgSettings,
         PageProtocolIKev2Settings,
-        PageProtocolRaw,
 
         PageProtocolWireGuardClientSettings,
         PageProtocolAwgClientSettings,

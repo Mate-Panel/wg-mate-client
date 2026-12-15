@@ -1,244 +1,197 @@
 import QtQuick
 import QtQuick.Controls
+import QtQuick.Controls.impl
 import QtQuick.Layouts
-import QtQuick.Dialogs
-
-import QtCore
 
 import SortFilterProxyModel 0.2
 
 import PageEnum 1.0
-import ContainerProps 1.0
 import Style 1.0
 
 import "./"
 import "../Controls2"
-import "../Controls2/TextTypes"
 import "../Config"
 import "../Components"
 
 PageType {
     id: root
 
-    property bool pageEnabled
+    readonly property bool pageEnabled: !ConnectionController.isConnected
 
-    Component.onCompleted: {
-        if (ConnectionController.isConnected) {
-            PageController.showNotificationMessage(qsTr("Cannot change split tunneling settings during active connection"))
-            root.pageEnabled = false
-        } else {
-            root.pageEnabled = true
+    function addApp() {
+        if (Qt.platform.os !== "windows") {
+            installedAppsDrawer.open()
+            return
+        }
+        const fileName = SystemController.getFileName(qsTr("Open executable file"), qsTr("Executable files (*.*)"))
+        if (fileName !== "") {
+            AppSplitTunnelingController.addApp(fileName)
         }
     }
 
-    readonly property var routeModes: [
-        { type: 1, segmentName: qsTr("Via VPN"), name: qsTr("Only the apps from the list should have access via VPN") },
-        { type: 2, segmentName: qsTr("Directly"), name: qsTr("Apps from the list should not have access via VPN") }
-    ]
+    Rectangle {
+        anchors.fill: parent
+        color: "#0E0E11"
+    }
 
-    readonly property int routeModeIndex: AppSplitTunnelingController.routeMode === 2 ? 1 : 0
-
-    ListViewType {
-        id: listView
+    PageTopBar {
+        id: topBar
 
         anchors.top: parent.top
         anchors.left: parent.left
         anchors.right: parent.right
-        anchors.bottom: addAppPanel.top
+        anchors.topMargin: PageController.safeAreaTopMargin + 8
+        anchors.leftMargin: 20
+        anchors.rightMargin: 20
+
+        title: qsTr("Split by app")
+    }
+
+    ListViewType {
+        id: listView
+
+        anchors.top: topBar.bottom
+        anchors.topMargin: 8
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.bottom: parent.bottom
+
+        bottomMargin: 24 + PageController.safeAreaBottomMargin
 
         model: SortFilterProxyModel {
-            id: proxyAppSplitTunnelingModel
+            id: appsModel
+
             sourceModel: AppSplitTunnelingModel
-            filters: RegExpFilter {
-                roleName: "appPath"
-                pattern: ".*" + searchField.textField.text + ".*"
-                caseSensitivity: Qt.CaseInsensitive
-            }
             sorters: [
                 RoleSorter { roleName: "appPath"; sortOrder: Qt.AscendingOrder }
             ]
         }
 
-        header: ColumnLayout {
+        header: Item {
             width: listView.width
+            height: headerColumn.implicitHeight + 20
 
-            z: 2
+            ColumnLayout {
+                id: headerColumn
 
-            spacing: 0
+                anchors.top: parent.top
+                anchors.left: parent.left
+                anchors.right: parent.right
+                anchors.topMargin: 12
+                anchors.leftMargin: 20
+                anchors.rightMargin: 20
 
-            onHeightChanged: {
-                if (!listView.moving) {
-                    Qt.callLater(listView.positionViewAtBeginning)
-                }
-            }
+                spacing: 20
 
-            NavigationBarType {
-                id: navigationBar
+                SettingsGroup {
+                    SettingsRow {
+                        enabled: root.pageEnabled
+                        text: qsTr("Split tunneling")
+                        note: qsTr("Can be changed only while the VPN is off")
+                        isSwitch: true
+                        switchedOn: AppSplitTunnelingController.isSplitTunnelingEnabled
 
-                Layout.fillWidth: true
-
-                title: qsTr("App split tunneling")
-            }
-
-            ListItemType {
-                Layout.fillWidth: true
-                Layout.leftMargin: 16
-                Layout.rightMargin: 16
-
-                enabled: root.pageEnabled
-
-                text: qsTr("App split tunneling")
-
-                onClicked: {
-                    splitTunnelingSwitch.toggle()
-                    splitTunnelingSwitch.toggled()
-                }
-
-                SwitchType {
-                    id: splitTunnelingSwitch
-
-                    focusPolicy: Qt.NoFocus
-
-                    checked: AppSplitTunnelingController.isSplitTunnelingEnabled
-
-                    onToggled: AppSplitTunnelingController.toggleSplitTunneling(checked)
-                }
-            }
-
-            SegmentedControlType {
-                id: modeSelector
-
-                Layout.fillWidth: true
-                Layout.topMargin: 24
-                Layout.leftMargin: 16
-                Layout.rightMargin: 16
-
-                enabled: (Qt.platform.os === "android") && root.pageEnabled
-
-                model: root.routeModes.map(function(mode) { return mode.segmentName })
-                currentIndex: root.routeModeIndex
-
-                onActivated: function(index) {
-                    if (AppSplitTunnelingController.routeMode !== root.routeModes[index].type) {
-                        AppSplitTunnelingController.routeMode = root.routeModes[index].type
+                        onClicked: AppSplitTunnelingController.toggleSplitTunneling(!AppSplitTunnelingController.isSplitTunnelingEnabled)
                     }
                 }
 
-                Connections {
-                    target: AppSplitTunnelingController
+                SettingsGroup {
+                    title: qsTr("Which apps go through the VPN?")
 
-                    function onRouteModeChanged() {
-                        modeSelector.currentIndex = root.routeModeIndex
+                    SettingsRow {
+                        visible: Qt.platform.os === "android"
+                        enabled: root.pageEnabled
+                        text: qsTr("Only the apps in this list")
+                        note: qsTr("Other apps use your normal internet")
+                        isRadio: true
+                        switchedOn: AppSplitTunnelingController.routeMode !== 2
+
+                        onClicked: AppSplitTunnelingController.routeMode = 1
+                    }
+
+                    SettingsRow {
+                        enabled: root.pageEnabled
+                        text: qsTr("All apps except this list")
+                        note: qsTr("Apps in the list use your normal internet")
+                        isRadio: true
+                        switchedOn: AppSplitTunnelingController.routeMode === 2
+
+                        onClicked: AppSplitTunnelingController.routeMode = 2
                     }
                 }
-            }
 
-            BodyTextType {
-                Layout.fillWidth: true
-                Layout.topMargin: 8
-                Layout.leftMargin: 16
-                Layout.rightMargin: 16
-                Layout.bottomMargin: 24
+                Button {
+                    id: addButton
 
-                text: root.routeModes[modeSelector.currentIndex].name
-                color: AmneziaStyle.color.textSecondary
-            }
+                    Layout.fillWidth: true
+                    Layout.preferredHeight: 54
 
-            NotificationType {
-                Layout.fillWidth: true
-                Layout.leftMargin: 16
-                Layout.rightMargin: 16
-                Layout.bottomMargin: 24
+                    enabled: root.pageEnabled
+                    opacity: enabled ? 1 : 0.4
 
-                text: qsTr("Only \"Apps from the list should not have access via VPN\" mode is available on Windows")
+                    background: Rectangle {
+                        radius: 16
+                        color: addButton.down ? "#18181D" : "transparent"
+                        border.color: "#2E2E37"
+                    }
 
-                visible: (Qt.platform.os === "windows") && root.pageEnabled
+                    contentItem: Item {
+                        Row {
+                            anchors.centerIn: parent
+                            spacing: 10
+
+                            IconImage {
+                                anchors.verticalCenter: parent.verticalCenter
+                                width: 20
+                                height: 20
+                                source: "qrc:/images/controls/plus.svg"
+                                sourceSize: Qt.size(20, 20)
+                                color: "#FB923C"
+                            }
+
+                            Text {
+                                anchors.verticalCenter: parent.verticalCenter
+                                text: qsTr("Add apps")
+                                color: "#F4F4F5"
+                                font.family: AmneziaStyle.fontFamily
+                                font.pixelSize: 15
+                                font.weight: Font.DemiBold
+                            }
+                        }
+                    }
+
+                    onClicked: root.addApp()
+                }
+
+                Text {
+                    Layout.fillWidth: true
+                    Layout.leftMargin: 4
+                    Layout.rightMargin: 4
+                    horizontalAlignment: Text.AlignLeft
+                    text: listView.count === 0 ? qsTr("No apps in the list") : qsTr("Apps in the list: %1").arg(listView.count)
+                    color: "#A1A1AA"
+                    font.family: AmneziaStyle.fontFamily
+                    font.pixelSize: 13
+                    font.weight: Font.DemiBold
+                }
             }
         }
 
-        delegate: Item {
-            width: listView.width
-            implicitHeight: appItem.implicitHeight
+        delegate: ListEntryRow {
+            x: 20
+            width: listView.width - 40
 
             enabled: root.pageEnabled
+            title: appPath
+            showLetter: true
+            isFirst: index === 0
+            isLast: index === listView.count - 1
 
-            ListItemType {
-                id: appItem
-
-                anchors.fill: parent
-                anchors.leftMargin: 16
-                anchors.rightMargin: 16
-
-                text: appPath
-                trailingIconSource: "qrc:/images/controls/trash.svg"
-
-                onClicked: {
-                    var headerText = qsTr("Remove ") + appPath + "?"
-                    var yesButtonText = qsTr("Continue")
-                    var noButtonText = qsTr("Cancel")
-
-                    var yesButtonFunction = function() {
-                        AppSplitTunnelingController.removeApp(proxyAppSplitTunnelingModel.mapToSource(index))
-                    }
-                    var noButtonFunction = function() {
-                    }
-
-                    Dialogs.askQuestion(headerText, "", yesButtonText, noButtonText, yesButtonFunction, noButtonFunction)
-                }
-            }
-        }
-    }
-
-    Rectangle {
-        id: addAppPanel
-
-        anchors.left: parent.left
-        anchors.right: parent.right
-        anchors.bottom: parent.bottom
-        anchors.bottomMargin: searchField.textField.activeFocus ? 0 : PageController.imeHeight
-
-        implicitHeight: searchField.implicitHeight + 32 + PageController.safeAreaBottomMargin
-
-        color: AmneziaStyle.color.bgBase
-
-        TextFieldType {
-            id: searchField
-
-            anchors.top: parent.top
-            anchors.left: parent.left
-            anchors.right: parent.right
-            anchors.topMargin: 24
-            anchors.leftMargin: 16
-            anchors.rightMargin: 16
-
-            enabled: root.pageEnabled
-
-            textField.placeholderText: qsTr("application name")
-            buttonImageSource: "qrc:/images/controls/plus.svg"
-            buttonJoined: true
-
-            rightButtonClickedOnEnter: true
-
-            clickedFunc: function() {
-                searchField.focus = false
-                PageController.showBusyIndicator(true)
-
-                if (Qt.platform.os === "windows") {
-                    var fileName = SystemController.getFileName(qsTr("Open executable file"),
-                                                                qsTr("Executable files (*.*)"))
-                    if (fileName !== "") {
-                        AppSplitTunnelingController.addApp(fileName)
-                    }
-                } else if (Qt.platform.os === "android"){
-                    installedAppDrawer.open()
-                }
-
-                PageController.showBusyIndicator(false)
-            }
+            onRemoveRequested: AppSplitTunnelingController.removeApp(appsModel.mapToSource(index))
         }
     }
 
     InstalledAppsDrawer {
-        id: installedAppDrawer
+        id: installedAppsDrawer
     }
 }

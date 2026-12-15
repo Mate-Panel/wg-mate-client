@@ -6,6 +6,7 @@
 
 #include <functional>
 
+class QQuickTextDocument;
 class SettingsController;
 
 class LogsUiController : public QObject
@@ -38,6 +39,7 @@ public:
     Q_INVOKABLE void stopLiveTail();
 
     Q_INVOKABLE void copyLoaded();
+    Q_INVOKABLE void highlight(QQuickTextDocument *document);
 
     Q_INVOKABLE void exportStream(const QString &stream, const QString &fileName);
     Q_INVOKABLE void saveAll(const QString &fileName);

@@ -12,18 +12,22 @@ AbstractButton {
 
     property string iconSource
     property string value
+    property string note
     property bool destructive: false
     property bool showArrow: true
     property bool isSwitch: false
+    property bool isRadio: false
+    property bool interactive: true
     property bool switchedOn: false
     property bool showSeparator: true
 
     Layout.fillWidth: true
-    implicitHeight: 57
+    implicitHeight: root.note === "" ? 57 : 66
 
     leftPadding: 16
     rightPadding: 16
-    opacity: root.down ? 0.6 : 1
+    opacity: !root.enabled ? 0.4 : root.down && root.interactive ? 0.6 : 1
+    focusPolicy: root.interactive ? Qt.TabFocus : Qt.NoFocus
 
     Accessible.name: root.value === "" ? root.text : root.text + " " + root.value
 
@@ -47,23 +51,50 @@ AbstractButton {
     contentItem: RowLayout {
         spacing: 14
 
+        Rectangle {
+            Layout.preferredWidth: 22
+            Layout.preferredHeight: 22
+            visible: root.isRadio
+            radius: 11
+            color: "transparent"
+            border.width: root.switchedOn ? 7 : 2
+            border.color: root.switchedOn ? "#FB923C" : "#4A4A55"
+        }
+
         IconImage {
             Layout.preferredWidth: 20
             Layout.preferredHeight: 20
+            visible: root.iconSource !== ""
             source: root.iconSource
             sourceSize: Qt.size(20, 20)
             color: root.destructive ? "#F87171" : "#A1A1AA"
         }
 
-        Text {
+        ColumnLayout {
             Layout.fillWidth: true
-            horizontalAlignment: Text.AlignLeft
-            elide: Text.ElideRight
-            text: root.text
-            color: root.destructive ? "#F87171" : "#F4F4F5"
-            font.family: AmneziaStyle.fontFamily
-            font.pixelSize: 15
-            font.weight: Font.DemiBold
+            spacing: 0
+
+            Text {
+                Layout.fillWidth: true
+                horizontalAlignment: Text.AlignLeft
+                elide: Text.ElideRight
+                text: root.text
+                color: root.destructive ? "#F87171" : "#F4F4F5"
+                font.family: AmneziaStyle.fontFamily
+                font.pixelSize: 15
+                font.weight: Font.DemiBold
+            }
+
+            Text {
+                Layout.fillWidth: true
+                visible: root.note !== ""
+                horizontalAlignment: Text.AlignLeft
+                elide: Text.ElideRight
+                text: root.note
+                color: "#A1A1AA"
+                font.family: AmneziaStyle.fontFamily
+                font.pixelSize: 12
+            }
         }
 
         Text {
@@ -105,7 +136,7 @@ AbstractButton {
         IconImage {
             Layout.preferredWidth: 18
             Layout.preferredHeight: 18
-            visible: root.showArrow && !root.isSwitch
+            visible: root.showArrow && !root.isSwitch && !root.isRadio
             source: "qrc:/images/controls/chevron-right.svg"
             sourceSize: Qt.size(18, 18)
             rotation: AmneziaStyle.isRightToLeft ? 180 : 0
@@ -114,7 +145,7 @@ AbstractButton {
     }
 
     HoverHandler {
-        cursorShape: Qt.PointingHandCursor
+        cursorShape: root.interactive ? Qt.PointingHandCursor : Qt.ArrowCursor
     }
 
     Keys.onEnterPressed: root.clicked()

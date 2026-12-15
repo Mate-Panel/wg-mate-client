@@ -29,11 +29,6 @@ Drawer {
         PageController.goToPage(page)
     }
 
-    function openLink(url) {
-        root.close()
-        Qt.openUrlExternally(url)
-    }
-
     ColumnLayout {
         anchors.fill: parent
         anchors.topMargin: PageController.safeAreaTopMargin + 16
@@ -101,34 +96,9 @@ Drawer {
         SettingsRow {
             showSeparator: false
             iconSource: "qrc:/images/controls/info.svg"
-            text: qsTr("About Matelink")
+            text: qsTr("About us")
 
             onClicked: root.openPage(PageEnum.PageSettingsAbout)
-        }
-
-        Rectangle {
-            Layout.fillWidth: true
-            Layout.margins: 12
-            Layout.preferredHeight: 1
-            color: "#23232B"
-        }
-
-        SettingsRow {
-            showSeparator: false
-            showArrow: false
-            iconSource: "qrc:/images/controls/telegram.svg"
-            text: qsTr("Telegram channel")
-
-            onClicked: root.openLink("https://t.me/WgMate")
-        }
-
-        SettingsRow {
-            showSeparator: false
-            showArrow: false
-            iconSource: "qrc:/images/controls/headphones.svg"
-            text: qsTr("Support")
-
-            onClicked: root.openLink("https://t.me/wgmatesupport")
         }
 
         Rectangle {

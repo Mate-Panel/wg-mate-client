@@ -148,9 +148,13 @@ PageType {
                     text: qsTr("Connection notification")
                     value: root.stateText(SettingsController.isNotificationPermissionGranted)
                     showArrow: !SettingsController.isNotificationPermissionGranted
-                    enabled: showArrow
+                    interactive: showArrow
 
-                    onClicked: SettingsController.requestNotificationPermission()
+                    onClicked: {
+                        if (interactive) {
+                            SettingsController.requestNotificationPermission()
+                        }
+                    }
                 }
 
                 SettingsRow {

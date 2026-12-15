@@ -2,165 +2,119 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 
-import SortFilterProxyModel 0.2
-
-import PageEnum 1.0
-import ContainerProps 1.0
 import Style 1.0
 
 import "./"
 import "../Controls2"
-import "../Controls2/TextTypes"
-import "../Config"
 import "../Components"
 
 PageType {
     id: root
 
-    readonly property int pageSettingsServerProtocols: 0
-    readonly property int pageSettingsServerServices: 1
-    readonly property int pageSettingsServerData: 2
+    readonly property string serverId: ServersUiController.processedServerId
+    readonly property string serverTitle: ServersUiController.serverTitle(serverId)
+    readonly property string protocolName: ServersUiController.serverProtocolName(serverId)
+    readonly property string subscriptionName: PanelLoginController.savedSubscription(serverId).brandName ?? ""
 
-    readonly property var tabTitles: [qsTr("Protocols"), qsTr("Services"), qsTr("Management")]
-    readonly property var availableTabs: {
-        const tabs = []
-        if (protocolsPage.installedProtocolsCount > 0) {
-            tabs.push(root.pageSettingsServerProtocols)
-        }
-        if (servicesPage.installedServicesCount > 0) {
-            tabs.push(root.pageSettingsServerServices)
-        }
-        tabs.push(root.pageSettingsServerData)
-        return tabs
-    }
-
-    property int currentTab: root.pageSettingsServerProtocols
-
-    property var processedServer
-
-    Connections {
-        target: PageController
-
-        function onGoToPageSettingsServerServices() {
-            root.currentTab = root.pageSettingsServerServices
-        }
-    }
-
-    Connections {
-        target: ServersUiController
-
-        function onProcessedServerIdChanged() {
-            root.processedServer = proxyServersModel.get(0)
-        }
-    }
-
-    Connections {
-        target: ServersModel
-
-        function onModelReset() {
-            root.processedServer = proxyServersModel.get(0)
-        }
-    }
-
-    SortFilterProxyModel {
-        id: proxyServersModel
-
-        sourceModel: ServersModel
-        filters: [
-            ValueFilter {
-                roleName: "serverId"
-                value: ServersUiController.processedServerId
-            }
-        ]
-
-        Component.onCompleted: {
-            root.processedServer = proxyServersModel.get(0)
-        }
-    }
-
-    ColumnLayout {
+    Rectangle {
         anchors.fill: parent
+        color: "#0E0E11"
+    }
 
-        spacing: 0
+    PageTopBar {
+        id: topBar
 
-        NavigationBarType {
-            id: headerContent
+        anchors.top: parent.top
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.topMargin: PageController.safeAreaTopMargin + 8
+        anchors.leftMargin: 20
+        anchors.rightMargin: 20
 
-            Layout.fillWidth: true
+        title: qsTr("Server details")
+    }
 
-            title: root.processedServer != null ? root.processedServer.name : ""
-            description: {
-                if (root.processedServer == null) {
-                    return ""
+    FlickableType {
+        anchors.top: topBar.bottom
+        anchors.topMargin: 8
+
+        contentHeight: content.implicitHeight + 36 + PageController.safeAreaBottomMargin
+
+        ColumnLayout {
+            id: content
+
+            anchors.top: parent.top
+            anchors.left: parent.left
+            anchors.right: parent.right
+            anchors.topMargin: 12
+            anchors.leftMargin: 20
+            anchors.rightMargin: 20
+
+            spacing: 20
+
+            Rectangle {
+                Layout.fillWidth: true
+                Layout.preferredHeight: 88
+                radius: 20
+                color: "#16161B"
+                border.color: "#23232B"
+
+                RowLayout {
+                    anchors.fill: parent
+                    anchors.margins: 18
+                    spacing: 14
+
+                    ProtocolBadge {
+                        Layout.preferredWidth: 52
+                        Layout.preferredHeight: 52
+                        protocol: root.protocolName
+                    }
+
+                    ColumnLayout {
+                        Layout.fillWidth: true
+                        spacing: 0
+
+                        Text {
+                            Layout.fillWidth: true
+                            horizontalAlignment: Text.AlignLeft
+                            elide: Text.ElideRight
+                            text: root.serverTitle
+                            color: "#F4F4F5"
+                            font.family: AmneziaStyle.fontFamily
+                            font.pixelSize: 18
+                            font.weight: Font.ExtraBold
+                        }
+
+                        Text {
+                            Layout.fillWidth: true
+                            visible: root.subscriptionName !== ""
+                            horizontalAlignment: Text.AlignLeft
+                            elide: Text.ElideRight
+                            text: qsTr("From subscription %1").arg(root.subscriptionName)
+                            color: "#A1A1AA"
+                            font.family: AmneziaStyle.fontFamily
+                            font.pixelSize: 13
+                        }
+                    }
                 }
-                if (ServersUiController.isProcessedServerHasWriteAccess()) {
-                    return root.processedServer.credentialsLogin + " · " + root.processedServer.hostName
-                } else {
-                    return root.processedServer.hostName
+            }
+
+            SettingsGroup {
+                SettingsRow {
+                    iconSource: "qrc:/images/controls/server.svg"
+                    text: qsTr("Protocol")
+                    value: root.protocolName
+                    showArrow: false
+                    interactive: false
                 }
-            }
 
-            IconButtonType {
-                id: editButton
-
-                icon.source: "qrc:/images/controls/edit-3.svg"
-
-                onClicked: serverNameEditDrawer.open()
-            }
-        }
-
-        RenameServerDrawer {
-            id: serverNameEditDrawer
-
-            parent: root
-
-            serverNameText: root.processedServer != null ? root.processedServer.name : ""
-        }
-
-        TabsType {
-            id: tabBar
-
-            Layout.fillWidth: true
-            Layout.leftMargin: 16
-            Layout.rightMargin: 16
-
-            currentIndex: root.availableTabs.indexOf(root.currentTab)
-
-            Repeater {
-                model: root.availableTabs
-
-                TabButtonType {
-                    required property int modelData
-
-                    text: root.tabTitles[modelData]
-
-                    onClicked: root.currentTab = modelData
+                SettingsRow {
+                    iconSource: "qrc:/images/controls/globe-2.svg"
+                    text: qsTr("Address")
+                    value: ServersUiController.serverHostName(root.serverId)
+                    showArrow: false
+                    interactive: false
                 }
-            }
-        }
-
-        StackLayout {
-            id: nestedStackView
-
-            Layout.fillWidth: true
-            Layout.fillHeight: true
-            Layout.topMargin: 24
-
-            currentIndex: root.currentTab
-
-            PageSettingsServerProtocols {
-                id: protocolsPage
-                stackView: root.stackView
-            }
-
-            PageSettingsServerServices {
-                id: servicesPage
-                stackView: root.stackView
-            }
-
-            PageSettingsServerData {
-                id: dataPage
-                stackView: root.stackView
             }
         }
     }

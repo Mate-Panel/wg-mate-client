@@ -38,13 +38,9 @@ PageType {
         return localDigits(parts.map(part => String(part).padStart(2, "0")).join(":"))
     }
 
-    function speedText(mbps) {
-        if (!root.connected) {
-            return "—"
-        }
+    function speedNumber(mbps) {
         const kilo = mbps < 1
         return Number(kilo ? mbps * 1000 : mbps).toLocaleString(Qt.locale(root.rightToLeft ? "fa_IR" : "en_US"), "f", kilo ? 0 : 1)
-                + (kilo ? " Kbps" : " Mbps")
     }
 
     function loadSubscription() {
@@ -262,14 +258,32 @@ PageType {
                                 font.pixelSize: 12
                             }
 
-                            Text {
+                            RowLayout {
+                                id: speedRow
+
+                                readonly property double mbps: index === 0 ? ConnectionController.downloadMbps : ConnectionController.uploadMbps
+
                                 Layout.fillWidth: true
-                                horizontalAlignment: Text.AlignLeft
-                                text: root.speedText(index === 0 ? ConnectionController.downloadMbps : ConnectionController.uploadMbps)
-                                color: "#F4F4F5"
-                                font.family: AmneziaStyle.fontFamily
-                                font.pixelSize: 15
-                                font.weight: Font.Bold
+                                spacing: 4
+
+                                RollingNumber {
+                                    text: root.connected ? root.speedNumber(speedRow.mbps) : "—"
+                                }
+
+                                Text {
+                                    Layout.fillWidth: true
+                                    visible: root.connected
+                                    horizontalAlignment: Text.AlignLeft
+                                    text: speedRow.mbps < 1 ? "Kbps" : "Mbps"
+                                    color: "#A1A1AA"
+                                    font.family: AmneziaStyle.fontFamily
+                                    font.pixelSize: 12
+                                }
+
+                                Item {
+                                    Layout.fillWidth: true
+                                    visible: !root.connected
+                                }
                             }
                         }
                     }

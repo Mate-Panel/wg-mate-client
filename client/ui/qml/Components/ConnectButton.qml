@@ -13,6 +13,7 @@ Button {
     readonly property bool inProgress: ConnectionController.isConnectionInProgress
     readonly property bool connected: ConnectionController.isConnected && !inProgress
     readonly property real coreSize: width * 156 / 192
+    readonly property bool animating: connected && visible && Qt.application.state === Qt.ApplicationActive
 
     implicitWidth: 192
     implicitHeight: 192
@@ -96,6 +97,58 @@ Button {
 
             Behavior on color {
                 ColorAnimation { duration: 250 }
+            }
+        }
+
+        Item {
+            anchors.centerIn: parent
+            width: root.coreSize
+            height: root.coreSize
+            opacity: root.connected ? 1 : 0
+
+            Behavior on opacity {
+                NumberAnimation { duration: 250 }
+            }
+
+            Repeater {
+                model: 3
+
+                Rectangle {
+                    id: wave
+
+                    anchors.fill: parent
+                    radius: width / 2
+                    color: "#FFEDD5"
+                    opacity: 0
+
+                    SequentialAnimation {
+                        running: root.animating
+
+                        PauseAnimation { duration: index * 1200 }
+
+                        ParallelAnimation {
+                            loops: Animation.Infinite
+
+                            NumberAnimation {
+                                target: wave
+                                property: "scale"
+                                from: 0.3
+                                to: 1
+                                duration: 3600
+                                easing.type: Easing.OutSine
+                            }
+
+                            NumberAnimation {
+                                target: wave
+                                property: "opacity"
+                                from: 0.38
+                                to: 0
+                                duration: 3600
+                                easing.type: Easing.InOutSine
+                            }
+                        }
+                    }
+                }
             }
         }
 

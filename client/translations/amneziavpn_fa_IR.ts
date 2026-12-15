@@ -181,18 +181,6 @@
         <translation>تنظیمات</translation>
     </message>
     <message>
-        <source>About Matelink</source>
-        <translation>درباره‌ی Matelink</translation>
-    </message>
-    <message>
-        <source>Telegram channel</source>
-        <translation>کانال تلگرام</translation>
-    </message>
-    <message>
-        <source>Support</source>
-        <translation>پشتیبانی</translation>
-    </message>
-    <message>
         <source>Sign out</source>
         <translation>خروج از حساب</translation>
     </message>
@@ -203,6 +191,10 @@
     <message>
         <source>App language</source>
         <translation>زبان برنامه</translation>
+    </message>
+    <message>
+        <source>About us</source>
+        <translation>درباره‌ی ما</translation>
     </message>
 </context>
 <context>
@@ -357,56 +349,405 @@
 <context>
     <name>PageSettingsAbout</name>
     <message>
-        <source>About</source>
-        <translation>درباره</translation>
-    </message>
-    <message>
         <source>Version %1</source>
         <translation>نسخه‌ی %1</translation>
-    </message>
-    <message>
-        <source>VPN client for WireGuard, AmneziaWG and OpenVPN</source>
-        <translation>کلاینت VPN برای WireGuard، AmneziaWG و OpenVPN</translation>
     </message>
     <message>
         <source>Copied</source>
         <translation>کپی شد</translation>
     </message>
     <message>
-        <source>Contact us</source>
-        <translation>ارتباط با ما</translation>
-    </message>
-    <message>
-        <source>Telegram channel</source>
-        <translation>کانال تلگرام</translation>
-    </message>
-    <message>
-        <source>Telegram group</source>
-        <translation>گروه تلگرام</translation>
-    </message>
-    <message>
-        <source>Support</source>
-        <translation>پشتیبانی</translation>
-    </message>
-    <message>
-        <source>Open source</source>
-        <translation>متن‌باز</translation>
-    </message>
-    <message>
         <source>%1 source code</source>
         <translation>سورس %1</translation>
-    </message>
-    <message>
-        <source>Based on AmneziaVPN</source>
-        <translation>بر پایه‌ی AmneziaVPN</translation>
     </message>
     <message>
         <source>GNU GPL version 3 license</source>
         <translation>مجوز GNU GPL نسخه‌ی ۳</translation>
     </message>
     <message>
-        <source>%1 is built on the open-source AmneziaVPN client and is distributed under the GNU General Public License version 3. It has been modified by the %1 team since December 2026, and its complete source code is available in our repository.</source>
-        <translation>برنامه‌ی %1 بر پایه‌ی کلاینت متن‌باز AmneziaVPN ساخته شده و تحت مجوز عمومی همگانی گنو (GNU GPL) نسخه‌ی ۳ منتشر می‌شود. این برنامه از آذر ۱۴۰۵ توسط تیم %1 تغییر داده شده و سورس کامل آن در مخزن ما در دسترس است.</translation>
+        <source>%1 is built on the open-source AmneziaVPN client and is distributed under the GNU General Public License version 3. It has been modified by the WG-Mate team since December 2026, and its complete source code is available in our repository.</source>
+        <translation>برنامه‌ی %1 بر پایه‌ی کلاینت متن‌باز AmneziaVPN ساخته شده و تحت مجوز عمومی همگانی گنو (GNU GPL) نسخه‌ی ۳ منتشر می‌شود. این برنامه از آذر ۱۴۰۵ توسط تیم WG-Mate تغییر داده شده و سورس کامل آن در مخزن ما در دسترس است.</translation>
+    </message>
+    <message>
+        <source>About us</source>
+        <translation>درباره‌ی ما</translation>
+    </message>
+    <message>
+        <source>Source code and license</source>
+        <translation>سورس و مجوز</translation>
+    </message>
+    <message>
+        <source>AmneziaVPN source code</source>
+        <translation>سورس AmneziaVPN</translation>
+    </message>
+    <message>
+        <source>Based on AmneziaVPN, licensed under GPL-3.0</source>
+        <translation>بر پایه‌ی AmneziaVPN، با مجوز GPL-3.0</translation>
+    </message>
+    <message>
+        <source>App developer</source>
+        <translation>توسعه‌دهنده‌ی برنامه</translation>
+    </message>
+    <message>
+        <source>WG-Mate team</source>
+        <translation>تیم WG-Mate</translation>
+    </message>
+    <message>
+        <source>Designer and developer of %1</source>
+        <translation>طراح و توسعه‌دهنده‌ی %1</translation>
+    </message>
+    <message>
+        <source>App news channel</source>
+        <translation>کانال خبرهای برنامه</translation>
+    </message>
+    <message>
+        <source>User group</source>
+        <translation>گروه کاربران</translation>
+    </message>
+    <message>
+        <source>App support</source>
+        <translation>پشتیبانی برنامه</translation>
+    </message>
+    <message>
+        <source>To buy or renew a subscription, message the seller of your subscription.</source>
+        <translation>برای خرید یا تمدید اشتراک، به فروشنده‌ی اشتراک خود پیام دهید.</translation>
+    </message>
+</context>
+<context>
+    <name>HomeSplitTunnelingDrawer</name>
+    <message>
+        <source>Split tunneling</source>
+        <translation>جداسازی ترافیک</translation>
+    </message>
+    <message>
+        <source>This server sets its own split tunneling, so the site list has no effect.</source>
+        <translation>این سرور جداسازی خودش را دارد و لیست سایت‌ها اثری ندارد.</translation>
+    </message>
+    <message>
+        <source>Choose which sites and apps go through the VPN.</source>
+        <translation>مشخص کنید کدام سایت‌ها و برنامه‌ها از VPN رد شوند.</translation>
+    </message>
+    <message>
+        <source>Split by site</source>
+        <translation>جداسازی بر اساس سایت</translation>
+    </message>
+    <message>
+        <source>Split by app</source>
+        <translation>جداسازی بر اساس برنامه</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>روشن</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>خاموش</translation>
+    </message>
+</context>
+<context>
+    <name>ListEntryRow</name>
+    <message>
+        <source>Remove %1</source>
+        <translation>حذف %1</translation>
+    </message>
+</context>
+<context>
+    <name>PageSettingsSplitTunneling</name>
+    <message>
+        <source>Split tunneling</source>
+        <translation>جداسازی روشن باشد</translation>
+    </message>
+    <message>
+        <source>Can be changed only while the VPN is off</source>
+        <translation>فقط وقتی VPN قطع است عوض می‌شود</translation>
+    </message>
+    <message>
+        <source>Split by site</source>
+        <translation>جداسازی بر اساس سایت</translation>
+    </message>
+    <message>
+        <source>This server sets its own split tunneling</source>
+        <translation>این سرور جداسازی خودش را دارد</translation>
+    </message>
+    <message>
+        <source>Which sites go through the VPN?</source>
+        <translation>کدام سایت‌ها از VPN رد شوند؟</translation>
+    </message>
+    <message>
+        <source>Only the sites in this list</source>
+        <translation>فقط سایت‌های این لیست</translation>
+    </message>
+    <message>
+        <source>Other sites use your normal internet</source>
+        <translation>بقیه با اینترنت عادی باز می‌شوند</translation>
+    </message>
+    <message>
+        <source>All sites except this list</source>
+        <translation>همه، به‌جز سایت‌های این لیست</translation>
+    </message>
+    <message>
+        <source>Sites in the list use your normal internet</source>
+        <translation>سایت‌های لیست با اینترنت عادی باز می‌شوند</translation>
+    </message>
+    <message>
+        <source>Website or IP address</source>
+        <translation>آدرس سایت یا IP</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>افزودن</translation>
+    </message>
+    <message>
+        <source>No sites in the list</source>
+        <translation>هنوز سایتی در لیست نیست</translation>
+    </message>
+    <message>
+        <source>Sites in the list: %1</source>
+        <translation>سایت‌های لیست: %1</translation>
+    </message>
+    <message>
+        <source>More options</source>
+        <translation>گزینه‌های بیشتر</translation>
+    </message>
+    <message>
+        <source>Add sites from a file</source>
+        <translation>افزودن سایت‌ها از فایل</translation>
+    </message>
+    <message>
+        <source>Replace the list from a file</source>
+        <translation>جایگزینی لیست از فایل</translation>
+    </message>
+    <message>
+        <source>Save site list</source>
+        <translation>ذخیره‌ی لیست سایت‌ها</translation>
+    </message>
+    <message>
+        <source>Clear site list</source>
+        <translation>پاک کردن لیست سایت‌ها</translation>
+    </message>
+    <message>
+        <source>Clear site list?</source>
+        <translation>لیست سایت‌ها پاک شود؟</translation>
+    </message>
+    <message>
+        <source>All sites will be removed from the list.</source>
+        <translation>همه‌ی سایت‌ها از لیست حذف می‌شوند.</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>پاک کردن</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>انصراف</translation>
+    </message>
+    <message>
+        <source>Open sites file</source>
+        <translation>باز کردن فایل سایت‌ها</translation>
+    </message>
+    <message>
+        <source>Sites files (*.json)</source>
+        <translation>فایل‌های سایت‌ها (*.json)</translation>
+    </message>
+</context>
+<context>
+    <name>PageSettingsAppSplitTunneling</name>
+    <message>
+        <source>Split tunneling</source>
+        <translation>جداسازی روشن باشد</translation>
+    </message>
+    <message>
+        <source>Can be changed only while the VPN is off</source>
+        <translation>فقط وقتی VPN قطع است عوض می‌شود</translation>
+    </message>
+    <message>
+        <source>Split by app</source>
+        <translation>جداسازی بر اساس برنامه</translation>
+    </message>
+    <message>
+        <source>Which apps go through the VPN?</source>
+        <translation>کدام برنامه‌ها از VPN رد شوند؟</translation>
+    </message>
+    <message>
+        <source>Only the apps in this list</source>
+        <translation>فقط برنامه‌های این لیست</translation>
+    </message>
+    <message>
+        <source>Other apps use your normal internet</source>
+        <translation>بقیه با اینترنت عادی کار می‌کنند</translation>
+    </message>
+    <message>
+        <source>All apps except this list</source>
+        <translation>همه، به‌جز برنامه‌های این لیست</translation>
+    </message>
+    <message>
+        <source>Apps in the list use your normal internet</source>
+        <translation>برنامه‌های لیست با اینترنت عادی کار می‌کنند</translation>
+    </message>
+    <message>
+        <source>Add apps</source>
+        <translation>افزودن برنامه</translation>
+    </message>
+    <message>
+        <source>No apps in the list</source>
+        <translation>هنوز برنامه‌ای در لیست نیست</translation>
+    </message>
+    <message>
+        <source>Apps in the list: %1</source>
+        <translation>برنامه‌های لیست: %1</translation>
+    </message>
+    <message>
+        <source>Open executable file</source>
+        <translation>باز کردن فایل اجرایی</translation>
+    </message>
+    <message>
+        <source>Executable files (*.*)</source>
+        <translation>فایل‌های اجرایی (*.*)</translation>
+    </message>
+</context>
+<context>
+    <name>PageSettingsDns</name>
+    <message>
+        <source>DNS server</source>
+        <translation>سرور DNS</translation>
+    </message>
+    <message>
+        <source>DNS finds the address of a website. If some sites don&apos;t open with the VPN, try another one.</source>
+        <translation>DNS آدرس سایت‌ها را پیدا می‌کند. اگر بعضی سایت‌ها با VPN باز نمی‌شوند، یکی دیگر را امتحان کنید.</translation>
+    </message>
+    <message>
+        <source>Cloudflare (default)</source>
+        <translation>Cloudflare (پیش‌فرض)</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>دلخواه</translation>
+    </message>
+    <message>
+        <source>Enter the address yourself</source>
+        <translation>آدرس را خودتان وارد کنید</translation>
+    </message>
+    <message>
+        <source>Primary DNS</source>
+        <translation>DNS اول</translation>
+    </message>
+    <message>
+        <source>Secondary DNS</source>
+        <translation>DNS دوم (اختیاری)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>ذخیره</translation>
+    </message>
+    <message>
+        <source>Enter a valid address</source>
+        <translation>یک آدرس درست وارد کنید</translation>
+    </message>
+    <message>
+        <source>Settings saved</source>
+        <translation>تنظیمات ذخیره شد</translation>
+    </message>
+    <message>
+        <source>Saved. It takes effect the next time you connect</source>
+        <translation>ذخیره شد. از اتصال بعدی اعمال می‌شود</translation>
+    </message>
+</context>
+<context>
+    <name>PageSettingsLogging</name>
+    <message>
+        <source>Logs</source>
+        <translation>گزارش‌ها</translation>
+    </message>
+    <message>
+        <source>Record logs</source>
+        <translation>ثبت گزارش</translation>
+    </message>
+    <message>
+        <source>Turns off and clears itself after 14 days</source>
+        <translation>بعد از ۱۴ روز خودکار خاموش و پاک می‌شود</translation>
+    </message>
+    <message>
+        <source>View</source>
+        <translation>مشاهده</translation>
+    </message>
+    <message>
+        <source>Connection</source>
+        <translation>اتصال</translation>
+    </message>
+    <message>
+        <source>When the VPN connects and disconnects</source>
+        <translation>رویدادهای وصل و قطع شدن VPN</translation>
+    </message>
+    <message>
+        <source>Application</source>
+        <translation>برنامه</translation>
+    </message>
+    <message>
+        <source>What the app itself does</source>
+        <translation>رویدادهای خود برنامه</translation>
+    </message>
+    <message>
+        <source>Save all logs</source>
+        <translation>ذخیره‌ی همه‌ی گزارش‌ها</translation>
+    </message>
+    <message>
+        <source>A zip file to send to support</source>
+        <translation>یک فایل zip برای فرستادن به پشتیبانی</translation>
+    </message>
+    <message>
+        <source>Clear logs</source>
+        <translation>پاک کردن گزارش‌ها</translation>
+    </message>
+    <message>
+        <source>Clear all logs?</source>
+        <translation>همه‌ی گزارش‌ها پاک شوند؟</translation>
+    </message>
+    <message>
+        <source>App and connection logs will be deleted from the device and can&apos;t be restored</source>
+        <translation>گزارش‌های برنامه و اتصال از این گوشی پاک می‌شوند و برنمی‌گردند</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>پاک کردن</translation>
+    </message>
+    <message>
+        <source>Logs cleared</source>
+        <translation>گزارش‌ها پاک شدند</translation>
+    </message>
+    <message>
+        <source>Logs saved</source>
+        <translation>گزارش‌ها ذخیره شدند</translation>
+    </message>
+    <message>
+        <source>Could not save the logs. Try again</source>
+        <translation>گزارش‌ها ذخیره نشدند. دوباره امتحان کنید</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>ذخیره</translation>
+    </message>
+    <message>
+        <source>Archive files (*.zip)</source>
+        <translation>فایل‌های فشرده (*.zip)</translation>
+    </message>
+</context>
+<context>
+    <name>PageSettingsServerInfo</name>
+    <message>
+        <source>Server details</source>
+        <translation>مشخصات سرور</translation>
+    </message>
+    <message>
+        <source>From subscription %1</source>
+        <translation>از اشتراک %1</translation>
+    </message>
+    <message>
+        <source>Protocol</source>
+        <translation>پروتکل</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>آدرس</translation>
     </message>
 </context>
 <context>
@@ -997,53 +1338,6 @@
         <location filename="../ui/qml/Components/HomeServerSummary.qml" line="91"/>
         <source>AmneziaWG 2.0 is outdated and no longer supported. Continued use requires a fresh installation of the AmneziaWG 3.1 container.</source>
         <translation>AmneziaWG 2.0 قدیمی است و دیگر پشتیبانی نمی‌شود. ادامه استفاده نیازمند نصب تازه کانتینر AmneziaWG 3.1 است.</translation>
-    </message>
-</context>
-<context>
-    <name>HomeSplitTunnelingDrawer</name>
-    <message>
-        <location filename="../ui/qml/Components/HomeSplitTunnelingDrawer.qml" line="33"/>
-        <source>Split tunneling</source>
-        <translation>جداسازی ترافیک</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Components/HomeSplitTunnelingDrawer.qml" line="34"/>
-        <source>Allows you to connect to some sites or applications through a VPN connection and bypass others</source>
-        <translation>اجازه می‌دهد به شما که از طریق اتصال VPN به برخی از وب‌سایت‌ها یا برنامه‌ها وصل شوید و از دیگران عبور کنید</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Components/HomeSplitTunnelingDrawer.qml" line="45"/>
-        <source>Split tunneling on the server</source>
-        <translation>تقسیم تونل‌ها در سرور</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Components/HomeSplitTunnelingDrawer.qml" line="46"/>
-        <source>Enabled 
-Can&apos;t be disabled for current server</source>
-        <translation>فعال 
-برای سرور فعلی نمی‌توان آن را غیرفعال کرد</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Components/HomeSplitTunnelingDrawer.qml" line="61"/>
-        <source>Site-based split tunneling</source>
-        <translation>جداسازی ترافیک بر اساس سایت</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Components/HomeSplitTunnelingDrawer.qml" line="62"/>
-        <location filename="../ui/qml/Components/HomeSplitTunnelingDrawer.qml" line="80"/>
-        <source>Enabled</source>
-        <translation>فعال</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Components/HomeSplitTunnelingDrawer.qml" line="62"/>
-        <location filename="../ui/qml/Components/HomeSplitTunnelingDrawer.qml" line="80"/>
-        <source>Disabled</source>
-        <translation>غیر فعال</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Components/HomeSplitTunnelingDrawer.qml" line="79"/>
-        <source>App-based split tunneling</source>
-        <translation>جداسازی ترافیک بر اساس نرم‌افزار</translation>
     </message>
 </context>
 <context>
@@ -1948,49 +2242,6 @@ Already installed containers were found on the server. All installed containers 
         <location filename="../ui/qml/Pages2/PageProtocolOpenVpnSettings.qml" line="425"/>
         <source>Unable change settings while there is an active connection</source>
         <translation>نمی‌توان تنظیمات را تغییر داد در حالی که اتصال فعال است.</translation>
-    </message>
-</context>
-<context>
-    <name>PageProtocolRaw</name>
-    <message>
-        <location filename="../ui/qml/Pages2/PageProtocolRaw.qml" line="28"/>
-        <source> settings</source>
-        <translation> تنظیمات</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageProtocolRaw.qml" line="45"/>
-        <source>Show connection options</source>
-        <translation>نمایش تنظیمات اتصال</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageProtocolRaw.qml" line="95"/>
-        <source>Connection options %1</source>
-        <translation>تنظیمات اتصال %1</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageProtocolRaw.qml" line="155"/>
-        <source>Remove </source>
-        <translation>حذف </translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageProtocolRaw.qml" line="159"/>
-        <source>Remove %1 from server?</source>
-        <translation>%1 از سرور حذف شود؟</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageProtocolRaw.qml" line="160"/>
-        <source>All users with whom you shared a connection with will no longer be able to connect to it.</source>
-        <translation>همه کاربرانی که با آن‌ها ارتباطی به اشتراک گذاشته‌اید دیگر قادر به اتصال به آن نخواهند بود.</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageProtocolRaw.qml" line="161"/>
-        <source>Continue</source>
-        <translation>ادامه</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageProtocolRaw.qml" line="162"/>
-        <source>Cancel</source>
-        <translation>کنسل</translation>
     </message>
 </context>
 <context>
@@ -4431,143 +4682,6 @@ Create one from the current settings.</source>
     </message>
 </context>
 <context>
-    <name>PageSettingsAppSplitTunneling</name>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsAppSplitTunneling.qml" line="27"/>
-        <source>Cannot change split tunneling settings during active connection</source>
-        <translation>نمی توان تنظیمات تونل تقسیم را در طول اتصال فعال تغییر دادنمی‌توان تنظیمات تقسیم تونلینگ را در حین اتصال فعال تغییر داد.</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsAppSplitTunneling.qml" line="35"/>
-        <source>Only the apps from the list should have access via VPN</source>
-        <translation>فقط برنامه‌های موجود در لیست باید از طریق VPN دسترسی داشته باشند.</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsAppSplitTunneling.qml" line="35"/>
-        <source>Via VPN</source>
-        <translation>از طریق VPN</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsAppSplitTunneling.qml" line="36"/>
-        <source>Apps from the list should not have access via VPN</source>
-        <translation>برنامه‌های موجود در لیست نباید از طریق VPN دسترسی داشته باشند.</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsAppSplitTunneling.qml" line="36"/>
-        <source>Directly</source>
-        <translation>مستقیم</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsAppSplitTunneling.qml" line="80"/>
-        <location filename="../ui/qml/Pages2/PageSettingsAppSplitTunneling.qml" line="90"/>
-        <source>App split tunneling</source>
-        <translation>تقسیم تونلینگ برنامه‌ها</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsAppSplitTunneling.qml" line="153"/>
-        <source>Only &quot;Apps from the list should not have access via VPN&quot; mode is available on Windows</source>
-        <translation>در Windows تنها حالت «برنامه‌های موجود در فهرست نباید از طریق VPN دسترسی داشته باشند» در دسترس است</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsAppSplitTunneling.qml" line="174"/>
-        <source>Remove </source>
-        <translation>حذف </translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsAppSplitTunneling.qml" line="175"/>
-        <source>Continue</source>
-        <translation>ادامه دهید</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsAppSplitTunneling.qml" line="176"/>
-        <source>Cancel</source>
-        <translation>کنسل</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsAppSplitTunneling.qml" line="214"/>
-        <source>application name</source>
-        <translation>نام برنامه</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsAppSplitTunneling.qml" line="225"/>
-        <source>Open executable file</source>
-        <translation>فایل اجرایی را باز کنید</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsAppSplitTunneling.qml" line="226"/>
-        <source>Executable files (*.*)</source>
-        <translation>فایل‌های اجرایی (*.*)</translation>
-    </message>
-</context>
-<context>
-    <name>PageSettingsDns</name>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsDns.qml" line="20"/>
-        <source>Default server does not support custom DNS</source>
-        <translation>سرور پیش‌فرض از DNS سفارشی پشتیبانی نمی‌کند</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsDns.qml" line="44"/>
-        <source>DNS servers</source>
-        <translation>سرورهای DNS</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsDns.qml" line="45"/>
-        <source>If AmneziaDNS is not used or installed</source>
-        <translation>اگر AmneziaDNS نصب نباشد یا استفاده نشود</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsDns.qml" line="63"/>
-        <source>Primary DNS</source>
-        <translation>DNS اصلی</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsDns.qml" line="76"/>
-        <source>Secondary DNS</source>
-        <translation>DNS ثانویه</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsDns.qml" line="107"/>
-        <source>Restore default</source>
-        <translation>بازگشت به پیش‌فرض</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsDns.qml" line="110"/>
-        <source>Restore default DNS settings?</source>
-        <translation>بازگشت به تنظیمات پیش‌فرض DNS؟</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsDns.qml" line="111"/>
-        <source>Continue</source>
-        <translation>ادامه</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsDns.qml" line="112"/>
-        <source>Cancel</source>
-        <translation>کنسل</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsDns.qml" line="119"/>
-        <source>Settings have been reset</source>
-        <translation>تنظیمات ریست شد</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsDns.qml" line="133"/>
-        <source>Save</source>
-        <translation>ذخیره</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsDns.qml" line="137"/>
-        <source>Primary DNS cannot be empty</source>
-        <translation>DNS اصلی نمی‌تواند خالی باشد</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsDns.qml" line="149"/>
-        <source>Settings saved</source>
-        <translation>ذخیره تنظیمات</translation>
-    </message>
-</context>
-<context>
     <name>PageSettingsKillSwitch</name>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsKillSwitch.qml" line="37"/>
@@ -4809,6 +4923,22 @@ Only one can be active at a time: VPN or local proxy</source>
 <context>
     <name>PageSettingsLogViewer</name>
     <message>
+        <source>App log</source>
+        <translation>گزارش برنامه</translation>
+    </message>
+    <message>
+        <source>Connection log</source>
+        <translation>گزارش اتصال</translation>
+    </message>
+    <message>
+        <source>Share</source>
+        <translation>اشتراک‌گذاری</translation>
+    </message>
+    <message>
+        <source>More options</source>
+        <translation>گزینه‌های بیشتر</translation>
+    </message>
+    <message>
         <location filename="../ui/qml/Pages2/PageSettingsLogViewer.qml" line="49"/>
         <source>Save</source>
         <translation>ذخیره</translation>
@@ -4860,293 +4990,11 @@ Only one can be active at a time: VPN or local proxy</source>
     </message>
 </context>
 <context>
-    <name>PageSettingsLogging</name>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsLogging.qml" line="107"/>
-        <source>Logging</source>
-        <translation>گزارشات</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsLogging.qml" line="52"/>
-        <source>Logs have been cleaned up</source>
-        <translation>گزارشات پاک شدند</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsLogging.qml" line="35"/>
-        <source>Save</source>
-        <translation>ذخیره</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsLogging.qml" line="36"/>
-        <source>Archive files (*.zip)</source>
-        <translation>فایل‌های بایگانی (*.zip)</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsLogging.qml" line="58"/>
-        <source>Clear all logs?</source>
-        <translation>همه گزارش‌ها پاک شوند؟</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsLogging.qml" line="59"/>
-        <source>App and tunnel logs will be deleted from the device and can&apos;t be restored</source>
-        <translation>گزارش‌های برنامه و تونل از دستگاه حذف می‌شوند و قابل بازیابی نیستند</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsLogging.qml" line="60"/>
-        <source>Clear</source>
-        <translation>پاک کردن</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsLogging.qml" line="81"/>
-        <source>Logs file saved</source>
-        <translation>فایل گزارشات ذخیره شد</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsLogging.qml" line="83"/>
-        <source>Failed to save logs. Try again later</source>
-        <translation>ذخیره گزارش‌ها ناموفق بود. بعداً دوباره تلاش کنید</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsLogging.qml" line="108"/>
-        <source>Logs help support figure out what&apos;s wrong</source>
-        <translation>گزارش‌ها به پشتیبانی کمک می‌کنند تا مشکل را پیدا کند</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsLogging.qml" line="127"/>
-        <source>Record logs</source>
-        <translation>ثبت گزارش‌ها</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsLogging.qml" line="128"/>
-        <source>Recording turns off after 14 days and logs are deleted</source>
-        <translation>ثبت پس از 14 روز خاموش می‌شود و گزارش‌ها حذف می‌شوند</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsLogging.qml" line="159"/>
-        <source>Logs</source>
-        <translation>گزارش‌ها</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsLogging.qml" line="171"/>
-        <source>Tunnel</source>
-        <translation>تونل</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsLogging.qml" line="172"/>
-        <source>Connection events</source>
-        <translation>رویدادهای اتصال</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsLogging.qml" line="186"/>
-        <source>Application</source>
-        <translation>نرم‌افزار</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsLogging.qml" line="187"/>
-        <source>App events</source>
-        <translation>رویدادهای برنامه</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsLogging.qml" line="207"/>
-        <source>Save all logs</source>
-        <translation>ذخیره همه گزارش‌ها</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsLogging.qml" line="208"/>
-        <source>.zip archive with both logs</source>
-        <translation>بایگانی .zip شامل هر دو گزارش</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsLogging.qml" line="222"/>
-        <source>Clear all logs</source>
-        <translation>پاک کردن همه گزارش‌ها</translation>
-    </message>
-</context>
-<context>
     <name>PageSettingsNewsNotifications</name>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsNewsNotifications.qml" line="32"/>
         <source>News &amp; Notifications</source>
         <translation>اخبار و اعلان‌ها</translation>
-    </message>
-</context>
-<context>
-    <name>PageSettingsServerData</name>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsServerData.qml" line="36"/>
-        <source>All installed containers have been added to the application</source>
-        <translation>تمام کانتینرهای نصب شده به نرم‌افزار اضافه شدند</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsServerData.qml" line="38"/>
-        <source>No new installed containers found</source>
-        <translation>کانتینر نصب شده جدیدی پیدا نشد</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsServerData.qml" line="101"/>
-        <source>Check the server for previously installed Amnezia services</source>
-        <translation>چک کردن سرویس‌های نصب شده Amnezia بر روی سرور</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsServerData.qml" line="102"/>
-        <source>Add them to the application if they were not displayed</source>
-        <translation>اضافه کردن آنها به نرم‌افزار اگر نمایش داده نشده‌اند</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsServerData.qml" line="150"/>
-        <source>Reboot server</source>
-        <translation>سرور را دوباره راه‌اندازی کنید</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsServerData.qml" line="154"/>
-        <source>Do you want to reboot the server?</source>
-        <translation>آیا می‌خواهید سرور را دوباره راه‌اندازی کنید؟</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsServerData.qml" line="155"/>
-        <source>The reboot process may take approximately 30 seconds. Are you sure you wish to proceed?</source>
-        <translation>فرآیند راه‌اندازی ممکن است حدود ۳۰ ثانیه طول بکشد. آیا مطمئن هستید که می‌خواهید ادامه دهید؟</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsServerData.qml" line="125"/>
-        <location filename="../ui/qml/Pages2/PageSettingsServerData.qml" line="156"/>
-        <location filename="../ui/qml/Pages2/PageSettingsServerData.qml" line="178"/>
-        <location filename="../ui/qml/Pages2/PageSettingsServerData.qml" line="211"/>
-        <location filename="../ui/qml/Pages2/PageSettingsServerData.qml" line="243"/>
-        <source>Continue</source>
-        <translation>ادامه</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsServerData.qml" line="126"/>
-        <location filename="../ui/qml/Pages2/PageSettingsServerData.qml" line="157"/>
-        <location filename="../ui/qml/Pages2/PageSettingsServerData.qml" line="179"/>
-        <location filename="../ui/qml/Pages2/PageSettingsServerData.qml" line="212"/>
-        <location filename="../ui/qml/Pages2/PageSettingsServerData.qml" line="244"/>
-        <source>Cancel</source>
-        <translation>کنسل</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsServerData.qml" line="22"/>
-        <source>Cannot reboot server during active connection</source>
-        <translation>نمی‌توان سرور را در حین اتصال فعال راه‌اندازی مجدد کرد.</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsServerData.qml" line="51"/>
-        <source>Some updates, such as a new kernel, take effect only after a reboot. Do you want to reboot the server now?</source>
-        <translation>برخی به‌روزرسانی‌ها، مانند هسته جدید، فقط پس از راه‌اندازی مجدد اعمال می‌شوند. آیا می‌خواهید اکنون سرور را دوباره راه‌اندازی کنید؟</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsServerData.qml" line="52"/>
-        <source>Reboot</source>
-        <translation>راه‌اندازی مجدد</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsServerData.qml" line="53"/>
-        <source>Not now</source>
-        <translation>اکنون نه</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsServerData.qml" line="118"/>
-        <source>Update server packages</source>
-        <translation>به‌روزرسانی بسته‌های سرور</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsServerData.qml" line="119"/>
-        <source>Install system updates with the distribution&apos;s package manager</source>
-        <translation>نصب به‌روزرسانی‌های سیستم با مدیر بسته توزیع</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsServerData.qml" line="123"/>
-        <source>Do you want to update packages on the server?</source>
-        <translation>آیا می‌خواهید بسته‌های سرور را به‌روزرسانی کنید؟</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsServerData.qml" line="124"/>
-        <source>The update may take several minutes. Amnezia services on the server may restart briefly. The server will not be rebooted.</source>
-        <translation>به‌روزرسانی ممکن است چند دقیقه طول بکشد. سرویس‌های Amnezia روی سرور ممکن است برای مدت کوتاهی دوباره راه‌اندازی شوند. سرور دوباره راه‌اندازی نمی‌شود.</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsServerData.qml" line="130"/>
-        <source>Updating packages on %1</source>
-        <translation>در حال به‌روزرسانی بسته‌ها در %1</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsServerData.qml" line="131"/>
-        <source>It may take several minutes</source>
-        <translation>ممکن است چند دقیقه طول بکشد</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsServerData.qml" line="172"/>
-        <source>Remove server from application</source>
-        <translation>حذف کردن سرور از نرم‌افزار</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsServerData.qml" line="176"/>
-        <source>Do you want to remove the server from application?</source>
-        <translation>آیا می‌خواهید سرور را از برنامه حذف کنید؟</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsServerData.qml" line="177"/>
-        <source>All installed AmneziaVPN services will still remain on the server.</source>
-        <translation>تمام سرویس‌های نصب‌شده Amnezia همچنان بر روی سرور باقی خواهند ماند.</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsServerData.qml" line="183"/>
-        <source>Cannot remove server during active connection</source>
-        <translation>نمی‌توان سرور را در حین اتصال فعال حذف کرد.</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsServerData.qml" line="205"/>
-        <source>Clear server from Amnezia software</source>
-        <translation>پاک کردن سرور از نرم‌افزار Amnezia</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsServerData.qml" line="209"/>
-        <source>Do you want to clear server from Amnezia software?</source>
-        <translation>آیا می‌خواهید سرور را از نرم‌افزار Amnezia پاک کنید؟</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsServerData.qml" line="210"/>
-        <source>All users whom you shared a connection with will no longer be able to connect to it.</source>
-        <translation>همه کاربرانی که با آن‌ها ارتباطی به اشتراک گذاشته‌اید دیگر قادر به اتصال به آن نخواهند بود.</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsServerData.qml" line="216"/>
-        <source>Cannot clear server from Amnezia software during active connection</source>
-        <translation>نمی‌توان سرور را در حین اتصال فعال از نرم‌افزار Amnezia پاک کرد.</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsServerData.qml" line="237"/>
-        <source>Reset API config</source>
-        <translation>تنظیمات API را بازنشانی کنید</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsServerData.qml" line="241"/>
-        <source>Do you want to reset API config?</source>
-        <translation>آیا می خواهید پیکربندی API را بازنشانی کنید؟</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsServerData.qml" line="248"/>
-        <source>Cannot reset API config during active connection</source>
-        <translation>نمی‌توان پیکربندی API را در حین اتصال فعال بازنشانی کرد.</translation>
-    </message>
-</context>
-<context>
-    <name>PageSettingsServerInfo</name>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsServerInfo.qml" line="121"/>
-        <source>Protocols</source>
-        <translation>پروتکل‌ها</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsServerInfo.qml" line="127"/>
-        <source>Services</source>
-        <translation>سرویس‌ها</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsServerInfo.qml" line="132"/>
-        <source>Management</source>
-        <translation>مدیریت</translation>
     </message>
 </context>
 <context>
@@ -5232,126 +5080,6 @@ Only one can be active at a time: VPN or local proxy</source>
         <location filename="../ui/qml/Pages2/PageSettingsServerProtocol.qml" line="169"/>
         <source>Cannot remove active container</source>
         <translation>نمی‌توان کانتینر فعال را حذف کرد.</translation>
-    </message>
-</context>
-<context>
-    <name>PageSettingsServersList</name>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsServersList.qml" line="28"/>
-        <source>Servers</source>
-        <translation>سرورها</translation>
-    </message>
-</context>
-<context>
-    <name>PageSettingsSplitTunneling</name>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsSplitTunneling.qml" line="29"/>
-        <source>Cannot change split tunneling settings during active connection</source>
-        <translation>نمی توان تنظیمات تونل تقسیم را در طول اتصال فعال تغییر داد</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsSplitTunneling.qml" line="32"/>
-        <source>Default server does not support split tunneling function</source>
-        <translation>سرور پیش‌فرض از عملکرد تونل‌سازی تقسیم شده پشتیبانی نمی‌کند</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsSplitTunneling.qml" line="52"/>
-        <source>Only the sites listed here will be accessed through the VPN</source>
-        <translation>تنها سایت‌های موجود در اینجا از طریق VPN دسترسی داده خواهند شد</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsSplitTunneling.qml" line="52"/>
-        <source>Via VPN</source>
-        <translation>از طریق VPN</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsSplitTunneling.qml" line="53"/>
-        <source>Addresses from the list should not be accessed via VPN</source>
-        <translation>دسترسی به آدرس‌های لیست بدون VPN</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsSplitTunneling.qml" line="53"/>
-        <source>Directly</source>
-        <translation>مستقیم</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsSplitTunneling.qml" line="103"/>
-        <location filename="../ui/qml/Pages2/PageSettingsSplitTunneling.qml" line="113"/>
-        <source>Split tunneling</source>
-        <translation>جداسازی ترافیک</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsSplitTunneling.qml" line="189"/>
-        <source>Remove </source>
-        <translation>حذف </translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsSplitTunneling.qml" line="190"/>
-        <location filename="../ui/qml/Pages2/PageSettingsSplitTunneling.qml" line="289"/>
-        <source>Continue</source>
-        <translation>ادامه</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsSplitTunneling.qml" line="191"/>
-        <location filename="../ui/qml/Pages2/PageSettingsSplitTunneling.qml" line="290"/>
-        <source>Cancel</source>
-        <translation>کنسل</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsSplitTunneling.qml" line="213"/>
-        <source>website or IP</source>
-        <translation>وب‌سایت یا آدرس IP</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsSplitTunneling.qml" line="214"/>
-        <source>Additional options</source>
-        <translation>گزینه‌های بیشتر</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsSplitTunneling.qml" line="255"/>
-        <source>Save site list</source>
-        <translation>ذخیره لیست سایت‌ها</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsSplitTunneling.qml" line="263"/>
-        <source>Save sites</source>
-        <translation>ذخیره سایت‌ها</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsSplitTunneling.qml" line="264"/>
-        <location filename="../ui/qml/Pages2/PageSettingsSplitTunneling.qml" line="307"/>
-        <source>Sites files (*.json)</source>
-        <translation>فایل‌های سایت‌ها (*.json)</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsSplitTunneling.qml" line="282"/>
-        <source>Clear site list</source>
-        <translation>پاک کردن فهرست سایت‌ها</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsSplitTunneling.qml" line="287"/>
-        <source>Clear site list?</source>
-        <translation>فهرست سایت‌ها پاک شود؟</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsSplitTunneling.qml" line="288"/>
-        <source>All sites will be removed from list.</source>
-        <translation>همه سایت‌ها از فهرست حذف می‌شوند.</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsSplitTunneling.qml" line="244"/>
-        <source>Replace site list</source>
-        <translation>جایگزین کردن لیست سایت</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsSplitTunneling.qml" line="306"/>
-        <source>Open sites file</source>
-        <translation>باز کردن فایل سایت‌ها</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsSplitTunneling.qml" line="233"/>
-        <source>Add imported sites to existing ones</source>
-        <translation>اضافه کردن سایت‌های بارگذاری شده به سایت‌های موجود</translation>
     </message>
 </context>
 <context>
@@ -7329,19 +7057,6 @@ For more detailed information, you can
         <location filename="../ui/qml/Controls2/RadioItemType.qml" line="43"/>
         <source>Available in Premium</source>
         <translation>در Premium در دسترس است</translation>
-    </message>
-</context>
-<context>
-    <name>RenameServerDrawer</name>
-    <message>
-        <location filename="../ui/qml/Components/RenameServerDrawer.qml" line="35"/>
-        <source>Server name</source>
-        <translation>نام سرور</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Components/RenameServerDrawer.qml" line="46"/>
-        <source>Save</source>
-        <translation>ذخیره</translation>
     </message>
 </context>
 <context>

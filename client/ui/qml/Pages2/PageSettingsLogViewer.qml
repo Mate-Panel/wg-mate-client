@@ -115,30 +115,36 @@ PageType {
         }
     }
 
-    NavigationBarType {
+    Rectangle {
+        anchors.fill: parent
+        color: "#0E0E11"
+    }
+
+    PageTopBar {
         id: navigationBar
 
         anchors.top: parent.top
         anchors.left: parent.left
         anchors.right: parent.right
+        anchors.topMargin: PageController.safeAreaTopMargin + 8
+        anchors.leftMargin: 20
+        anchors.rightMargin: 20
 
-        title: root.isAppStream ? qsTr("Application") : qsTr("Tunnel")
+        title: root.isAppStream ? qsTr("App log") : qsTr("Connection log")
 
-        IconButtonType {
-            id: exportButton
-
-            icon.source: GC.isMobile() ? "qrc:/images/controls/share-2.svg" : "qrc:/images/controls/save.svg"
+        TopBarButton {
             enabled: root.hasText
+            iconSource: GC.isMobile() ? "qrc:/images/controls/share-2.svg" : "qrc:/images/controls/save.svg"
+            Accessible.name: GC.isMobile() ? qsTr("Share") : qsTr("Save")
 
-            onClicked: {
-                root.exportCurrentStream()
-            }
+            onClicked: root.exportCurrentStream()
         }
 
-        IconButtonType {
+        TopBarButton {
             id: moreButton
 
-            icon.source: "qrc:/images/controls/more-vertical.svg"
+            iconSource: "qrc:/images/controls/more-vertical.svg"
+            Accessible.name: qsTr("More options")
 
             onClicked: moreActionsMenu.openBelow(moreButton)
         }
@@ -173,6 +179,7 @@ PageType {
         id: logFlickable
 
         anchors.top: navigationBar.bottom
+        anchors.topMargin: 20
         anchors.bottom: parent.bottom
         anchors.left: parent.left
         anchors.right: parent.right
@@ -189,12 +196,13 @@ PageType {
         Rectangle {
             id: logCard
 
-            x: 16
-            width: logFlickable.width - 32
+            x: 20
+            width: logFlickable.width - 40
             height: logText.height + 32
 
-            radius: 16
-            color: AmneziaStyle.color.bgSurface
+            radius: 20
+            color: "#16161B"
+            border.color: "#23232B"
 
             TextEdit {
                 id: logText
@@ -215,6 +223,8 @@ PageType {
 
                 font.family: Qt.platform.os === "ios" || Qt.platform.os === "osx" ? "Menlo" : "monospace"
                 font.pixelSize: 12
+
+                Component.onCompleted: LogsController.highlight(logText.textDocument)
             }
         }
     }

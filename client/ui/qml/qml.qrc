@@ -12,6 +12,10 @@
         <file>Components/SettingsRow.qml</file>
         <file>Components/SettingsGroup.qml</file>
         <file>Components/PageTopBar.qml</file>
+        <file>Components/RollingNumber.qml</file>
+        <file>Components/IntroAnimation.qml</file>
+        <file>Components/TopBarButton.qml</file>
+        <file>Components/ListEntryRow.qml</file>
         <file>Components/LogoutSheet.qml</file>
         <file>Components/CountriesEmptyState.qml</file>
         <file>Components/SortCountriesDrawer.qml</file>
@@ -20,7 +24,6 @@
         <file>Components/InstalledAppsDrawer.qml</file>
         <file>Components/QuestionDrawer.qml</file>
         <file>Components/SideMenu.qml</file>
-        <file>Components/SettingsContainersListView.qml</file>
         <file>Components/TermsAndPrivacyText.qml</file>
         <file>Components/TransportProtoSelector.qml</file>
         <file>Components/AddSitePanel.qml</file>
@@ -101,7 +104,6 @@
         <file>Pages2/PageServers.qml</file>
         <file>Pages2/PageProtocolAwgSettings.qml</file>
         <file>Pages2/PageProtocolOpenVpnSettings.qml</file>
-        <file>Pages2/PageProtocolRaw.qml</file>
         <file>Pages2/PageProtocolWireGuardSettings.qml</file>
         <file>Pages2/PageProtocolXraySettings.qml</file>
 
@@ -134,12 +136,8 @@
         <file>Pages2/PageSettingsKillSwitchExceptions.qml</file>
         <file>Pages2/PageSettingsLogging.qml</file>
         <file>Pages2/PageSettingsLogViewer.qml</file>
-        <file>Pages2/PageSettingsServerData.qml</file>
         <file>Pages2/PageSettingsServerInfo.qml</file>
         <file>Pages2/PageSettingsServerProtocol.qml</file>
-        <file>Pages2/PageSettingsServerProtocols.qml</file>
-        <file>Pages2/PageSettingsServerServices.qml</file>
-        <file>Pages2/PageSettingsServersList.qml</file>
         <file>Pages2/PageSettingsSplitTunneling.qml</file>
         <file>Pages2/PageUpdate.qml</file>
         <file>Pages2/PageProtocolAwgClientSettings.qml</file>
@@ -158,7 +156,6 @@
         <file>Pages2/PageShareFullAccess.qml</file>
         <file>Pages2/PageShareConnection.qml</file>
         <file>Pages2/PageStart.qml</file>
-        <file>Components/RenameServerDrawer.qml</file>
         <file>Controls2/ListViewType.qml</file>
         <file>Controls2/LinkButtonType.qml</file>
         <file>Controls2/SpinnerType.qml</file>

@@ -151,8 +151,8 @@ PageType {
             if (!ServersUiController.getServersCount()) {
                 PageController.goToPageHome()
             } else {
-                PageController.goToStartPage()
-                PageController.goToPage(PageEnum.PageSettingsServersList)
+                tabBar.setCurrentIndex(1)
+                tabBarStackView.goToTabBarPage(PageEnum.PageServers)
             }
             PageController.showNotificationMessage(finishedMessage)
         }
@@ -301,17 +301,6 @@ PageType {
 
             onClicked: {
                 tabBarStackView.goToTabBarPage(PageEnum.PageShare)
-            }
-        }
-
-        TabBarButtonType {
-            id: plusTabButton
-
-            text: qsTr("Add")
-            icon.source: "qrc:/images/controls/plus.svg"
-
-            onClicked: {
-                tabBarStackView.goToTabBarPage(PageEnum.PageSetupWizardConfigSource)
             }
         }
     }

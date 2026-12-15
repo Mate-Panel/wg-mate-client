@@ -288,4 +288,14 @@ Window  {
         onRejected: SystemController.fileDialogClosed(false)
     }
 
+    Loader {
+        id: introLoader
+
+        anchors.fill: parent
+        z: 1000
+
+        sourceComponent: IntroAnimation {
+            onFinished: introLoader.active = false
+        }
+    }
 }

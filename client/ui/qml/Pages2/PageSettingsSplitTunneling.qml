@@ -1,37 +1,60 @@
 import QtQuick
 import QtQuick.Controls
+import QtQuick.Controls.impl
 import QtQuick.Layouts
-import QtQuick.Dialogs
 
 import QtCore
 
 import SortFilterProxyModel 0.2
 
 import PageEnum 1.0
-import ContainerProps 1.0
 import Style 1.0
 
 import "./"
 import "../Controls2"
-import "../Controls2/TextTypes"
 import "../Config"
 import "../Components"
 
 PageType {
     id: root
 
-    property bool pageEnabled
+    readonly property bool serverHasOwnSplitTunneling: ServersUiController.isDefaultServerDefaultContainerHasSplitTunneling
+    readonly property bool pageEnabled: !ConnectionController.isConnected && !serverHasOwnSplitTunneling
 
-    Component.onCompleted: {
-        if (ConnectionController.isConnected) {
-            PageController.showNotificationMessage(qsTr("Cannot change split tunneling settings during active connection"))
-            root.pageEnabled = false
-        } else if (ServersUiController.isDefaultServerDefaultContainerHasSplitTunneling) {
-            PageController.showNotificationMessage(qsTr("Default server does not support split tunneling function"))
-            root.pageEnabled = false
-        } else {
-            root.pageEnabled = true
+    function addSite(text) {
+        if (text === "") {
+            return
         }
+        PageController.showBusyIndicator(true)
+        IpSplitTunnelingController.addSite(text)
+        PageController.showBusyIndicator(false)
+    }
+
+    function importSites(replaceExistingSites) {
+        moreActionsMenu.close()
+        const fileName = SystemController.getFileName(qsTr("Open sites file"), qsTr("Sites files (*.json)"))
+        if (fileName === "") {
+            return
+        }
+        PageController.showBusyIndicator(true)
+        IpSplitTunnelingController.importSites(fileName, replaceExistingSites)
+        PageController.showBusyIndicator(false)
+    }
+
+    function exportSites() {
+        moreActionsMenu.close()
+        const fileName = GC.isMobile() ? "matelink_sites.json"
+                                       : SystemController.getFileName(qsTr("Save site list"),
+                                                                      qsTr("Sites files (*.json)"),
+                                                                      StandardPaths.standardLocations(StandardPaths.DocumentsLocation) + "/matelink_sites",
+                                                                      true,
+                                                                      ".json")
+        if (fileName === "") {
+            return
+        }
+        PageController.showBusyIndicator(true)
+        IpSplitTunnelingController.exportSites(fileName)
+        PageController.showBusyIndicator(false)
     }
 
     Connections {
@@ -46,179 +69,216 @@ PageType {
         }
     }
 
-    readonly property var routeModes: [
-        { type: 1, segmentName: qsTr("Via VPN"), name: qsTr("Only the sites listed here will be accessed through the VPN") },
-        { type: 2, segmentName: qsTr("Directly"), name: qsTr("Addresses from the list should not be accessed via VPN") }
-    ]
+    Rectangle {
+        anchors.fill: parent
+        color: "#0E0E11"
+    }
 
-    readonly property int routeModeIndex: IpSplitTunnelingController.routeMode === 2 ? 1 : 0
-
-    ListViewType {
-        id: listView
+    PageTopBar {
+        id: topBar
 
         anchors.top: parent.top
         anchors.left: parent.left
         anchors.right: parent.right
-        anchors.bottom: addSitePanel.top
+        anchors.topMargin: PageController.safeAreaTopMargin + 8
+        anchors.leftMargin: 20
+        anchors.rightMargin: 20
+
+        title: qsTr("Split by site")
+
+        TopBarButton {
+            id: moreButton
+
+            enabled: root.pageEnabled
+            iconSource: "qrc:/images/controls/more-vertical.svg"
+            Accessible.name: qsTr("More options")
+
+            onClicked: moreActionsMenu.openBelow(moreButton)
+        }
+    }
+
+    ListViewType {
+        id: listView
+
+        anchors.top: topBar.bottom
+        anchors.topMargin: 8
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.bottom: parent.bottom
+        anchors.bottomMargin: PageController.imeHeight
+
+        bottomMargin: 24 + PageController.safeAreaBottomMargin
 
         model: SortFilterProxyModel {
-            id: proxyIpSplitTunnelingModel
+            id: sitesModel
+
+            property string searchText
+
             sourceModel: IpSplitTunnelingModel
             filters: [
                 AnyOf {
                     RegExpFilter {
                         roleName: "url"
-                        pattern: ".*" + addSitePanel.textField.text + ".*"
+                        pattern: ".*" + sitesModel.searchText + ".*"
                         caseSensitivity: Qt.CaseInsensitive
                     }
                     RegExpFilter {
                         roleName: "ip"
-                        pattern: ".*" + addSitePanel.textField.text + ".*"
+                        pattern: ".*" + sitesModel.searchText + ".*"
                         caseSensitivity: Qt.CaseInsensitive
                     }
                 }
             ]
         }
 
-        header: ColumnLayout {
+        header: Item {
             width: listView.width
+            height: headerColumn.implicitHeight + 20
 
-            z: 2
+            ColumnLayout {
+                id: headerColumn
 
-            spacing: 0
+                anchors.top: parent.top
+                anchors.left: parent.left
+                anchors.right: parent.right
+                anchors.topMargin: 12
+                anchors.leftMargin: 20
+                anchors.rightMargin: 20
 
-            onHeightChanged: {
-                if (!listView.moving) {
-                    Qt.callLater(listView.positionViewAtBeginning)
-                }
-            }
+                spacing: 20
 
-            NavigationBarType {
-                id: navigationBar
+                SettingsGroup {
+                    SettingsRow {
+                        enabled: root.pageEnabled
+                        text: qsTr("Split tunneling")
+                        note: root.serverHasOwnSplitTunneling ? qsTr("This server sets its own split tunneling")
+                                                              : qsTr("Can be changed only while the VPN is off")
+                        isSwitch: true
+                        switchedOn: IpSplitTunnelingController.isSplitTunnelingEnabled
 
-                Layout.fillWidth: true
-
-                title: qsTr("Split tunneling")
-            }
-
-            ListItemType {
-                Layout.fillWidth: true
-                Layout.leftMargin: 16
-                Layout.rightMargin: 16
-
-                enabled: root.pageEnabled
-
-                text: qsTr("Split tunneling")
-
-                onClicked: {
-                    splitTunnelingSwitch.toggle()
-                    splitTunnelingSwitch.toggled()
-                }
-
-                SwitchType {
-                    id: splitTunnelingSwitch
-
-                    focusPolicy: Qt.NoFocus
-
-                    checked: IpSplitTunnelingController.isSplitTunnelingEnabled
-
-                    onToggled: IpSplitTunnelingController.toggleSplitTunneling(checked)
-                }
-            }
-
-            SegmentedControlType {
-                id: modeSelector
-
-                Layout.fillWidth: true
-                Layout.topMargin: 24
-                Layout.leftMargin: 16
-                Layout.rightMargin: 16
-
-                enabled: root.pageEnabled
-
-                model: root.routeModes.map(function(mode) { return mode.segmentName })
-                currentIndex: root.routeModeIndex
-
-                onActivated: function(index) {
-                    if (IpSplitTunnelingController.routeMode !== root.routeModes[index].type) {
-                        IpSplitTunnelingController.routeMode = root.routeModes[index].type
+                        onClicked: IpSplitTunnelingController.toggleSplitTunneling(!IpSplitTunnelingController.isSplitTunnelingEnabled)
                     }
                 }
 
-                Connections {
-                    target: IpSplitTunnelingController
+                SettingsGroup {
+                    title: qsTr("Which sites go through the VPN?")
 
-                    function onRouteModeChanged() {
-                        modeSelector.currentIndex = root.routeModeIndex
+                    SettingsRow {
+                        enabled: root.pageEnabled
+                        text: qsTr("Only the sites in this list")
+                        note: qsTr("Other sites use your normal internet")
+                        isRadio: true
+                        switchedOn: IpSplitTunnelingController.routeMode !== 2
+
+                        onClicked: IpSplitTunnelingController.routeMode = 1
+                    }
+
+                    SettingsRow {
+                        enabled: root.pageEnabled
+                        text: qsTr("All sites except this list")
+                        note: qsTr("Sites in the list use your normal internet")
+                        isRadio: true
+                        switchedOn: IpSplitTunnelingController.routeMode === 2
+
+                        onClicked: IpSplitTunnelingController.routeMode = 2
                     }
                 }
-            }
 
-            BodyTextType {
-                Layout.fillWidth: true
-                Layout.topMargin: 8
-                Layout.leftMargin: 16
-                Layout.rightMargin: 16
-                Layout.bottomMargin: 24
+                Rectangle {
+                    Layout.fillWidth: true
+                    Layout.preferredHeight: 54
 
-                text: root.routeModes[modeSelector.currentIndex].name
-                color: AmneziaStyle.color.textSecondary
+                    enabled: root.pageEnabled
+                    opacity: enabled ? 1 : 0.4
+                    radius: 16
+                    color: "#18181D"
+                    border.color: siteField.activeFocus ? "#FB923C" : "#2E2E37"
+
+                    TextField {
+                        id: siteField
+
+                        anchors.left: parent.left
+                        anchors.right: addButton.left
+                        anchors.top: parent.top
+                        anchors.bottom: parent.bottom
+
+                        leftPadding: 16
+                        rightPadding: 16
+                        verticalAlignment: TextInput.AlignVCenter
+                        placeholderText: qsTr("Website or IP address")
+                        placeholderTextColor: "#8B8B94"
+                        color: "#F4F4F5"
+                        selectionColor: "#7C4A22"
+                        font.family: AmneziaStyle.fontFamily
+                        font.pixelSize: 15
+                        inputMethodHints: Qt.ImhNoAutoUppercase | Qt.ImhUrlCharactersOnly | Qt.ImhNoPredictiveText
+                        background: null
+
+                        onTextChanged: sitesModel.searchText = text
+                        onAccepted: addButton.clicked()
+                    }
+
+                    Button {
+                        id: addButton
+
+                        anchors.right: parent.right
+                        anchors.rightMargin: 5
+                        anchors.verticalCenter: parent.verticalCenter
+                        width: 44
+                        height: 44
+
+                        Accessible.name: qsTr("Add")
+
+                        background: Rectangle {
+                            radius: 12
+                            color: addButton.down ? "#F97316" : "#FB923C"
+                        }
+
+                        contentItem: Item {
+                            IconImage {
+                                anchors.centerIn: parent
+                                width: 20
+                                height: 20
+                                source: "qrc:/images/controls/plus.svg"
+                                sourceSize: Qt.size(20, 20)
+                                color: "#1C0D02"
+                            }
+                        }
+
+                        onClicked: {
+                            const site = siteField.text.trim()
+                            siteField.clear()
+                            siteField.focus = false
+                            root.addSite(site)
+                        }
+                    }
+                }
+
+                Text {
+                    Layout.fillWidth: true
+                    Layout.leftMargin: 4
+                    Layout.rightMargin: 4
+                    horizontalAlignment: Text.AlignLeft
+                    text: listView.count === 0 ? qsTr("No sites in the list") : qsTr("Sites in the list: %1").arg(listView.count)
+                    color: "#A1A1AA"
+                    font.family: AmneziaStyle.fontFamily
+                    font.pixelSize: 13
+                    font.weight: Font.DemiBold
+                }
             }
         }
 
-        delegate: Item {
-            width: listView.width
-            implicitHeight: site.implicitHeight
+        delegate: ListEntryRow {
+            x: 20
+            width: listView.width - 40
 
             enabled: root.pageEnabled
+            title: url
+            note: ip
+            isFirst: index === 0
+            isLast: index === listView.count - 1
 
-            ListItemType {
-                id: site
-
-                anchors.fill: parent
-                anchors.leftMargin: 16
-                anchors.rightMargin: 16
-
-                text: url
-                subtitle: ip
-                trailingIconSource: "qrc:/images/controls/trash.svg"
-
-                onClicked: {
-                    var headerText = qsTr("Remove ") + url + "?"
-                    var yesButtonText = qsTr("Continue")
-                    var noButtonText = qsTr("Cancel")
-
-                    var yesButtonFunction = function() {
-                        IpSplitTunnelingController.removeSite(proxyIpSplitTunnelingModel.mapToSource(index))
-                    }
-                    var noButtonFunction = function() {}
-
-                    Dialogs.askQuestion(headerText, "", yesButtonText, noButtonText, yesButtonFunction, noButtonFunction)
-                }
-            }
-        }
-    }
-
-    AddSitePanel {
-        id: addSitePanel
-
-        anchors.left: parent.left
-        anchors.right: parent.right
-        anchors.bottom: parent.bottom
-        anchors.bottomMargin: addSitePanel.textField.activeFocus ? 0 : PageController.imeHeight
-
-        enabled: root.pageEnabled
-        placeholderText: qsTr("website or IP")
-        moreButtonAccessibleName: qsTr("Additional options")
-
-        onAddClicked: function(text) {
-            PageController.showBusyIndicator(true)
-            IpSplitTunnelingController.addSite(text)
-            PageController.showBusyIndicator(false)
-        }
-
-        onMoreClicked: {
-            moreActionsMenu.openAbove(addSitePanel.moreButton)
+            onRemoveRequested: IpSplitTunnelingController.removeSite(sitesModel.mapToSource(index))
         }
     }
 
@@ -226,91 +286,38 @@ PageType {
         id: moreActionsMenu
 
         PopupMenuItemType {
-            id: addImportedSitesButton
+            text: qsTr("Add sites from a file")
 
-            text: qsTr("Add imported sites to existing ones")
-
-            onClicked: {
-                moreActionsMenu.close()
-                root.selectImportFile(false)
-            }
+            onClicked: root.importSites(false)
         }
 
         PopupMenuItemType {
-            id: replaceSitesButton
+            text: qsTr("Replace the list from a file")
 
-            text: qsTr("Replace site list")
-
-            onClicked: {
-                moreActionsMenu.close()
-                root.selectImportFile(true)
-            }
+            onClicked: root.importSites(true)
         }
 
         PopupMenuItemType {
-            id: exportSitesButton
-
             text: qsTr("Save site list")
 
-            onClicked: {
-                moreActionsMenu.close()
-                var fileName = ""
-                if (GC.isMobile()) {
-                    fileName = "amnezia_sites.json"
-                } else {
-                    fileName = SystemController.getFileName(qsTr("Save sites"),
-                                                            qsTr("Sites files (*.json)"),
-                                                            StandardPaths.standardLocations(StandardPaths.DocumentsLocation) + "/amnezia_sites",
-                                                            true,
-                                                            ".json")
-                }
-                if (fileName !== "") {
-                    PageController.showBusyIndicator(true)
-                    IpSplitTunnelingController.exportSites(fileName)
-                    PageController.showBusyIndicator(false)
-                }
-            }
+            onClicked: root.exportSites()
         }
 
         PopupMenuSeparatorType {}
 
         PopupMenuItemType {
-            id: clearSitesButton
-
             text: qsTr("Clear site list")
             destructive: true
 
             onClicked: {
                 moreActionsMenu.close()
-                var headerText = qsTr("Clear site list?")
-                var descriptionText = qsTr("All sites will be removed from list.")
-                var yesButtonText = qsTr("Continue")
-                var noButtonText = qsTr("Cancel")
-
-                var yesButtonFunction = function() {
+                Dialogs.askQuestion(qsTr("Clear site list?"), qsTr("All sites will be removed from the list."),
+                                    qsTr("Clear"), qsTr("Cancel"), function() {
                     PageController.showBusyIndicator(true)
                     IpSplitTunnelingController.removeSites()
                     PageController.showBusyIndicator(false)
-                }
-                var noButtonFunction = function() {
-                }
-
-                Dialogs.askQuestion(headerText, descriptionText, yesButtonText, noButtonText, yesButtonFunction, noButtonFunction)
+                }, function() {})
             }
         }
-    }
-
-    function selectImportFile(replaceExistingSites) {
-        var fileName = SystemController.getFileName(qsTr("Open sites file"),
-                                                    qsTr("Sites files (*.json)"))
-        if (fileName !== "") {
-            root.importSites(fileName, replaceExistingSites)
-        }
-    }
-
-    function importSites(fileName, replaceExistingSites) {
-        PageController.showBusyIndicator(true)
-        IpSplitTunnelingController.importSites(fileName, replaceExistingSites)
-        PageController.showBusyIndicator(false)
     }
 }

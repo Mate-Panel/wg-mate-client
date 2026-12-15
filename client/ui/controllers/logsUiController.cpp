@@ -7,6 +7,9 @@
 #include <QFutureWatcher>
 #include <QGuiApplication>
 #include <QLocale>
+#include <QQuickTextDocument>
+#include <QRegularExpression>
+#include <QSyntaxHighlighter>
 #include <QtConcurrent>
 
 #include "core/controllers/logsController.h"
@@ -25,6 +28,29 @@ namespace
 {
     constexpr qsizetype kLiveTailTextLimit = 2 * 1024 * 1024;
     constexpr qsizetype kCopyTextLimit = 512 * 1024;
+
+    class LogHighlighter : public QSyntaxHighlighter
+    {
+    public:
+        using QSyntaxHighlighter::QSyntaxHighlighter;
+
+    protected:
+        void highlightBlock(const QString &text) override
+        {
+            static const QRegularExpression timestamp(QStringLiteral("^[\\d\\-:.+TZ\\s]{8,}"));
+
+            if (text.contains(QLatin1String("DISCONNECTED"))) {
+                setFormat(0, text.size(), QColor(0xA1A1AA));
+            } else if (text.contains(QLatin1String("CONNECTED"))) {
+                setFormat(0, text.size(), QColor(0x4ADE80));
+            } else if (text.contains(QLatin1String("CONNECTING"))) {
+                setFormat(0, text.size(), QColor(0xFDBA74));
+            } else if (text.contains(QLatin1String("error"), Qt::CaseInsensitive) || text.contains(QLatin1String("failed"), Qt::CaseInsensitive)) {
+                setFormat(0, text.size(), QColor(0xF87171));
+            }
+            setFormat(0, timestamp.match(text).capturedLength(), QColor(0x8B8B94));
+        }
+    };
 
     LogsController::Stream streamFromString(const QString &stream)
     {
@@ -185,6 +211,11 @@ void LogsUiController::copyLoaded()
         }
     }
     QGuiApplication::clipboard()->setText(text);
+}
+
+void LogsUiController::highlight(QQuickTextDocument *document)
+{
+    new LogHighlighter(document->textDocument());
 }
 
 void LogsUiController::exportStream(const QString &stream, const QString &fileName)

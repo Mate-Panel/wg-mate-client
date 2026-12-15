@@ -7,37 +7,29 @@ import QtCore
 import PageEnum 1.0
 import Style 1.0
 
+import "./"
 import "../Controls2"
 import "../Config"
 import "../Components"
-import "../Controls2/TextTypes"
 
 PageType {
     id: root
 
     property bool exportPending: false
 
-    Component.onCompleted: {
-        LogsController.refreshSizes()
-    }
-
-    onVisibleChanged: {
-        if (visible) {
-            LogsController.refreshSizes()
-        }
+    function openLog(stream) {
+        LogsController.viewerStream = stream
+        PageController.goToPage(PageEnum.PageSettingsLogViewer)
     }
 
     function saveAll() {
-        var fileName = ""
-        if (GC.isMobile()) {
-            fileName = LogsController.defaultFileName("all")
-        } else {
-            fileName = SystemController.getFileName(qsTr("Save"),
-                                                    qsTr("Archive files (*.zip)"),
-                                                    StandardPaths.standardLocations(StandardPaths.DocumentsLocation) + "/" + LogsController.defaultFileName("all"),
-                                                    true,
-                                                    ".zip")
-        }
+        const defaultName = LogsController.defaultFileName("all")
+        const fileName = GC.isMobile() ? defaultName
+                                       : SystemController.getFileName(qsTr("Save"),
+                                                                      qsTr("Archive files (*.zip)"),
+                                                                      StandardPaths.standardLocations(StandardPaths.DocumentsLocation) + "/" + defaultName,
+                                                                      true,
+                                                                      ".zip")
         if (fileName !== "") {
             root.exportPending = true
             LogsController.saveAll(fileName)
@@ -49,19 +41,14 @@ PageType {
         SettingsController.clearLogs()
         LogsController.refreshSizes()
         PageController.showBusyIndicator(false)
-        PageController.showNotificationMessage(qsTr("Logs have been cleaned up"))
+        PageController.showNotificationMessage(qsTr("Logs cleared"))
     }
 
-    AlertDialogType {
-        id: clearAllDialog
+    Component.onCompleted: LogsController.refreshSizes()
 
-        headerText: qsTr("Clear all logs?")
-        descriptionText: qsTr("App and tunnel logs will be deleted from the device and can't be restored")
-        confirmButtonText: qsTr("Clear")
-        role: AlertDialogType.Destructive
-
-        onConfirmed: {
-            root.clearAll()
+    onVisibleChanged: {
+        if (visible) {
+            LogsController.refreshSizes()
         }
     }
 
@@ -78,19 +65,47 @@ PageType {
             }
             root.exportPending = false
             if (success) {
-                PageController.showNotificationMessage(qsTr("Logs file saved"))
+                PageController.showNotificationMessage(qsTr("Logs saved"))
             } else if (!cancelled) {
-                PageController.showNotificationMessage(qsTr("Failed to save logs. Try again later"))
+                PageController.showNotificationMessage(qsTr("Could not save the logs. Try again"))
             }
         }
     }
 
-    FlickableType {
-        id: flickable
+    AlertDialogType {
+        id: clearAllDialog
+
+        headerText: qsTr("Clear all logs?")
+        descriptionText: qsTr("App and connection logs will be deleted from the device and can't be restored")
+        confirmButtonText: qsTr("Clear")
+        role: AlertDialogType.Destructive
+
+        onConfirmed: root.clearAll()
+    }
+
+    Rectangle {
+        anchors.fill: parent
+        color: "#0E0E11"
+    }
+
+    PageTopBar {
+        id: topBar
 
         anchors.top: parent.top
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.topMargin: PageController.safeAreaTopMargin + 8
+        anchors.leftMargin: 20
+        anchors.rightMargin: 20
 
-        contentHeight: content.implicitHeight
+        title: qsTr("Logs")
+    }
+
+    FlickableType {
+        anchors.top: topBar.bottom
+        anchors.topMargin: 8
+
+        contentHeight: content.implicitHeight + 36 + PageController.safeAreaBottomMargin
 
         ColumnLayout {
             id: content
@@ -98,136 +113,64 @@ PageType {
             anchors.top: parent.top
             anchors.left: parent.left
             anchors.right: parent.right
+            anchors.topMargin: 12
+            anchors.leftMargin: 20
+            anchors.rightMargin: 20
 
-            spacing: 0
+            spacing: 20
 
-            NavigationBarType {
-                Layout.fillWidth: true
+            SettingsGroup {
+                SettingsRow {
+                    text: qsTr("Record logs")
+                    note: qsTr("Turns off and clears itself after 14 days")
+                    isSwitch: true
+                    switchedOn: SettingsController.isLoggingEnabled
 
-                title: qsTr("Logging")
-                description: qsTr("Logs help support figure out what's wrong")
+                    onClicked: SettingsController.isLoggingEnabled = !SettingsController.isLoggingEnabled
+                }
             }
 
-            ColumnLayout {
-                Layout.fillWidth: true
-                Layout.leftMargin: 16
-                Layout.rightMargin: 16
-                Layout.bottomMargin: 24 + PageController.safeAreaBottomMargin
+            SettingsGroup {
+                title: qsTr("View")
 
-                spacing: 24
+                SettingsRow {
+                    iconSource: "qrc:/images/controls/radio.svg"
+                    text: qsTr("Connection")
+                    note: qsTr("When the VPN connects and disconnects")
+                    value: LogsController.tunnelLogSize
 
-                ListGroupType {
-                    Layout.fillWidth: true
-
-                    ListItemType {
-                        id: loggingRow
-
-                        Layout.fillWidth: true
-
-                        text: qsTr("Record logs")
-                        subtitle: qsTr("Recording turns off after 14 days and logs are deleted")
-
-                        onClicked: {
-                            switcher.toggle()
-                            switcher.toggled()
-                        }
-
-                        SwitchType {
-                            id: switcher
-
-                            focusPolicy: Qt.NoFocus
-
-                            checked: SettingsController.isLoggingEnabled
-
-                            onToggled: function() {
-                                if (checked !== SettingsController.isLoggingEnabled) {
-                                    SettingsController.isLoggingEnabled = checked
-                                }
-                            }
-                        }
-                    }
+                    onClicked: root.openLog("tunnel")
                 }
 
-                ColumnLayout {
-                    Layout.fillWidth: true
+                SettingsRow {
+                    iconSource: "qrc:/images/controls/file-text.svg"
+                    text: qsTr("Application")
+                    note: qsTr("What the app itself does")
+                    value: LogsController.appLogSize
 
-                    spacing: 12
+                    onClicked: root.openLog("app")
+                }
+            }
 
-                    BodyTextType {
-                        Layout.fillWidth: true
+            SettingsGroup {
+                SettingsRow {
+                    enabled: LogsController.hasLogs
+                    iconSource: "qrc:/images/controls/download.svg"
+                    text: qsTr("Save all logs")
+                    note: qsTr("A zip file to send to support")
+                    showArrow: false
 
-                        text: qsTr("Logs")
-                        color: AmneziaStyle.color.textTertiary
-                    }
-
-                    ListGroupType {
-                        Layout.fillWidth: true
-
-                        ListItemType {
-                            id: tunnelLogsRow
-
-                            Layout.fillWidth: true
-
-                            text: qsTr("Tunnel")
-                            subtitle: qsTr("Connection events") + " · " + LogsController.tunnelLogSize
-                            trailingIconSource: "qrc:/images/controls/chevron-right.svg"
-
-                            onClicked: {
-                                LogsController.viewerStream = "tunnel"
-                                PageController.goToPage(PageEnum.PageSettingsLogViewer)
-                            }
-                        }
-
-                        ListItemType {
-                            id: appLogsRow
-
-                            Layout.fillWidth: true
-
-                            text: qsTr("Application")
-                            subtitle: qsTr("App events") + " · " + LogsController.appLogSize
-                            trailingIconSource: "qrc:/images/controls/chevron-right.svg"
-
-                            onClicked: {
-                                LogsController.viewerStream = "app"
-                                PageController.goToPage(PageEnum.PageSettingsLogViewer)
-                            }
-                        }
-                    }
+                    onClicked: root.saveAll()
                 }
 
-                ListGroupType {
-                    Layout.fillWidth: true
+                SettingsRow {
+                    enabled: LogsController.hasLogs
+                    iconSource: "qrc:/images/controls/trash-2.svg"
+                    text: qsTr("Clear logs")
+                    destructive: true
+                    showArrow: false
 
-                    ListItemType {
-                        id: saveAllRow
-
-                        Layout.fillWidth: true
-
-                        enabled: LogsController.hasLogs
-                        text: qsTr("Save all logs")
-                        subtitle: qsTr(".zip archive with both logs")
-                        icon.source: "qrc:/images/controls/save.svg"
-
-                        onClicked: {
-                            root.saveAll()
-                        }
-                    }
-
-                    ListItemType {
-                        id: clearAllRow
-
-                        Layout.fillWidth: true
-
-                        enabled: LogsController.hasLogs
-                        text: qsTr("Clear all logs")
-                        destructive: true
-                        icon.source: "qrc:/images/controls/trash-2.svg"
-                        icon.color: AmneziaStyle.color.statusDestructive
-
-                        onClicked: {
-                            clearAllDialog.open()
-                        }
-                    }
+                    onClicked: clearAllDialog.open()
                 }
             }
         }

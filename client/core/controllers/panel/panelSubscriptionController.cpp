@@ -323,6 +323,7 @@ PanelAccount PanelSubscriptionController::savedAccount(const QString &serverId) 
             continue;
         }
         account.token = record.value(QStringLiteral("token")).toString();
+        account.brandName = record.value(QStringLiteral("brandName")).toString();
         account.status = record.value(QStringLiteral("status")).toString();
         account.usedBytes = static_cast<qint64>(record.value(QStringLiteral("usedBytes")).toDouble());
         account.quotaBytes = static_cast<qint64>(record.value(QStringLiteral("quotaBytes")).toDouble(-1));

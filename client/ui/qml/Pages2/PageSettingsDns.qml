@@ -13,13 +13,49 @@ import "../Components"
 PageType {
     id: root
 
-    FlickableType {
-        id: flickable
+    readonly property var presets: [
+        { name: qsTr("Cloudflare (default)"), primary: "1.1.1.1", secondary: "1.0.0.1" },
+        { name: "Google", primary: "8.8.8.8", secondary: "8.8.4.4" },
+        { name: "Quad9", primary: "9.9.9.9", secondary: "149.112.112.112" }
+    ]
+
+    property int selectedIndex: {
+        const index = root.presets.findIndex(preset => preset.primary === SettingsController.primaryDns
+                                                       && preset.secondary === SettingsController.secondaryDns)
+        return index < 0 ? root.presets.length : index
+    }
+
+    function saveDns(primary, secondary) {
+        SettingsController.primaryDns = primary
+        SettingsController.secondaryDns = secondary
+        PageController.showNotificationMessage(ConnectionController.isConnected ? qsTr("Saved. It takes effect the next time you connect")
+                                                                                : qsTr("Settings saved"))
+    }
+
+    Rectangle {
+        anchors.fill: parent
+        color: "#0E0E11"
+    }
+
+    PageTopBar {
+        id: topBar
 
         anchors.top: parent.top
-        anchors.bottom: buttons.top
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.topMargin: PageController.safeAreaTopMargin + 8
+        anchors.leftMargin: 20
+        anchors.rightMargin: 20
 
-        contentHeight: content.implicitHeight
+        title: qsTr("DNS server")
+    }
+
+    FlickableType {
+        anchors.top: topBar.bottom
+        anchors.topMargin: 8
+        anchors.bottomMargin: PageController.imeHeight
+
+        contentHeight: content.implicitHeight + 36 + PageController.safeAreaBottomMargin
 
         ColumnLayout {
             id: content
@@ -27,22 +63,55 @@ PageType {
             anchors.top: parent.top
             anchors.left: parent.left
             anchors.right: parent.right
+            anchors.topMargin: 12
+            anchors.leftMargin: 20
+            anchors.rightMargin: 20
 
-            spacing: 0
+            spacing: 20
 
-            NavigationBarType {
+            Text {
                 Layout.fillWidth: true
+                Layout.leftMargin: 4
+                Layout.rightMargin: 4
+                horizontalAlignment: Text.AlignLeft
+                wrapMode: Text.WordWrap
+                lineHeight: 1.25
+                text: qsTr("DNS finds the address of a website. If some sites don't open with the VPN, try another one.")
+                color: "#A1A1AA"
+                font.family: AmneziaStyle.fontFamily
+                font.pixelSize: 13
+            }
 
-                title: qsTr("DNS servers")
-                description: qsTr("If AmneziaDNS is not used or installed")
+            SettingsGroup {
+                Repeater {
+                    model: root.presets
+
+                    SettingsRow {
+                        text: modelData.name
+                        note: modelData.primary + " , " + modelData.secondary
+                        isRadio: true
+                        switchedOn: root.selectedIndex === index
+
+                        onClicked: {
+                            root.selectedIndex = index
+                            root.saveDns(modelData.primary, modelData.secondary)
+                        }
+                    }
+                }
+
+                SettingsRow {
+                    text: qsTr("Custom")
+                    note: qsTr("Enter the address yourself")
+                    isRadio: true
+                    switchedOn: root.selectedIndex === root.presets.length
+
+                    onClicked: root.selectedIndex = root.presets.length
+                }
             }
 
             ColumnLayout {
                 Layout.fillWidth: true
-                Layout.leftMargin: 16
-                Layout.rightMargin: 16
-                Layout.bottomMargin: 24
-
+                visible: root.selectedIndex === root.presets.length
                 spacing: 12
 
                 TextFieldType {
@@ -51,7 +120,6 @@ PageType {
                     Layout.fillWidth: true
 
                     headerText: qsTr("Primary DNS")
-
                     textField.text: SettingsController.primaryDns
                     textField.validator: RegularExpressionValidator {
                         regularExpression: InstallController.ipAddressRegExp()
@@ -64,77 +132,27 @@ PageType {
                     Layout.fillWidth: true
 
                     headerText: qsTr("Secondary DNS")
-
                     textField.text: SettingsController.secondaryDns
                     textField.validator: RegularExpressionValidator {
                         regularExpression: InstallController.ipAddressRegExp()
                     }
                 }
-            }
-        }
-    }
 
-    ColumnLayout {
-        id: buttons
+                ButtonType {
+                    Layout.fillWidth: true
+                    Layout.topMargin: 8
 
-        anchors.left: parent.left
-        anchors.right: parent.right
-        anchors.bottom: parent.bottom
-        anchors.leftMargin: 16
-        anchors.rightMargin: 16
-        anchors.bottomMargin: 8 + PageController.safeAreaBottomMargin
+                    text: qsTr("Save")
 
-        spacing: 12
-
-        ButtonType {
-            id: restoreDefaultButton
-
-            Layout.fillWidth: true
-
-            variant: ButtonType.Secondary
-            text: qsTr("Restore default")
-
-            onClicked: {
-                var headerText = qsTr("Restore default DNS settings?")
-                var yesButtonText = qsTr("Continue")
-                var noButtonText = qsTr("Cancel")
-
-                var yesButtonFunction = function() {
-                    SettingsController.primaryDns = "1.1.1.1"
-                    primaryDns.textField.text = SettingsController.primaryDns
-                    SettingsController.secondaryDns = "1.0.0.1"
-                    secondaryDns.textField.text = SettingsController.secondaryDns
-                    PageController.showNotificationMessage(qsTr("Settings have been reset"))
+                    onClicked: {
+                        if (!primaryDns.textField.acceptableInput || primaryDns.textField.text === "") {
+                            primaryDns.errorText = qsTr("Enter a valid address")
+                            return
+                        }
+                        primaryDns.errorText = ""
+                        root.saveDns(primaryDns.textField.text, secondaryDns.textField.text)
+                    }
                 }
-                var noButtonFunction = function() {
-                }
-
-                Dialogs.askQuestion(headerText, "", yesButtonText, noButtonText, yesButtonFunction, noButtonFunction)
-            }
-        }
-
-        ButtonType {
-            id: saveButton
-
-            Layout.fillWidth: true
-
-            text: qsTr("Save")
-
-            onClicked: {
-                if (primaryDns.textField.text === "") {
-                    primaryDns.errorText = qsTr("Primary DNS cannot be empty")
-                    return
-                }
-                primaryDns.errorText = ""
-                secondaryDns.errorText = ""
-
-                if (primaryDns.textField.text !== SettingsController.primaryDns) {
-                    SettingsController.primaryDns = primaryDns.textField.text
-                }
-                if (secondaryDns.textField.text !== SettingsController.secondaryDns) {
-                    SettingsController.secondaryDns = secondaryDns.textField.text
-                }
-                PageController.showNotificationMessage(qsTr("Settings saved"))
             }
         }
     }

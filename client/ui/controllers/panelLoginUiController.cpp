@@ -161,7 +161,8 @@ QVariantMap PanelLoginUiController::savedSubscription(const QString &serverId) c
     if (account.token.isEmpty()) {
         return {};
     }
-    return { { QStringLiteral("status"), account.status },
+    return { { QStringLiteral("brandName"), account.brandName },
+             { QStringLiteral("status"), account.status },
              { QStringLiteral("usedText"), sizeText(account.usedBytes) },
              { QStringLiteral("quotaText"), sizeText(account.quotaBytes) },
              { QStringLiteral("usagePercent"), usagePercentOf(account) },
