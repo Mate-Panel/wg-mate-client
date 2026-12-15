@@ -9,13 +9,16 @@
         <file>Components/UpdateSupportDrawer.qml</file>
         <file>Components/ConnectButton.qml</file>
         <file>Components/ProtocolBadge.qml</file>
+        <file>Components/SettingsRow.qml</file>
+        <file>Components/SettingsGroup.qml</file>
+        <file>Components/PageTopBar.qml</file>
+        <file>Components/LogoutSheet.qml</file>
         <file>Components/CountriesEmptyState.qml</file>
         <file>Components/SortCountriesDrawer.qml</file>
         <file>Components/GamepadLoader.qml</file>
         <file>Components/HomeSplitTunnelingDrawer.qml</file>
         <file>Components/InstalledAppsDrawer.qml</file>
         <file>Components/QuestionDrawer.qml</file>
-        <file>Components/SelectLanguageDrawer.qml</file>
         <file>Components/SideMenu.qml</file>
         <file>Components/SettingsContainersListView.qml</file>
         <file>Components/TermsAndPrivacyText.qml</file>
@@ -124,10 +127,8 @@
         <file>Pages2/PageServiceSocksProxySettings.qml</file>
         <file>Pages2/PageServiceTorWebsiteSettings.qml</file>
         <file>Pages2/PageSettingsAbout.qml</file>
-        <file>Pages2/PageSettingsApplication.qml</file>
         <file>Pages2/PageSettingsAppSplitTunneling.qml</file>
-        <file>Pages2/PageSettingsBackup.qml</file>
-        <file>Pages2/PageSettingsConnection.qml</file>
+        <file>Pages2/PageSettings.qml</file>
         <file>Pages2/PageSettingsDns.qml</file>
         <file>Pages2/PageSettingsKillSwitch.qml</file>
         <file>Pages2/PageSettingsKillSwitchExceptions.qml</file>

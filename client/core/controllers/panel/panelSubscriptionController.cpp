@@ -13,6 +13,10 @@
 #include "core/utils/serverConfigUtils.h"
 #include "version.h"
 
+#ifdef Q_OS_ANDROID
+    #include "platforms/android/android_controller.h"
+#endif
+
 using namespace amnezia;
 
 namespace
@@ -271,11 +275,25 @@ void PanelSubscriptionController::refreshAll()
         requestAccount(
                 QUrl(record.value(QStringLiteral("baseUrl")).toString()), record.value(QStringLiteral("token")).toString(),
                 [this](const PanelAccount &account) {
-                    saveAccount(account);
+                    if (!findRecord(account.baseUrl, account.token).isEmpty()) {
+                        saveAccount(account);
+                    }
                     finishRefresh(true);
                 },
                 [this](const QString &) { finishRefresh(false); });
     }
+}
+
+void PanelSubscriptionController::removeAll()
+{
+    m_appSettingsRepository->setPanelSubscriptions({});
+    for (int i = m_serversRepository->serversCount() - 1; i >= 0; --i) {
+        m_serversRepository->removeServer(m_serversRepository->serverIdAt(i));
+    }
+#ifdef Q_OS_ANDROID
+    AndroidController::instance()->resetLastServer(-1);
+#endif
+    emit savedAccountsChanged();
 }
 
 void PanelSubscriptionController::finishRefresh(bool success)

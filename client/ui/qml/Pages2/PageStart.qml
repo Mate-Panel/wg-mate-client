@@ -362,5 +362,13 @@ PageType {
 
     SideMenu {
         id: sideMenu
+
+        onLogoutRequested: logoutSheet.open()
+    }
+
+    LogoutSheet {
+        id: logoutSheet
+
+        parent: root
     }
 }

@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Controls
+import QtQuick.Controls.impl
 import QtQuick.Layouts
 
 import PageEnum 1.0
@@ -7,19 +8,20 @@ import AvailableLanguageEnum 1.0
 import Style 1.0
 
 import "../Controls2"
-import "../Controls2/TextTypes"
 import "../Config"
 
 Drawer {
     id: root
 
-    edge: Qt.application.layoutDirection === Qt.RightToLeft ? Qt.RightEdge : Qt.LeftEdge
-    width: Math.min(parent.width * 0.8, 320)
+    signal logoutRequested()
+
+    edge: AmneziaStyle.isRightToLeft ? Qt.RightEdge : Qt.LeftEdge
+    width: Math.min(parent.width * 0.82, 320)
     height: parent.height
     dragMargin: 0
 
     background: Rectangle {
-        color: AmneziaStyle.color.bgSurface
+        color: "#131318"
     }
 
     function openPage(page) {
@@ -27,105 +29,220 @@ Drawer {
         PageController.goToPage(page)
     }
 
+    function openLink(url) {
+        root.close()
+        Qt.openUrlExternally(url)
+    }
+
     ColumnLayout {
         anchors.fill: parent
         anchors.topMargin: PageController.safeAreaTopMargin + 16
+        anchors.bottomMargin: PageController.safeAreaBottomMargin + 20
+        anchors.leftMargin: 12
+        anchors.rightMargin: 12
 
         spacing: 0
 
-        H2TextType {
+        RowLayout {
             Layout.fillWidth: true
-            Layout.leftMargin: 16
-            Layout.rightMargin: 16
-            Layout.bottomMargin: 16
+            Layout.leftMargin: 12
+            Layout.rightMargin: 12
+            Layout.bottomMargin: 20
+            spacing: 12
 
+            Rectangle {
+                Layout.preferredWidth: 48
+                Layout.preferredHeight: 48
+                radius: 14
+                color: "#1E1E25"
+
+                Image {
+                    anchors.centerIn: parent
+                    width: 66
+                    height: 66
+                    source: "qrc:/images/matelinkMark.svg"
+                    sourceSize: Qt.size(66, 66)
+                }
+            }
+
+            ColumnLayout {
+                Layout.fillWidth: true
+                spacing: 0
+
+                Text {
+                    Layout.fillWidth: true
+                    horizontalAlignment: Text.AlignLeft
+                    text: Qt.application.name
+                    color: "#F4F4F5"
+                    font.family: AmneziaStyle.fontFamily
+                    font.pixelSize: 18
+                    font.weight: Font.ExtraBold
+                }
+
+                Text {
+                    Layout.fillWidth: true
+                    horizontalAlignment: Text.AlignLeft
+                    text: qsTr("Version %1").arg(SettingsController.getAppVersion().split(" ")[0])
+                    color: "#A1A1AA"
+                    font.family: AmneziaStyle.fontFamily
+                    font.pixelSize: 12
+                }
+            }
+        }
+
+        SettingsRow {
+            showSeparator: false
+            iconSource: "qrc:/images/controls/settings-2.svg"
             text: qsTr("Settings")
+
+            onClicked: root.openPage(PageEnum.PageSettings)
         }
 
-        ListItemType {
-            Layout.fillWidth: true
-            Layout.leftMargin: 8
-            Layout.rightMargin: 8
-
-            text: qsTr("Language")
-            subtitle: LanguageUiController.currentLanguageName
-            icon.source: "qrc:/images/controls/globe-2.svg"
-
-            onClicked: LanguageUiController.changeLanguage(LanguageUiController.currentLanguageIndex === AvailableLanguageEnum.Persian
-                                                           ? AvailableLanguageEnum.English
-                                                           : AvailableLanguageEnum.Persian)
-        }
-
-        ListItemType {
-            Layout.fillWidth: true
-            Layout.leftMargin: 8
-            Layout.rightMargin: 8
-
-            text: qsTr("Servers")
-            icon.source: "qrc:/images/controls/server.svg"
-
-            onClicked: root.openPage(PageEnum.PageSettingsServersList)
-        }
-
-        ListItemType {
-            Layout.fillWidth: true
-            Layout.leftMargin: 8
-            Layout.rightMargin: 8
-
-            text: qsTr("Connection")
-            icon.source: "qrc:/images/controls/radio.svg"
-
-            onClicked: root.openPage(PageEnum.PageSettingsConnection)
-        }
-
-        ListItemType {
-            Layout.fillWidth: true
-            Layout.leftMargin: 8
-            Layout.rightMargin: 8
-
-            text: qsTr("Application")
-            icon.source: "qrc:/images/controls/app.svg"
-
-            onClicked: root.openPage(PageEnum.PageSettingsApplication)
-        }
-
-        ListItemType {
-            Layout.fillWidth: true
-            Layout.leftMargin: 8
-            Layout.rightMargin: 8
-
-            text: qsTr("Backup")
-            icon.source: "qrc:/images/controls/save.svg"
-
-            onClicked: root.openPage(PageEnum.PageSettingsBackup)
-        }
-
-        ListItemType {
-            Layout.fillWidth: true
-            Layout.leftMargin: 8
-            Layout.rightMargin: 8
-
+        SettingsRow {
+            showSeparator: false
+            iconSource: "qrc:/images/controls/info.svg"
             text: qsTr("About Matelink")
-            icon.source: "qrc:/images/controls/amnezia.svg"
 
             onClicked: root.openPage(PageEnum.PageSettingsAbout)
         }
 
-        ListItemType {
+        Rectangle {
             Layout.fillWidth: true
-            Layout.leftMargin: 8
-            Layout.rightMargin: 8
+            Layout.margins: 12
+            Layout.preferredHeight: 1
+            color: "#23232B"
+        }
 
+        SettingsRow {
+            showSeparator: false
+            showArrow: false
+            iconSource: "qrc:/images/controls/telegram.svg"
+            text: qsTr("Telegram channel")
+
+            onClicked: root.openLink("https://t.me/WgMate")
+        }
+
+        SettingsRow {
+            showSeparator: false
+            showArrow: false
+            iconSource: "qrc:/images/controls/headphones.svg"
+            text: qsTr("Support")
+
+            onClicked: root.openLink("https://t.me/wgmatesupport")
+        }
+
+        Rectangle {
+            Layout.fillWidth: true
+            Layout.margins: 12
+            Layout.preferredHeight: 1
+            color: "#23232B"
+        }
+
+        SettingsRow {
+            showSeparator: false
+            showArrow: false
+            destructive: true
+            iconSource: "qrc:/images/controls/log-out.svg"
+            text: qsTr("Sign out")
+
+            onClicked: {
+                root.close()
+                root.logoutRequested()
+            }
+        }
+
+        SettingsRow {
+            showSeparator: false
+            showArrow: false
             visible: GC.isDesktop()
-
+            iconSource: "qrc:/images/controls/x-circle.svg"
             text: qsTr("Close application")
-            icon.source: "qrc:/images/controls/x-circle.svg"
 
             onClicked: PageController.closeApplication()
         }
 
         Item {
             Layout.fillHeight: true
+        }
+
+        RowLayout {
+            Layout.fillWidth: true
+            Layout.leftMargin: 12
+            Layout.rightMargin: 12
+            spacing: 8
+
+            IconImage {
+                Layout.preferredWidth: 18
+                Layout.preferredHeight: 18
+                source: "qrc:/images/controls/globe-2.svg"
+                sourceSize: Qt.size(18, 18)
+                color: "#A1A1AA"
+            }
+
+            Text {
+                Layout.fillWidth: true
+                horizontalAlignment: Text.AlignLeft
+                text: qsTr("App language")
+                color: "#A1A1AA"
+                font.family: AmneziaStyle.fontFamily
+                font.pixelSize: 13
+            }
+        }
+
+        Rectangle {
+            Layout.fillWidth: true
+            Layout.topMargin: 10
+            Layout.leftMargin: 12
+            Layout.rightMargin: 12
+            Layout.preferredHeight: 46
+            radius: 15
+            color: "#1E1E25"
+
+            RowLayout {
+                anchors.fill: parent
+                anchors.margins: 4
+                spacing: 4
+
+                Repeater {
+                    model: [
+                        { name: "فارسی", language: AvailableLanguageEnum.Persian },
+                        { name: "English", language: AvailableLanguageEnum.English }
+                    ]
+
+                    AbstractButton {
+                        id: languageButton
+
+                        readonly property bool current: LanguageUiController.currentLanguageIndex === modelData.language
+
+                        Layout.fillWidth: true
+                        Layout.fillHeight: true
+                        Layout.preferredWidth: 1
+
+                        Accessible.name: modelData.name
+
+                        background: Rectangle {
+                            radius: 11
+                            color: languageButton.current ? "#FB923C" : "transparent"
+                        }
+
+                        contentItem: Text {
+                            horizontalAlignment: Text.AlignHCenter
+                            verticalAlignment: Text.AlignVCenter
+                            text: modelData.name
+                            color: languageButton.current ? "#1C0D02" : "#A1A1AA"
+                            font.family: "Vazirmatn"
+                            font.pixelSize: 14
+                            font.weight: Font.DemiBold
+                        }
+
+                        onClicked: {
+                            if (!languageButton.current) {
+                                LanguageUiController.changeLanguage(modelData.language)
+                            }
+                        }
+                    }
+                }
+            }
         }
     }
 }

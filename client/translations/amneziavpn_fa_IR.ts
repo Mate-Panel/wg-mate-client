@@ -171,6 +171,245 @@
     </message>
 </context>
 <context>
+    <name>SideMenu</name>
+    <message>
+        <source>Version %1</source>
+        <translation>نسخه‌ی %1</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>تنظیمات</translation>
+    </message>
+    <message>
+        <source>About Matelink</source>
+        <translation>درباره‌ی Matelink</translation>
+    </message>
+    <message>
+        <source>Telegram channel</source>
+        <translation>کانال تلگرام</translation>
+    </message>
+    <message>
+        <source>Support</source>
+        <translation>پشتیبانی</translation>
+    </message>
+    <message>
+        <source>Sign out</source>
+        <translation>خروج از حساب</translation>
+    </message>
+    <message>
+        <source>Close application</source>
+        <translation>بستن برنامه</translation>
+    </message>
+    <message>
+        <source>App language</source>
+        <translation>زبان برنامه</translation>
+    </message>
+</context>
+<context>
+    <name>LogoutSheet</name>
+    <message>
+        <source>Sign out of your account?</source>
+        <translation>از حساب خارج می‌شوید؟</translation>
+    </message>
+    <message>
+        <source>The VPN disconnects, and your subscription and all servers are removed from this device. You need your subscription link to sign in again.</source>
+        <translation>VPN قطع می‌شود و اشتراک و همه‌ی سرورها از این گوشی حذف می‌شوند. برای استفاده‌ی دوباره، لینک اشتراک را لازم دارید.</translation>
+    </message>
+    <message>
+        <source>Sign out and remove servers</source>
+        <translation>خروج و حذف سرورها</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>انصراف</translation>
+    </message>
+</context>
+<context>
+    <name>PageTopBar</name>
+    <message>
+        <source>Back</source>
+        <translation>بازگشت</translation>
+    </message>
+</context>
+<context>
+    <name>PageSettings</name>
+    <message>
+        <source>Settings</source>
+        <translation>تنظیمات</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>روشن</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>خاموش</translation>
+    </message>
+    <message>
+        <source>Connection</source>
+        <translation>اتصال</translation>
+    </message>
+    <message>
+        <source>Split by site</source>
+        <translation>جداسازی بر اساس سایت</translation>
+    </message>
+    <message>
+        <source>Split by app</source>
+        <translation>جداسازی بر اساس برنامه</translation>
+    </message>
+    <message>
+        <source>DNS server</source>
+        <translation>سرور DNS</translation>
+    </message>
+    <message>
+        <source>KillSwitch</source>
+        <translation>KillSwitch</translation>
+    </message>
+    <message>
+        <source>Application</source>
+        <translation>برنامه</translation>
+    </message>
+    <message>
+        <source>Connection notification</source>
+        <translation>اعلان وضعیت اتصال</translation>
+    </message>
+    <message>
+        <source>Allow screenshots</source>
+        <translation>اجازه‌ی اسکرین‌شات</translation>
+    </message>
+    <message>
+        <source>Auto start</source>
+        <translation>شروع خودکار</translation>
+    </message>
+    <message>
+        <source>Auto connect</source>
+        <translation>اتصال خودکار</translation>
+    </message>
+    <message>
+        <source>Start minimized</source>
+        <translation>شروع به صورت کوچک</translation>
+    </message>
+    <message>
+        <source>Logs</source>
+        <translation>گزارش‌ها</translation>
+    </message>
+    <message>
+        <source>Backup</source>
+        <translation>پشتیبان</translation>
+    </message>
+    <message>
+        <source>Save a backup</source>
+        <translation>ذخیره‌ی پشتیبان</translation>
+    </message>
+    <message>
+        <source>Save a backup?</source>
+        <translation>پشتیبان ذخیره شود؟</translation>
+    </message>
+    <message>
+        <source>The backup file contains the private keys of all your servers. Keep it in a safe place.</source>
+        <translation>فایل پشتیبان کلیدهای خصوصی همه‌ی سرورهای شما را دارد. آن را جای امنی نگه دارید.</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>ذخیره</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>انصراف</translation>
+    </message>
+    <message>
+        <source>Continue</source>
+        <translation>ادامه</translation>
+    </message>
+    <message>
+        <source>Restore from backup</source>
+        <translation>بازیابی از پشتیبان</translation>
+    </message>
+    <message>
+        <source>Save backup file</source>
+        <translation>ذخیره‌ی فایل پشتیبان</translation>
+    </message>
+    <message>
+        <source>Open backup file</source>
+        <translation>باز کردن فایل پشتیبان</translation>
+    </message>
+    <message>
+        <source>Backup files (*.backup)</source>
+        <translation>فایل‌های پشتیبان (*.backup)</translation>
+    </message>
+    <message>
+        <source>Backup file saved</source>
+        <translation>فایل پشتیبان ذخیره شد</translation>
+    </message>
+    <message>
+        <source>Import settings from a backup file?</source>
+        <translation>تنظیمات از فایل پشتیبان بازیابی شود؟</translation>
+    </message>
+    <message>
+        <source>All current settings will be reset</source>
+        <translation>همه‌ی تنظیمات فعلی جایگزین می‌شوند</translation>
+    </message>
+    <message>
+        <source>Cannot restore backup settings during active connection</source>
+        <translation>اول VPN را قطع کنید، بعد پشتیبان را بازیابی کنید</translation>
+    </message>
+</context>
+<context>
+    <name>PageSettingsAbout</name>
+    <message>
+        <source>About</source>
+        <translation>درباره</translation>
+    </message>
+    <message>
+        <source>Version %1</source>
+        <translation>نسخه‌ی %1</translation>
+    </message>
+    <message>
+        <source>VPN client for WireGuard, AmneziaWG and OpenVPN</source>
+        <translation>کلاینت VPN برای WireGuard، AmneziaWG و OpenVPN</translation>
+    </message>
+    <message>
+        <source>Copied</source>
+        <translation>کپی شد</translation>
+    </message>
+    <message>
+        <source>Contact us</source>
+        <translation>ارتباط با ما</translation>
+    </message>
+    <message>
+        <source>Telegram channel</source>
+        <translation>کانال تلگرام</translation>
+    </message>
+    <message>
+        <source>Telegram group</source>
+        <translation>گروه تلگرام</translation>
+    </message>
+    <message>
+        <source>Support</source>
+        <translation>پشتیبانی</translation>
+    </message>
+    <message>
+        <source>Open source</source>
+        <translation>متن‌باز</translation>
+    </message>
+    <message>
+        <source>%1 source code</source>
+        <translation>سورس %1</translation>
+    </message>
+    <message>
+        <source>Based on AmneziaVPN</source>
+        <translation>بر پایه‌ی AmneziaVPN</translation>
+    </message>
+    <message>
+        <source>GNU GPL version 3 license</source>
+        <translation>مجوز GNU GPL نسخه‌ی ۳</translation>
+    </message>
+    <message>
+        <source>%1 is built on the open-source AmneziaVPN client and is distributed under the GNU General Public License version 3. It has been modified by the %1 team since December 2026, and its complete source code is available in our repository.</source>
+        <translation>برنامه‌ی %1 بر پایه‌ی کلاینت متن‌باز AmneziaVPN ساخته شده و تحت مجوز عمومی همگانی گنو (GNU GPL) نسخه‌ی ۳ منتشر می‌شود. این برنامه از آذر ۱۴۰۵ توسط تیم %1 تغییر داده شده و سورس کامل آن در مخزن ما در دسترس است.</translation>
+    </message>
+</context>
+<context>
     <name>PageServers</name>
     <message>
         <source>Servers</source>
@@ -3636,109 +3875,6 @@ Create one from the current settings.</source>
     </message>
 </context>
 <context>
-    <name>SideMenu</name>
-    <message>
-        <source>Language</source>
-        <translation>زبان</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettings.qml" line="51"/>
-        <source>Settings</source>
-        <translation>تنظیمات</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettings.qml" line="154"/>
-        <source>Close application</source>
-        <translation>بستن نرم‌افزار</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettings.qml" line="59"/>
-        <source>Servers</source>
-        <translation>سرورها</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettings.qml" line="71"/>
-        <source>Connection</source>
-        <translation>ارتباط</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettings.qml" line="83"/>
-        <source>Application</source>
-        <translation>نرم‌افزار</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettings.qml" line="97"/>
-        <source>News &amp; Notifications</source>
-        <translation>اخبار و اعلان‌ها</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettings.qml" line="114"/>
-        <source>Backup</source>
-        <translation>بک‌آپ</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettings.qml" line="126"/>
-        <source>About Matelink</source>
-        <translation>درباره Matelink</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettings.qml" line="140"/>
-        <source>Dev console</source>
-        <translation>کنسول توسعه</translation>
-    </message>
-</context>
-<context>
-    <name>PageSettingsAbout</name>
-    <message>
-        <source>VPN client for WireGuard, AmneziaWG and OpenVPN</source>
-        <translation>کلاینت VPN برای WireGuard، AmneziaWG و OpenVPN</translation>
-    </message>
-    <message>
-        <source>Contact us</source>
-        <translation>ارتباط با ما</translation>
-    </message>
-    <message>
-        <source>Telegram channel</source>
-        <translation>کانال تلگرام</translation>
-    </message>
-    <message>
-        <source>Telegram group</source>
-        <translation>گروه تلگرام</translation>
-    </message>
-    <message>
-        <source>Support</source>
-        <translation>پشتیبانی</translation>
-    </message>
-    <message>
-        <source>Source code</source>
-        <translation>سورس برنامه</translation>
-    </message>
-    <message>
-        <source>Based on AmneziaVPN</source>
-        <translation>بر پایه‌ی AmneziaVPN</translation>
-    </message>
-    <message>
-        <source>%1 is built on the open-source AmneziaVPN client and is distributed under the GNU General Public License version 3. It has been modified by the %1 team since December 2026, and its complete source code is available in our repository.</source>
-        <translation>برنامه‌ی %1 بر پایه‌ی کلاینت متن‌باز AmneziaVPN ساخته شده و تحت مجوز عمومی همگانی گنو (GNU GPL) نسخه‌ی ۳ منتشر می‌شود. این برنامه از آذر ۱۴۰۵ توسط تیم %1 تغییر داده شده و سورس کامل آن در مخزن ما در دسترس است.</translation>
-    </message>
-    <message>
-        <source>AmneziaVPN source code</source>
-        <translation>سورس اصلی AmneziaVPN</translation>
-    </message>
-    <message>
-        <source>GNU GPL version 3 license</source>
-        <translation>مجوز GNU GPL نسخه‌ی ۳</translation>
-    </message>
-    <message>
-        <source>Copy version</source>
-        <translation>کپی نسخه</translation>
-    </message>
-    <message>
-        <source>Copied</source>
-        <translation>کپی شد</translation>
-    </message>
-</context>
-<context>
     <name>PageSettingsApiAvailableCountries</name>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsApiAvailableCountries.qml" line="115"/>
@@ -4361,266 +4497,6 @@ Create one from the current settings.</source>
         <location filename="../ui/qml/Pages2/PageSettingsAppSplitTunneling.qml" line="226"/>
         <source>Executable files (*.*)</source>
         <translation>فایل‌های اجرایی (*.*)</translation>
-    </message>
-</context>
-<context>
-    <name>PageSettingsApplication</name>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsApplication.qml" line="35"/>
-        <source>Application</source>
-        <translation>نرم‌افزار</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsApplication.qml" line="53"/>
-        <source>Allow application screenshots</source>
-        <translation>مجوز اسکرین‌شات در برنامه</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsApplication.qml" line="81"/>
-        <source>Enable notifications</source>
-        <translation>فعال کردن اعلان‌ها</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsApplication.qml" line="82"/>
-        <source>Enable notifications to show the VPN state in the status bar</source>
-        <translation>اعلان ها را فعال کنید تا وضعیت VPN را در نوار وضعیت ببینید</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsApplication.qml" line="97"/>
-        <source>Auto start</source>
-        <translation>شروع خودکار</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsApplication.qml" line="98"/>
-        <source>Launch the application every time the device is starts</source>
-        <translation>راه‌اندازی نرم‌افزار با هر بار روشن شدن دستگاه</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsApplication.qml" line="126"/>
-        <source>Auto connect</source>
-        <translation>اتصال خودکار</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsApplication.qml" line="127"/>
-        <source>Connect to VPN on app start</source>
-        <translation>اتصال به وی‌پی‌ان با شروع نرم‌افزار</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsApplication.qml" line="156"/>
-        <source>Start minimized</source>
-        <translation>شروع به صورت کوچک</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsApplication.qml" line="157"/>
-        <source>Launch application minimized (works with autostart option turned on)</source>
-        <translation>اجرای برنامه به‌صورت کوچک‌شده (با فعال بودن اجرای خودکار کار می‌کند)</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsApplication.qml" line="185"/>
-        <source>News Notification</source>
-        <translation>اعلان اخبار</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsApplication.qml" line="186"/>
-        <source>Show a notification icon for unread news</source>
-        <translation>نمایش نشان اعلان برای اخبار خوانده‌نشده</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsApplication.qml" line="212"/>
-        <source>Check for updates automatically</source>
-        <translation>بررسی خودکار به‌روزرسانی‌ها</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsApplication.qml" line="213"/>
-        <source>Check for a new app version at startup</source>
-        <translation>بررسی نسخه جدید برنامه هنگام راه‌اندازی</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsApplication.qml" line="239"/>
-        <source>Language</source>
-        <translation>زبان</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsApplication.qml" line="253"/>
-        <source>Logging</source>
-        <translation>گزارشات</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsApplication.qml" line="254"/>
-        <source>Enabled</source>
-        <translation>فعال</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsApplication.qml" line="254"/>
-        <source>Disabled</source>
-        <translation>غیر فعال</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsApplication.qml" line="267"/>
-        <source>Reset settings and remove all data from the application</source>
-        <translation>ریست کردن تنظیمات و حذف تمام داده‌ها از نرم‌افزار</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsApplication.qml" line="273"/>
-        <source>Reset settings and remove all data from the application?</source>
-        <translation>ریست کردن تنظیمات و حذف تمام داده‌ها از نرم‌افزار؟</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsApplication.qml" line="274"/>
-        <source>All settings will be reset to default. All installed AmneziaVPN services will still remain on the server.</source>
-        <translation>تمام تنظیمات به حالت پیش‌فرض ریست می‌شوند. تمام سرویس‌های Amnezia بر روی سرور باقی می‌مانند.</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsApplication.qml" line="275"/>
-        <source>Continue</source>
-        <translation>ادامه</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsApplication.qml" line="276"/>
-        <source>Cancel</source>
-        <translation>کنسل</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsApplication.qml" line="280"/>
-        <source>Cannot reset settings during active connection</source>
-        <translation>نمی‌توان تنظیمات را در حین اتصال فعال بازنشانی کرد.</translation>
-    </message>
-</context>
-<context>
-    <name>PageSettingsBackup</name>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsBackup.qml" line="25"/>
-        <source>Settings restored from backup file</source>
-        <translation>تنظیمات از فایل پشتیبان بازیابی شد</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsBackup.qml" line="54"/>
-        <source>Back up your configuration</source>
-        <translation>یک نسخه پشتیبان از تنظیمات خود تهیه</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsBackup.qml" line="55"/>
-        <source>You can save your settings to a backup file to restore them the next time you install the application.</source>
-        <translation>می‌توانید تنظیمات را در یک فایل پشتیبان ذخیره کرده و دفعه بعد که نرم‌افزار را نصب کردید آن‌ها را بازیابی کنید.</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsBackup.qml" line="64"/>
-        <source>The backup will contain your passwords and private keys for all servers added to AmneziaVPN. Keep this information in a secure place.</source>
-        <translation>پشتیبان حاوی رمزهای عبور و کلیدهای خصوصی شما برای تمام سرورهای اضافه شده به AmneziaVPN خواهد بود. این اطلاعات را در یک مکان امن نگه دارید</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsBackup.qml" line="87"/>
-        <source>Make a backup</source>
-        <translation>ایجاد یک پشتیبان</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsBackup.qml" line="94"/>
-        <source>Save backup file</source>
-        <translation>ذخیره فایل پشتیبان</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsBackup.qml" line="95"/>
-        <location filename="../ui/qml/Pages2/PageSettingsBackup.qml" line="124"/>
-        <source>Backup files (*.backup)</source>
-        <translation>فایل‌های پشتیبان (*.backup)</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsBackup.qml" line="104"/>
-        <source>Backup file saved</source>
-        <translation>فایل پشتیبان ذخیره شد</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsBackup.qml" line="117"/>
-        <source>Restore from backup</source>
-        <translation>بازیابی از پشتیبان</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsBackup.qml" line="123"/>
-        <source>Open backup file</source>
-        <translation>باز کردن فایل پشتیبان</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsBackup.qml" line="137"/>
-        <source>Import settings from a backup file?</source>
-        <translation>ورود تنظیمات از فایل پشتیبان؟</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsBackup.qml" line="138"/>
-        <source>All current settings will be reset</source>
-        <translation>تمام تنظیمات جاری ریست خواهد شد</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsBackup.qml" line="139"/>
-        <source>Continue</source>
-        <translation>ادامه</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsBackup.qml" line="140"/>
-        <source>Cancel</source>
-        <translation>کنسل</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsBackup.qml" line="144"/>
-        <source>Cannot restore backup settings during active connection</source>
-        <translation>نمی‌توان تنظیمات پشتیبان را در حین اتصال فعال بازیابی کرد.</translation>
-    </message>
-</context>
-<context>
-    <name>PageSettingsConnection</name>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsConnection.qml" line="36"/>
-        <source>Connection</source>
-        <translation>ارتباط</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsConnection.qml" line="52"/>
-        <source>Use AmneziaDNS</source>
-        <translation>استفاده از AmneziaDNS</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsConnection.qml" line="53"/>
-        <source>If AmneziaDNS is installed on the server</source>
-        <translation>اگر AmneziaDNS بر روی سرور نصب شده باشد</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsConnection.qml" line="79"/>
-        <source>DNS servers</source>
-        <translation>سرورهای DNS</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsConnection.qml" line="80"/>
-        <source>When AmneziaDNS is not used or installed</source>
-        <translation>وقتی AmneziaDNS استفاده نشده یا نصب نشده است</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsConnection.qml" line="93"/>
-        <source>Site-based split tunneling</source>
-        <translation>جداسازی ترافیک بر اساس سایت</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsConnection.qml" line="94"/>
-        <source>Allows you to select which sites you want to access through the VPN</source>
-        <translation>میتوانید مشخص کنید که چه سایت‌هایی از VPN استفاده کنند</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsConnection.qml" line="109"/>
-        <source>App-based split tunneling</source>
-        <translation>جداسازی ترافیک بر اساس نرم‌افزار</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsConnection.qml" line="110"/>
-        <source>Allows you to use the VPN only for certain Apps</source>
-        <translation>به شما امکان می دهد از VPN فقط برای برخی برنامه ها استفاده کنید</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsConnection.qml" line="125"/>
-        <source>KillSwitch</source>
-        <translation>KillSwitch</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSettingsConnection.qml" line="126"/>
-        <source>Blocks network connections without VPN</source>
-        <translation>اتصال‌های شبکه بدون VPN را مسدود می‌کند</translation>
     </message>
 </context>
 <context>
@@ -7487,19 +7363,6 @@ For more detailed information, you can
         <location filename="../core/repositories/secureServersRepository.cpp" line="238"/>
         <source>Server</source>
         <translation>سرور</translation>
-    </message>
-</context>
-<context>
-    <name>SelectLanguageDrawer</name>
-    <message>
-        <location filename="../ui/qml/Components/SelectLanguageDrawer.qml" line="41"/>
-        <source>Back</source>
-        <translation>بازگشت</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Components/SelectLanguageDrawer.qml" line="56"/>
-        <source>Choose language</source>
-        <translation>انتخاب زبان</translation>
     </message>
 </context>
 <context>

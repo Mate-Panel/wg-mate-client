@@ -1,7 +1,6 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
-import QtQuick.Window
 
 import PageEnum 1.0
 import Style 1.0
@@ -9,18 +8,34 @@ import Style 1.0
 import "./"
 import "../Controls2"
 import "../Config"
-import "../Controls2/TextTypes"
 import "../Components"
 
 PageType {
     id: root
 
-    FlickableType {
-        id: flickable
+    Rectangle {
+        anchors.fill: parent
+        color: "#0E0E11"
+    }
+
+    PageTopBar {
+        id: topBar
 
         anchors.top: parent.top
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.topMargin: PageController.safeAreaTopMargin + 8
+        anchors.leftMargin: 20
+        anchors.rightMargin: 20
 
-        contentHeight: content.implicitHeight
+        title: qsTr("About")
+    }
+
+    FlickableType {
+        anchors.top: topBar.bottom
+        anchors.topMargin: 8
+
+        contentHeight: content.implicitHeight + 36 + PageController.safeAreaBottomMargin
 
         ColumnLayout {
             id: content
@@ -28,177 +43,151 @@ PageType {
             anchors.top: parent.top
             anchors.left: parent.left
             anchors.right: parent.right
+            anchors.topMargin: 12
+            anchors.leftMargin: 20
+            anchors.rightMargin: 20
 
-            spacing: 0
-
-            NavigationBarType {
-                Layout.fillWidth: true
-            }
-
-            Image {
-                Layout.alignment: Qt.AlignHCenter
-                Layout.preferredWidth: 112
-                Layout.preferredHeight: 112
-
-                source: "qrc:/images/matelinkMark.svg"
-                sourceSize: Qt.size(112 * Screen.devicePixelRatio, 112 * Screen.devicePixelRatio)
-                fillMode: Image.PreserveAspectFit
-            }
-
-            H1TextType {
-                Layout.fillWidth: true
-                Layout.leftMargin: 16
-                Layout.rightMargin: 16
-
-                horizontalAlignment: Text.AlignHCenter
-                text: Qt.application.name
-            }
-
-            BodyTextType {
-                Layout.fillWidth: true
-                Layout.topMargin: 8
-                Layout.leftMargin: 16
-                Layout.rightMargin: 16
-
-                horizontalAlignment: Text.AlignHCenter
-                color: AmneziaStyle.color.textSecondary
-                text: qsTr("VPN client for WireGuard, AmneziaWG and OpenVPN")
-            }
+            spacing: 20
 
             ColumnLayout {
                 Layout.fillWidth: true
-                Layout.topMargin: 32
-                Layout.leftMargin: 16
-                Layout.rightMargin: 16
-                Layout.bottomMargin: 24 + PageController.safeAreaBottomMargin
+                spacing: 4
 
-                spacing: 24
-
-                ColumnLayout {
-                    Layout.fillWidth: true
-
-                    spacing: 12
-
-                    BodyTextType {
-                        Layout.fillWidth: true
-
-                        color: AmneziaStyle.color.textTertiary
-                        text: qsTr("Contact us")
-                    }
-
-                    ColumnLayout {
-                        Layout.fillWidth: true
-
-                        spacing: 0
-
-                        ListItemType {
-                            Layout.fillWidth: true
-
-                            text: qsTr("Telegram channel")
-                            subtitle: "@WgMate"
-                            icon.source: "qrc:/images/controls/telegram.svg"
-
-                            onClicked: Qt.openUrlExternally("https://t.me/WgMate")
-                        }
-
-                        ListItemType {
-                            Layout.fillWidth: true
-
-                            text: qsTr("Telegram group")
-                            subtitle: "@wgmategroup"
-                            icon.source: "qrc:/images/controls/telegram.svg"
-
-                            onClicked: Qt.openUrlExternally("https://t.me/wgmategroup")
-                        }
-
-                        ListItemType {
-                            Layout.fillWidth: true
-
-                            text: qsTr("Support")
-                            subtitle: "@wgmatesupport"
-                            icon.source: "qrc:/images/controls/headphones.svg"
-
-                            onClicked: Qt.openUrlExternally("https://t.me/wgmatesupport")
-                        }
-
-                        ListItemType {
-                            Layout.fillWidth: true
-
-                            text: qsTr("Source code")
-                            subtitle: "github.com/Mate-Panel/wg-mate-client"
-                            icon.source: "qrc:/images/controls/github.svg"
-
-                            onClicked: Qt.openUrlExternally("https://github.com/Mate-Panel/wg-mate-client")
-                        }
-                    }
-                }
-
-                ColumnLayout {
-                    Layout.fillWidth: true
-
-                    spacing: 12
-
-                    BodyTextType {
-                        Layout.fillWidth: true
-
-                        color: AmneziaStyle.color.textTertiary
-                        text: qsTr("Based on AmneziaVPN")
-                    }
-
-                    BodyTextType {
-                        Layout.fillWidth: true
-
-                        color: AmneziaStyle.color.textSecondary
-                        text: qsTr("%1 is built on the open-source AmneziaVPN client and is distributed under the GNU General Public License version 3. It has been modified by the %1 team since December 2026, and its complete source code is available in our repository.").arg(Qt.application.name)
-                    }
-
-                    ColumnLayout {
-                        Layout.fillWidth: true
-
-                        spacing: 0
-
-                        ListItemType {
-                            Layout.fillWidth: true
-
-                            text: qsTr("AmneziaVPN source code")
-                            subtitle: "github.com/amnezia-vpn/amnezia-client"
-                            icon.source: "qrc:/images/controls/github.svg"
-
-                            onClicked: Qt.openUrlExternally("https://github.com/amnezia-vpn/amnezia-client")
-                        }
-
-                        ListItemType {
-                            Layout.fillWidth: true
-
-                            text: qsTr("GNU GPL version 3 license")
-                            subtitle: "gnu.org/licenses/gpl-3.0"
-                            icon.source: "qrc:/images/controls/file-check-2.svg"
-
-                            onClicked: Qt.openUrlExternally("https://www.gnu.org/licenses/gpl-3.0.html")
-                        }
-                    }
-                }
-
-                RowLayout {
+                Rectangle {
                     Layout.alignment: Qt.AlignHCenter
+                    Layout.preferredWidth: 84
+                    Layout.preferredHeight: 84
+                    radius: 24
+                    color: "#18181D"
+                    border.color: "#23232B"
 
-                    spacing: 4
-
-                    CaptionTextType {
-                        text: SettingsController.getAppVersion()
-                    }
-
-                    IconButtonType {
-                        size: IconButtonType.Small
-                        icon.source: "qrc:/images/controls/copy.svg"
-                        Accessible.name: qsTr("Copy version")
-
-                        onClicked: {
-                            GC.copyToClipBoard(SettingsController.getAppVersion())
-                            PageController.showNotificationMessage(qsTr("Copied"))
-                        }
+                    Image {
+                        anchors.centerIn: parent
+                        width: 112
+                        height: 112
+                        source: "qrc:/images/matelinkMark.svg"
+                        sourceSize: Qt.size(112, 112)
                     }
                 }
+
+                Text {
+                    Layout.alignment: Qt.AlignHCenter
+                    Layout.topMargin: 8
+                    text: Qt.application.name
+                    color: "#F4F4F5"
+                    font.family: AmneziaStyle.fontFamily
+                    font.pixelSize: 22
+                    font.weight: Font.ExtraBold
+                }
+
+                Text {
+                    Layout.fillWidth: true
+                    horizontalAlignment: Text.AlignHCenter
+                    wrapMode: Text.WordWrap
+                    text: qsTr("VPN client for WireGuard, AmneziaWG and OpenVPN")
+                    color: "#A1A1AA"
+                    font.family: AmneziaStyle.fontFamily
+                    font.pixelSize: 13
+                }
+
+                Button {
+                    id: versionButton
+
+                    Layout.alignment: Qt.AlignHCenter
+                    Layout.topMargin: 8
+                    Layout.preferredHeight: 44
+
+                    leftPadding: 18
+                    rightPadding: 18
+
+                    background: Rectangle {
+                        radius: 22
+                        color: versionButton.down ? "#22222A" : "#16161B"
+                        border.color: "#23232B"
+                    }
+
+                    contentItem: Text {
+                        verticalAlignment: Text.AlignVCenter
+                        text: qsTr("Version %1").arg(SettingsController.getAppVersion().split(" ")[0])
+                        color: "#A1A1AA"
+                        font.family: AmneziaStyle.fontFamily
+                        font.pixelSize: 13
+                    }
+
+                    onClicked: {
+                        GC.copyToClipBoard(SettingsController.getAppVersion())
+                        PageController.showNotificationMessage(qsTr("Copied"))
+                    }
+                }
+            }
+
+            SettingsGroup {
+                title: qsTr("Contact us")
+
+                SettingsRow {
+                    iconSource: "qrc:/images/controls/telegram.svg"
+                    text: qsTr("Telegram channel")
+                    value: "@WgMate"
+                    showArrow: false
+
+                    onClicked: Qt.openUrlExternally("https://t.me/WgMate")
+                }
+
+                SettingsRow {
+                    iconSource: "qrc:/images/controls/users.svg"
+                    text: qsTr("Telegram group")
+                    value: "@wgmategroup"
+                    showArrow: false
+
+                    onClicked: Qt.openUrlExternally("https://t.me/wgmategroup")
+                }
+
+                SettingsRow {
+                    iconSource: "qrc:/images/controls/headphones.svg"
+                    text: qsTr("Support")
+                    value: "@wgmatesupport"
+                    showArrow: false
+
+                    onClicked: Qt.openUrlExternally("https://t.me/wgmatesupport")
+                }
+            }
+
+            SettingsGroup {
+                title: qsTr("Open source")
+
+                SettingsRow {
+                    iconSource: "qrc:/images/controls/code.svg"
+                    text: qsTr("%1 source code").arg(Qt.application.name)
+
+                    onClicked: Qt.openUrlExternally("https://github.com/Mate-Panel/wg-mate-client")
+                }
+
+                SettingsRow {
+                    iconSource: "qrc:/images/controls/github.svg"
+                    text: qsTr("Based on AmneziaVPN")
+
+                    onClicked: Qt.openUrlExternally("https://github.com/amnezia-vpn/amnezia-client")
+                }
+
+                SettingsRow {
+                    iconSource: "qrc:/images/controls/shield-check.svg"
+                    text: qsTr("GNU GPL version 3 license")
+
+                    onClicked: Qt.openUrlExternally("https://www.gnu.org/licenses/gpl-3.0.html")
+                }
+            }
+
+            Text {
+                Layout.fillWidth: true
+                Layout.leftMargin: 4
+                Layout.rightMargin: 4
+                horizontalAlignment: Text.AlignLeft
+                wrapMode: Text.WordWrap
+                lineHeight: 1.25
+                text: qsTr("%1 is built on the open-source AmneziaVPN client and is distributed under the GNU General Public License version 3. It has been modified by the %1 team since December 2026, and its complete source code is available in our repository.").arg(Qt.application.name)
+                color: "#8B8B94"
+                font.family: AmneziaStyle.fontFamily
+                font.pixelSize: 12
             }
         }
     }

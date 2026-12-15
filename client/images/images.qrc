@@ -51,6 +51,14 @@
         <file>controls/news.svg</file>
         <file>controls/unread-dot.svg</file>
         <file>controls/menu.svg</file>
+        <file>controls/log-out.svg</file>
+        <file>controls/bell.svg</file>
+        <file>controls/users.svg</file>
+        <file>controls/code.svg</file>
+        <file>controls/shield-check.svg</file>
+        <file>controls/screenshot.svg</file>
+        <file>controls/file-text.svg</file>
+        <file>controls/upload.svg</file>
         <file>controls/plus.svg</file>
         <file>controls/power.svg</file>
         <file>controls/traffic-down.svg</file>

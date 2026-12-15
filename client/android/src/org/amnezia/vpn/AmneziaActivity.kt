@@ -730,6 +730,7 @@ class AmneziaActivity : QtActivity() {
     fun resetLastServer(index: Int) {
         Log.v(TAG, "Reset server: $index")
         mainScope.launch {
+            if (index == -1) Prefs.save(PREFS_CONFIG_KEY, "")
             VpnStateStore.store {
                 if (index == -1 || it.serverIndex == index) {
                     VpnState.defaultState

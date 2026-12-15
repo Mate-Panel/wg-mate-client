@@ -100,7 +100,7 @@ Window  {
         }
 
         function onGoToPageSettingsBackup() {
-            PageController.goToPage(PageEnum.PageSettingsBackup)
+            PageController.goToPage(PageEnum.PageSettings)
         }
 
         function onShowBusyIndicator(visible) {

@@ -188,6 +188,12 @@ void PanelLoginUiController::sync()
     m_manualSync = isSyncing();
 }
 
+void PanelLoginUiController::logout()
+{
+    m_panelSubscriptionController->removeAll();
+    reset();
+}
+
 void PanelLoginUiController::fetch(const QString &link)
 {
     reset();

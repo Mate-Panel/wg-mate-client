@@ -48,6 +48,7 @@ public slots:
     QVariantMap savedSubscription(const QString &serverId) const;
     QVariantList savedSubscriptions() const;
     void sync();
+    void logout();
     void fetch(const QString &link);
     void confirm();
     void reset();

@@ -41,6 +41,7 @@ public:
     void fetchAccount(const QString &link);
     int saveAccount(const PanelAccount &account, bool restoreHidden = false);
     void refreshAll();
+    void removeAll();
     bool isRefreshing() const;
     PanelAccount savedAccount(const QString &serverId) const;
     QJsonArray savedRecords() const;
