@@ -40,6 +40,7 @@ public slots:
 
     void openConnection();
     void closeConnection();
+    void switchServer(const QString &serverId);
 
     bool isRevokeBlockedDuringActiveConnection(const QString &serverId, int containerIndex, const QString &clientId) const;
 
@@ -69,6 +70,7 @@ private:
 
     bool m_isConnected = false;
     bool m_isConnectionInProgress = false;
+    bool m_reconnectPending = false;
     QString m_connectionStateText = tr("Connect");
 
     Vpn::ConnectionState m_state;

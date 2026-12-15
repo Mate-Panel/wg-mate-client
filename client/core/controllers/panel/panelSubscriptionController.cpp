@@ -259,12 +259,41 @@ int PanelSubscriptionController::saveAccount(const PanelAccount &account, bool r
 void PanelSubscriptionController::refreshAll()
 {
     const QJsonArray records = m_appSettingsRepository->panelSubscriptions();
+    if (isRefreshing() || records.isEmpty()) {
+        return;
+    }
+
+    m_pendingRefreshes = records.size();
+    m_refreshFailed = false;
+    emit refreshStarted();
     for (const QJsonValue &value : records) {
         const QJsonObject record = value.toObject();
         requestAccount(
                 QUrl(record.value(QStringLiteral("baseUrl")).toString()), record.value(QStringLiteral("token")).toString(),
-                [this](const PanelAccount &account) { saveAccount(account); }, [](const QString &) {});
+                [this](const PanelAccount &account) {
+                    saveAccount(account);
+                    finishRefresh(true);
+                },
+                [this](const QString &) { finishRefresh(false); });
     }
+}
+
+void PanelSubscriptionController::finishRefresh(bool success)
+{
+    m_refreshFailed = m_refreshFailed || !success;
+    if (--m_pendingRefreshes == 0) {
+        emit refreshFinished(!m_refreshFailed);
+    }
+}
+
+bool PanelSubscriptionController::isRefreshing() const
+{
+    return m_pendingRefreshes > 0;
+}
+
+QJsonArray PanelSubscriptionController::savedRecords() const
+{
+    return m_appSettingsRepository->panelSubscriptions();
 }
 
 PanelAccount PanelSubscriptionController::savedAccount(const QString &serverId) const

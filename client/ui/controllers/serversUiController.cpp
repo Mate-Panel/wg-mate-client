@@ -164,11 +164,23 @@ QString ServersUiController::getDefaultServerName() const
 
 QString ServersUiController::getDefaultServerDefaultContainerName() const
 {
-    const auto &description = serverDescriptionById(getDefaultServerId());
+    return serverProtocolName(getDefaultServerId());
+}
+
+QString ServersUiController::serverProtocolName(const QString &serverId) const
+{
+    const auto &description = serverDescriptionById(serverId);
     if (description.serverId.isEmpty()) {
         return QString();
     }
     return ContainerUtils::containerHumanNames().value(description.defaultContainer);
+}
+
+QString ServersUiController::serverTitle(const QString &serverId) const
+{
+    const QString name = serverName(serverId);
+    const QString suffix = QStringLiteral(" · ") + serverProtocolName(serverId);
+    return name.endsWith(suffix) ? name.chopped(suffix.size()) : name;
 }
 
 QString ServersUiController::getDefaultServerDescriptionCollapsed() const

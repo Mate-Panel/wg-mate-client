@@ -177,16 +177,56 @@
         <translation>سرورها</translation>
     </message>
     <message>
-        <source>Back</source>
-        <translation>بازگشت</translation>
+        <source>synced just now</source>
+        <translation>همگام‌شده همین الان</translation>
+    </message>
+    <message numerus="yes">
+        <source>synced %n minute(s) ago</source>
+        <translation>
+            <numerusform>همگام‌شده %n دقیقه پیش</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>synced %n hour(s) ago</source>
+        <translation>
+            <numerusform>همگام‌شده %n ساعت پیش</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>synced %n day(s) ago</source>
+        <translation>
+            <numerusform>همگام‌شده %n روز پیش</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n server(s)</source>
+        <translation>
+            <numerusform>%n سرور</numerusform>
+        </translation>
     </message>
     <message>
-        <source>VPN protocol</source>
-        <translation>پروتکل VPN</translation>
+        <source>, </source>
+        <translation>، </translation>
     </message>
     <message>
-        <source>Select an installed protocol or add a new one</source>
-        <translation>یک پروتکل نصب‌شده را انتخاب کنید یا پروتکل جدیدی اضافه کنید</translation>
+        <source>Server list updated</source>
+        <translation>لیست سرورها به‌روز شد</translation>
+    </message>
+    <message>
+        <source>Could not update the server list</source>
+        <translation>لیست سرورها به‌روز نشد. اتصال اینترنت را بررسی کنید</translation>
+    </message>
+    <message>
+        <source>Sync with the panel</source>
+        <translation>همگام‌سازی با پنل</translation>
+    </message>
+    <message>
+        <source>Connected</source>
+        <translation>متصل</translation>
+    </message>
+    <message>
+        <source>Server settings</source>
+        <translation>تنظیمات سرور</translation>
     </message>
 </context>
 <context>

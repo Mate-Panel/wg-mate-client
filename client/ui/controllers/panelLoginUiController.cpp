@@ -50,11 +50,24 @@ PanelLoginUiController::PanelLoginUiController(PanelSubscriptionController *pane
     });
     connect(m_panelSubscriptionController, &PanelSubscriptionController::savedAccountsChanged, this,
             &PanelLoginUiController::savedSubscriptionsChanged);
+    connect(m_panelSubscriptionController, &PanelSubscriptionController::refreshStarted, this, &PanelLoginUiController::syncingChanged);
+    connect(m_panelSubscriptionController, &PanelSubscriptionController::refreshFinished, this, [this](bool success) {
+        emit syncingChanged();
+        if (m_manualSync) {
+            m_manualSync = false;
+            emit syncFinished(success);
+        }
+    });
 }
 
 bool PanelLoginUiController::isBusy() const
 {
     return m_busy;
+}
+
+bool PanelLoginUiController::isSyncing() const
+{
+    return m_panelSubscriptionController->isRefreshing();
 }
 
 QString PanelLoginUiController::link() const
@@ -153,6 +166,26 @@ QVariantMap PanelLoginUiController::savedSubscription(const QString &serverId) c
              { QStringLiteral("quotaText"), sizeText(account.quotaBytes) },
              { QStringLiteral("usagePercent"), usagePercentOf(account) },
              { QStringLiteral("daysLeft"), daysLeftOf(account) } };
+}
+
+QVariantList PanelLoginUiController::savedSubscriptions() const
+{
+    QVariantList list;
+    for (const QJsonValue &value : m_panelSubscriptionController->savedRecords()) {
+        const QJsonObject record = value.toObject();
+        const QDateTime syncedAt = QDateTime::fromString(record.value(QStringLiteral("syncedAt")).toString(), Qt::ISODate);
+        list.append(QVariantMap {
+                { QStringLiteral("brandName"), record.value(QStringLiteral("brandName")).toString() },
+                { QStringLiteral("syncedAt"), static_cast<double>(syncedAt.toMSecsSinceEpoch()) },
+                { QStringLiteral("serverIds"), record.value(QStringLiteral("servers")).toObject().toVariantMap().values() } });
+    }
+    return list;
+}
+
+void PanelLoginUiController::sync()
+{
+    m_panelSubscriptionController->refreshAll();
+    m_manualSync = isSyncing();
 }
 
 void PanelLoginUiController::fetch(const QString &link)

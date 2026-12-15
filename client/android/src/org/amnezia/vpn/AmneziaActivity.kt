@@ -89,6 +89,7 @@ class AmneziaActivity : QtActivity() {
     private var isWaitingStatus = true
     private var isServiceConnected = false
     private var isInBoundState = false
+    private var isDisconnectPending = false
     private var notificationStateReceiver: BroadcastReceiver? = null
     private lateinit var vpnServiceMessenger: IpcMessenger
     private var pfd: ParcelFileDescriptor? = null
@@ -159,6 +160,10 @@ class AmneziaActivity : QtActivity() {
                     replyTo = activityMessenger
                 )
                 isServiceConnected = true
+                if (isDisconnectPending) {
+                    isDisconnectPending = false
+                    vpnServiceMessenger.send(Action.DISCONNECT)
+                }
                 if (isWaitingStatus) {
                     vpnServiceMessenger.send(Action.REQUEST_STATUS, replyTo = activityMessenger)
                 }
@@ -630,6 +635,7 @@ class AmneziaActivity : QtActivity() {
 
     @MainThread
     private fun startVpn(vpnConfig: String) {
+        isDisconnectPending = false
         getVpnProto(vpnConfig)?.let { proto ->
             Log.v(TAG, "Proto from config: $proto, current proto: $vpnProto")
             if (isServiceConnected) {
@@ -684,7 +690,11 @@ class AmneziaActivity : QtActivity() {
     @MainThread
     private fun disconnectFromVpn() {
         Log.d(TAG, "Disconnect from VPN")
-        vpnServiceMessenger.send(Action.DISCONNECT)
+        if (isServiceConnected) {
+            vpnServiceMessenger.send(Action.DISCONNECT)
+        } else {
+            isDisconnectPending = isInBoundState
+        }
     }
 
     /**

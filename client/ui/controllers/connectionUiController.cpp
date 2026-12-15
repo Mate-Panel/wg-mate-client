@@ -56,6 +56,25 @@ void ConnectionUiController::closeConnection()
     m_connectionController->closeConnection();
 }
 
+void ConnectionUiController::switchServer(const QString &serverId)
+{
+    if (m_state == Vpn::ConnectionState::Preparing) {
+        emit preparingConfig();
+        return;
+    }
+
+    const bool active = m_isConnected || m_isConnectionInProgress;
+    m_serversController->setDefaultServer(serverId);
+    if (!active) {
+        return;
+    }
+
+    m_reconnectPending = true;
+    if (m_state != Vpn::ConnectionState::Disconnecting) {
+        closeConnection();
+    }
+}
+
 ErrorCode ConnectionUiController::getLastConnectionError()
 {
     return m_connectionController->lastConnectionError();
@@ -126,6 +145,13 @@ void ConnectionUiController::onConnectionStateChanged(Vpn::ConnectionState state
     }
     emit trafficChanged();
     emit connectionStateChanged();
+
+    if (m_reconnectPending && !m_isConnected && !m_isConnectionInProgress) {
+        m_reconnectPending = false;
+        if (state == Vpn::ConnectionState::Disconnected) {
+            emit connectButtonClicked();
+        }
+    }
 }
 
 void ConnectionUiController::onStatisticsUpdated(quint64 rxBytes, quint64 txBytes, qint64 connectedAt)
@@ -169,6 +195,7 @@ void ConnectionUiController::toggleConnection()
     }
 
     if (isConnectionInProgress()) {
+        m_reconnectPending = false;
         closeConnection();
     } else if (isConnected()) {
         closeConnection();

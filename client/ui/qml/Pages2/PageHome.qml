@@ -22,11 +22,7 @@ PageType {
                                            || AppSplitTunnelingController.isSplitTunnelingEnabled
                                            || ServersUiController.isDefaultServerDefaultContainerHasSplitTunneling
     readonly property string protocolName: ServersUiController.defaultServerDefaultContainerName
-    readonly property string serverName: {
-        const name = ServersUiController.defaultServerName
-        const suffix = " · " + root.protocolName
-        return name.endsWith(suffix) ? name.slice(0, -suffix.length) : name
-    }
+    readonly property string serverName: ServersUiController.serverTitle(ServersUiController.defaultServerId)
     readonly property bool rightToLeft: AmneziaStyle.isRightToLeft
 
     property double now: Date.now()

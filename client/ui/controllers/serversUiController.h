@@ -68,6 +68,8 @@ public slots:
     bool isProcessedContainerOutdatedAwg() const;
 
     QString serverName(const QString &serverId) const;
+    QString serverTitle(const QString &serverId) const;
+    QString serverProtocolName(const QString &serverId) const;
     QString serverHostName(const QString &serverId) const;
     int serverDefaultContainer(const QString &serverId) const;
     bool isServerHasWriteAccess(const QString &serverId) const;

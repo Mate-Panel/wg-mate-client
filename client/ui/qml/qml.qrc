@@ -6,21 +6,16 @@
         <file>Components/QrCodeCard.qml</file>
         <file>Components/ShareClientInfoSheet.qml</file>
         <file>Components/FavoriteButton.qml</file>
-        <file>Components/ServerListItem.qml</file>
         <file>Components/UpdateSupportDrawer.qml</file>
         <file>Components/ConnectButton.qml</file>
         <file>Components/ProtocolBadge.qml</file>
         <file>Components/CountriesEmptyState.qml</file>
         <file>Components/SortCountriesDrawer.qml</file>
         <file>Components/GamepadLoader.qml</file>
-        <file>Components/HomeContainersListView.qml</file>
-        <file>Components/HomeServerSummary.qml</file>
-        <file>Components/HomeInfoButton.qml</file>
         <file>Components/HomeSplitTunnelingDrawer.qml</file>
         <file>Components/InstalledAppsDrawer.qml</file>
         <file>Components/QuestionDrawer.qml</file>
         <file>Components/SelectLanguageDrawer.qml</file>
-        <file>Components/ServersListView.qml</file>
         <file>Components/SideMenu.qml</file>
         <file>Components/SettingsContainersListView.qml</file>
         <file>Components/TermsAndPrivacyText.qml</file>

@@ -41,12 +41,16 @@ public:
     void fetchAccount(const QString &link);
     int saveAccount(const PanelAccount &account, bool restoreHidden = false);
     void refreshAll();
+    bool isRefreshing() const;
     PanelAccount savedAccount(const QString &serverId) const;
+    QJsonArray savedRecords() const;
 
 signals:
     void accountFetched(const PanelAccount &account);
     void accountFetchFailed(const QString &message);
     void savedAccountsChanged();
+    void refreshStarted();
+    void refreshFinished(bool success);
 
 private:
     void requestAccount(const QUrl &baseUrl, const QString &token,
@@ -55,6 +59,7 @@ private:
     void getJson(const QUrl &url, const std::function<void(int, const QJsonObject &)> &onDone);
     QJsonObject findRecord(const QUrl &baseUrl, const QString &token) const;
     void storeRecord(const QJsonObject &record);
+    void finishRefresh(bool success);
 
     SecureServersRepository *m_serversRepository;
     SecureAppSettingsRepository *m_appSettingsRepository;
@@ -62,6 +67,8 @@ private:
     QNetworkAccessManager m_network;
     QTimer m_refreshTimer;
     bool m_syncing = false;
+    int m_pendingRefreshes = 0;
+    bool m_refreshFailed = false;
 };
 
 #endif // PANELSUBSCRIPTIONCONTROLLER_H

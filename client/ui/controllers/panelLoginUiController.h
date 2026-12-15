@@ -11,6 +11,7 @@ class PanelLoginUiController : public QObject
     Q_OBJECT
 
     Q_PROPERTY(bool busy READ isBusy NOTIFY busyChanged)
+    Q_PROPERTY(bool syncing READ isSyncing NOTIFY syncingChanged)
     Q_PROPERTY(QString link READ link NOTIFY busyChanged)
     Q_PROPERTY(bool hasAccount READ hasAccount NOTIFY accountChanged)
     Q_PROPERTY(QString brandName READ brandName NOTIFY accountChanged)
@@ -28,6 +29,7 @@ public:
     explicit PanelLoginUiController(PanelSubscriptionController *panelSubscriptionController, QObject *parent = nullptr);
 
     bool isBusy() const;
+    bool isSyncing() const;
     QString link() const;
     bool hasAccount() const;
     QString brandName() const;
@@ -44,6 +46,8 @@ public:
 public slots:
     bool isPanelLink(const QString &text) const;
     QVariantMap savedSubscription(const QString &serverId) const;
+    QVariantList savedSubscriptions() const;
+    void sync();
     void fetch(const QString &link);
     void confirm();
     void reset();
@@ -52,6 +56,8 @@ signals:
     void busyChanged();
     void accountChanged();
     void savedSubscriptionsChanged();
+    void syncingChanged();
+    void syncFinished(bool success);
     void errorOccurred(const QString &message);
     void imported(int count);
 
@@ -63,6 +69,7 @@ private:
     QString m_link;
     bool m_hasAccount = false;
     bool m_busy = false;
+    bool m_manualSync = false;
 };
 
 #endif // PANELLOGINUICONTROLLER_H
