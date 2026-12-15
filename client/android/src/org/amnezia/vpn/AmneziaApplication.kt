@@ -20,6 +20,7 @@ class AmneziaApplication : QtApplication(), CameraXConfig.Provider {
         Prefs.init(this)
         Log.init(this)
         VpnStateStore.init(this)
+        ToolsStore.init(this)
         Log.d(TAG, "Create Amnezia application")
         ServiceNotification.createNotificationChannel(this)
     }

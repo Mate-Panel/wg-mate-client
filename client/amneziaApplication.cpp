@@ -297,7 +297,11 @@ void AmneziaApplication::startLocalServer() {
 bool AmneziaApplication::eventFilter(QObject *watched, QEvent *event)
 {
     if (event->type() == QEvent::Close) {
-#if defined(Q_OS_ANDROID) || defined(Q_OS_IOS)
+#if defined(Q_OS_ANDROID)
+        if (m_coreController) {
+            m_coreController->pageController()->hideWindow();
+        }
+#elif defined(Q_OS_IOS)
         quit();
 #else
         if (m_forceQuit) {

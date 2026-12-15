@@ -11,6 +11,8 @@ namespace PageLoader
         PageStart = 0,
         PageHome,
         PageServers,
+        PageTools,
+        PageToolsLanSharing,
 
         PageSettingsServerInfo,
         PageSettings,

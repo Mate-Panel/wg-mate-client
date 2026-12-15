@@ -35,6 +35,8 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -109,6 +111,7 @@ open class AmneziaVpnService : VpnService() {
     private var connectedAt = 0L
     private lateinit var networkState: NetworkState
     private lateinit var trafficStats: TrafficStats
+    private val lanProxy by lazy(NONE) { LanProxy(this) }
     private var controlReceiver: BroadcastReceiver? = null
     private var notificationStateReceiver: BroadcastReceiver? = null
     private var screenOnReceiver: BroadcastReceiver? = null
@@ -231,6 +234,7 @@ open class AmneziaVpnService : VpnService() {
         networkState = NetworkState(this, ::reconnect)
         trafficStats = TrafficStats()
         registerBroadcastReceivers()
+        launchLanSharing()
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -380,6 +384,18 @@ open class AmneziaVpnService : VpnService() {
         unregisterScreenStateBroadcastReceivers()
         controlReceiver = null
         notificationStateReceiver = null
+    }
+
+    private fun launchLanSharing() {
+        mainScope.launch {
+            try {
+                protocolState.combine(ToolsStore.dataFlow()) { state, tools -> state == CONNECTED && tools.lanSharing }
+                    .distinctUntilChanged()
+                    .collect { lanProxy.setEnabled(it) }
+            } finally {
+                lanProxy.setEnabled(false)
+            }
+        }
     }
 
     /**

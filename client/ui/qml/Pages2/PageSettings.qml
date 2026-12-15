@@ -103,43 +103,6 @@ PageType {
             spacing: 20
 
             SettingsGroup {
-                title: qsTr("Connection")
-
-                SettingsRow {
-                    iconSource: "qrc:/images/controls/globe-2.svg"
-                    text: qsTr("Split by site")
-                    value: root.stateText(IpSplitTunnelingController.isSplitTunnelingEnabled)
-
-                    onClicked: PageController.goToPage(PageEnum.PageSettingsSplitTunneling)
-                }
-
-                SettingsRow {
-                    visible: Qt.platform.os === "windows" || Qt.platform.os === "android"
-                    iconSource: "qrc:/images/controls/app.svg"
-                    text: qsTr("Split by app")
-                    value: root.stateText(AppSplitTunnelingController.isSplitTunnelingEnabled)
-
-                    onClicked: PageController.goToPage(PageEnum.PageSettingsAppSplitTunneling)
-                }
-
-                SettingsRow {
-                    iconSource: "qrc:/images/controls/server.svg"
-                    text: qsTr("DNS server")
-                    value: SettingsController.primaryDns
-
-                    onClicked: PageController.goToPage(PageEnum.PageSettingsDns)
-                }
-
-                SettingsRow {
-                    visible: !GC.isMobile() || Qt.platform.os === "android"
-                    iconSource: "qrc:/images/controls/shield-check.svg"
-                    text: qsTr("KillSwitch")
-
-                    onClicked: PageController.goToPage(GC.isMobile() ? PageEnum.PageSettingsKillSwitchAndroid : PageEnum.PageSettingsKillSwitch)
-                }
-            }
-
-            SettingsGroup {
                 title: qsTr("Application")
 
                 SettingsRow {

@@ -1516,7 +1516,125 @@
     </message>
 </context>
 <context>
+    <name>PageToolsLanSharing</name>
+    <message>
+        <source>Share over hotspot</source>
+        <translation>اشتراک‌گذاری با هات‌اسپات</translation>
+    </message>
+    <message>
+        <source>Let your laptop, TV or another phone use this phone&apos;s VPN.</source>
+        <translation>لپ‌تاپ، تلویزیون یا گوشی دیگر می‌تواند از VPN این گوشی استفاده کند.</translation>
+    </message>
+    <message>
+        <source>Sharing</source>
+        <translation>اشتراک‌گذاری</translation>
+    </message>
+    <message>
+        <source>Starts when the VPN connects</source>
+        <translation>با وصل شدن VPN شروع می‌شود</translation>
+    </message>
+    <message>
+        <source>Proxy settings</source>
+        <translation>تنظیمات پروکسی</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>آدرس</translation>
+    </message>
+    <message>
+        <source>Turn on hotspot or Wi-Fi</source>
+        <translation>هات‌اسپات یا وای‌فای را روشن کنید</translation>
+    </message>
+    <message>
+        <source>Port</source>
+        <translation>پورت</translation>
+    </message>
+    <message>
+        <source>Turn on this phone&apos;s hotspot, or connect both devices to the same Wi-Fi</source>
+        <translation>هات‌اسپات این گوشی را روشن کنید، یا هر دو دستگاه را به یک وای‌فای وصل کنید</translation>
+    </message>
+    <message>
+        <source>On the other device, open the settings of that Wi-Fi and set the proxy to manual</source>
+        <translation>در دستگاه دیگر، تنظیمات همان وای‌فای را باز کنید و پروکسی را روی «دستی» بگذارید</translation>
+    </message>
+    <message>
+        <source>Enter the address and port shown here</source>
+        <translation>آدرس و پورت این صفحه را وارد کنید</translation>
+    </message>
+    <message>
+        <source>Anyone on the same network can use it, so don&apos;t turn it on in public Wi-Fi. Games and apps that don&apos;t support a proxy won&apos;t go through the VPN.</source>
+        <translation>هر کسی که به همین شبکه وصل است می‌تواند از آن استفاده کند؛ در وای‌فای عمومی روشنش نکنید. بازی‌ها و برنامه‌هایی که از پروکسی پشتیبانی نمی‌کنند از VPN رد نمی‌شوند.</translation>
+    </message>
+</context>
+<context>
+    <name>PageTools</name>
+    <message>
+        <source>Share over hotspot</source>
+        <translation>اشتراک‌گذاری با هات‌اسپات</translation>
+    </message>
+    <message>
+        <source>Use this VPN on other devices</source>
+        <translation>استفاده در دستگاه‌های دیگر</translation>
+    </message>
+    <message>
+        <source>Quick settings button</source>
+        <translation>دکمه‌ی تنظیمات سریع</translation>
+    </message>
+    <message>
+        <source>Connect from the notification shade</source>
+        <translation>اتصال از نوار اعلان‌ها</translation>
+    </message>
+    <message>
+        <source>Tools</source>
+        <translation>ابزارها</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>روشن</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>خاموش</translation>
+    </message>
+    <message>
+        <source>KillSwitch</source>
+        <translation>KillSwitch</translation>
+    </message>
+    <message>
+        <source>Block the internet when the VPN drops</source>
+        <translation>بستن اینترنت هنگام قطع VPN</translation>
+    </message>
+    <message>
+        <source>Split by app</source>
+        <translation>جداسازی بر اساس برنامه</translation>
+    </message>
+    <message>
+        <source>Choose apps for the VPN</source>
+        <translation>انتخاب برنامه‌ها برای VPN</translation>
+    </message>
+    <message>
+        <source>Split by site</source>
+        <translation>جداسازی بر اساس سایت</translation>
+    </message>
+    <message>
+        <source>Choose sites for the VPN</source>
+        <translation>انتخاب سایت‌ها برای VPN</translation>
+    </message>
+    <message>
+        <source>DNS server</source>
+        <translation>سرور DNS</translation>
+    </message>
+    <message>
+        <source>For sites that don&apos;t open</source>
+        <translation>رفع باز نشدن سایت‌ها</translation>
+    </message>
+</context>
+<context>
     <name>PageStart</name>
+    <message>
+        <source>Tools</source>
+        <translation>ابزارها</translation>
+    </message>
     <message>
         <source>You are already signed in with this account</source>
         <translation>با همین حساب وارد شده‌اید</translation>

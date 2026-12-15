@@ -344,6 +344,31 @@ void AndroidController::installPackage(const QString &path)
     callActivityMethod("installPackage", "(Ljava/lang/String;)V", QJniObject::fromString(path).object<jstring>());
 }
 
+bool AndroidController::isLanSharingEnabled()
+{
+    return callActivityMethod<jboolean>("isLanSharingEnabled", "()Z");
+}
+
+void AndroidController::setLanSharingEnabled(bool enabled)
+{
+    callActivityMethod("setLanSharingEnabled", "(Z)V", enabled);
+}
+
+QStringList AndroidController::getLanAddresses()
+{
+    return callActivityMethod<jstring>("getLanAddresses", "()Ljava/lang/String;").toString().split(',', Qt::SkipEmptyParts);
+}
+
+bool AndroidController::canAddTile()
+{
+    return callActivityMethod<jboolean>("canAddTile", "()Z");
+}
+
+void AndroidController::addTile()
+{
+    callActivityMethod("addTile", "()V");
+}
+
 bool AndroidController::requestAuthentication()
 {
     QEventLoop wait;

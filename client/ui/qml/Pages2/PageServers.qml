@@ -123,6 +123,7 @@ PageType {
 
         Text {
             anchors.left: parent.left
+            anchors.leftMargin: 58
             anchors.verticalCenter: parent.verticalCenter
             text: qsTr("Servers")
             color: "#F4F4F5"

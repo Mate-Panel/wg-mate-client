@@ -65,6 +65,10 @@
         <file>Modules/Style/qmldir</file>
         <file>Pages2/PageHome.qml</file>
         <file>Pages2/PageServers.qml</file>
+        <file>Pages2/PageTools.qml</file>
+        <file>Pages2/PageToolsLanSharing.qml</file>
+        <file>Components/StepList.qml</file>
+        <file>Components/PageNote.qml</file>
 
         <file>Controls2/NavigationBarType.qml</file>
         <file>Controls2/PopupMenuType.qml</file>

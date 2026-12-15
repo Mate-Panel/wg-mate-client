@@ -75,7 +75,9 @@ QString PageController::getPagePath(PageLoader::PageEnum page)
 
 void PageController::closeWindow()
 {
-#if defined(Q_OS_ANDROID) || defined(Q_OS_IOS)
+#if defined(Q_OS_ANDROID)
+    hideWindow();
+#elif defined(Q_OS_IOS)
     qApp->quit();
 #else
     emit hideMainWindow();

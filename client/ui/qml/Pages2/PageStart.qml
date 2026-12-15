@@ -186,6 +186,13 @@ PageType {
                 tabBarStackView.goToTabBarPage(PageEnum.PageServers)
             }
         }
+
+        TabBarButtonType {
+            text: qsTr("Tools")
+            icon.source: "qrc:/images/controls/grid.svg"
+
+            onClicked: tabBarStackView.goToTabBarPage(PageEnum.PageTools)
+        }
     }
 
     Connections {
@@ -242,7 +249,7 @@ PageType {
         width: 44
         height: 44
 
-        visible: tabBar.visible && tabBar.currentIndex === 0
+        visible: tabBar.visible
 
         background: Rectangle {
             radius: 14

@@ -58,6 +58,11 @@ public:
     void setNotificationEnabled(bool enabled);
     void openVpnSettings();
     void installPackage(const QString &path);
+    bool isLanSharingEnabled();
+    void setLanSharingEnabled(bool enabled);
+    QStringList getLanAddresses();
+    bool canAddTile();
+    void addTile();
     void setAppLanguage(const QString &tag);
     bool requestAuthentication();
     void sendTouch(float x, float y);

@@ -4,6 +4,7 @@ import android.Manifest
 import android.annotation.SuppressLint
 import android.app.AlertDialog
 import android.app.NotificationManager
+import android.app.StatusBarManager
 import android.content.ActivityNotFoundException
 import android.content.BroadcastReceiver
 import android.content.ComponentName
@@ -12,6 +13,7 @@ import android.content.Intent.EXTRA_MIME_TYPES
 import android.content.ServiceConnection
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
+import android.graphics.drawable.Icon
 import android.net.Uri
 import android.net.VpnService
 import android.os.Build
@@ -22,6 +24,7 @@ import android.os.Looper
 import android.os.Message
 import android.os.Messenger
 import android.os.ParcelFileDescriptor
+import android.os.Process
 import android.os.SystemClock
 import android.provider.OpenableColumns
 import android.provider.Settings
@@ -55,6 +58,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import org.amnezia.vpn.protocol.getStatistics
@@ -476,6 +480,7 @@ class AmneziaActivity : QtActivity() {
         unregisterBroadcastReceiver(notificationStateReceiver)
         notificationStateReceiver = null
         mainScope.cancel()
+        if (!isChangingConfigurations) Process.killProcess(Process.myPid())
         super.onDestroy()
     }
 
@@ -1047,7 +1052,7 @@ class AmneziaActivity : QtActivity() {
     fun minimizeApp() {
         Log.v(TAG, "Minimize application")
         mainScope.launch {
-            moveTaskToBack(false)
+            moveTaskToBack(true)
         }
     }
 
@@ -1141,6 +1146,33 @@ class AmneziaActivity : QtActivity() {
     @Suppress("unused")
     fun openVpnSettings() {
         startActivity(Intent(Settings.ACTION_VPN_SETTINGS))
+    }
+
+    @Suppress("unused")
+    fun isLanSharingEnabled(): Boolean = blockingCall(Dispatchers.IO) { ToolsStore.dataFlow().first().lanSharing }
+
+    @Suppress("unused")
+    fun setLanSharingEnabled(enabled: Boolean) {
+        mainScope.launch { ToolsStore.update { it.copy(lanSharing = enabled) } }
+    }
+
+    @Suppress("unused")
+    fun getLanAddresses(): String = LanProxy.addresses().joinToString(",")
+
+    @Suppress("unused")
+    fun canAddTile(): Boolean = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+
+    @Suppress("unused")
+    fun addTile() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return
+        mainScope.launch {
+            getSystemService(StatusBarManager::class.java).requestAddTileService(
+                ComponentName(this@AmneziaActivity, AmneziaTileService::class.java),
+                applicationInfo.loadLabel(packageManager),
+                Icon.createWithResource(this@AmneziaActivity, R.drawable.ic_matelink),
+                mainExecutor
+            ) { result -> Log.d(TAG, "Add tile result: $result") }
+        }
     }
 
     private fun openNotificationSettings() {

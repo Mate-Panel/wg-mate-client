@@ -113,6 +113,9 @@ void CoreController::initControllers()
     m_updateNoticeUiController = new UpdateNoticeUiController(this);
     setQmlContextProperty("UpdateNoticeController", m_updateNoticeUiController);
 
+    m_toolsUiController = new ToolsUiController(this);
+    setQmlContextProperty("ToolsController", m_toolsUiController);
+
     m_locationUiController = new LocationUiController(m_panelSubscriptionController, m_serversController, this);
     setQmlContextProperty("LocationController", m_locationUiController);
 

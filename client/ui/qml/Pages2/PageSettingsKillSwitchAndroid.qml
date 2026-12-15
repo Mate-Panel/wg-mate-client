@@ -1,8 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
 
-import Style 1.0
-
 import "./"
 import "../Controls2"
 import "../Components"
@@ -52,62 +50,12 @@ PageType {
 
             spacing: 20
 
-            Text {
-                Layout.fillWidth: true
-                Layout.leftMargin: 4
-                Layout.rightMargin: 4
-                horizontalAlignment: Text.AlignLeft
-                wrapMode: Text.WordWrap
-                lineHeight: 1.25
+            PageNote {
                 text: qsTr("Android can block the internet by itself whenever the VPN is off. You turn this on in your phone settings:")
-                color: "#A1A1AA"
-                font.family: AmneziaStyle.fontFamily
-                font.pixelSize: 13
             }
 
-            SettingsGroup {
-                Repeater {
-                    model: root.steps
-
-                    RowLayout {
-                        Layout.fillWidth: true
-                        Layout.leftMargin: 16
-                        Layout.rightMargin: 16
-                        Layout.topMargin: 14
-                        Layout.bottomMargin: 14
-
-                        spacing: 14
-
-                        Rectangle {
-                            Layout.alignment: Qt.AlignTop
-                            Layout.preferredWidth: 28
-                            Layout.preferredHeight: 28
-                            radius: 14
-                            color: "#2B1F16"
-
-                            Text {
-                                anchors.centerIn: parent
-                                text: AmneziaStyle.isRightToLeft ? "۱۲۳"[index] : index + 1
-                                color: "#FDBA74"
-                                font.family: AmneziaStyle.fontFamily
-                                font.pixelSize: 14
-                                font.weight: Font.Bold
-                            }
-                        }
-
-                        Text {
-                            Layout.fillWidth: true
-                            Layout.alignment: Qt.AlignVCenter
-                            horizontalAlignment: Text.AlignLeft
-                            wrapMode: Text.WordWrap
-                            lineHeight: 1.25
-                            text: modelData
-                            color: "#F4F4F5"
-                            font.family: AmneziaStyle.fontFamily
-                            font.pixelSize: 15
-                        }
-                    }
-                }
+            StepList {
+                steps: root.steps
             }
 
             ButtonType {
@@ -124,17 +72,8 @@ PageType {
                     qsTr("If you can't find these options, your phone doesn't support them.")
                 ]
 
-                Text {
-                    Layout.fillWidth: true
-                    Layout.leftMargin: 4
-                    Layout.rightMargin: 4
-                    horizontalAlignment: Text.AlignLeft
-                    wrapMode: Text.WordWrap
-                    lineHeight: 1.25
+                PageNote {
                     text: modelData
-                    color: "#A1A1AA"
-                    font.family: AmneziaStyle.fontFamily
-                    font.pixelSize: 13
                 }
             }
         }
