@@ -15,7 +15,7 @@ import org.amnezia.vpn.protocol.ProtocolState.RECONNECTING
 import org.amnezia.vpn.protocol.ProtocolState.UNKNOWN
 
 fun Context.getString(state: ProtocolState): String =
-    getString(
+    localized().getString(
         when (state) {
             DISCONNECTED, UNKNOWN -> R.string.disconnected
             CONNECTED -> R.string.connected
@@ -24,6 +24,9 @@ fun Context.getString(state: ProtocolState): String =
             RECONNECTING -> R.string.reconnecting
         }
     )
+
+fun titleWithProtocol(name: String, protocol: String?): String =
+    if (protocol == null || name.endsWith(protocol)) name else "$name $protocol"
 
 fun Context.registerBroadcastReceiver(
     action: String,

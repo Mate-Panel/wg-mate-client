@@ -72,7 +72,7 @@ class ServiceNotification(private val context: Context) {
             .setForegroundServiceBehavior(
                 if (isHidden) NotificationCompat.FOREGROUND_SERVICE_DEFERRED else NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE
             )
-            .setContentTitle((serverName ?: context.applicationInfo.loadLabel(context.packageManager).toString()) + (protocol?.let { " $it" } ?: ""))
+            .setContentTitle(titleWithProtocol(serverName ?: context.applicationInfo.loadLabel(context.packageManager).toString(), protocol))
             .setContentText(context.getString(state))
             .setSubText(speedString)
             .setWhen(System.currentTimeMillis())
@@ -118,7 +118,7 @@ class ServiceNotification(private val context: Context) {
         return when (state) {
             CONNECTED -> {
                 Action(
-                    0, context.getString(R.string.disconnect),
+                    0, context.localized().getString(R.string.disconnect),
                     PendingIntent.getBroadcast(
                         context,
                         DISCONNECT_REQUEST_CODE,
@@ -132,7 +132,7 @@ class ServiceNotification(private val context: Context) {
 
             DISCONNECTED -> {
                 Action(
-                    0, context.getString(R.string.connect),
+                    0, context.localized().getString(R.string.connect),
                     PendingIntent.getBroadcast(
                         context,
                         CONNECT_REQUEST_CODE,
@@ -159,7 +159,7 @@ class ServiceNotification(private val context: Context) {
                         .setVibrationEnabled(false)
                         .setLightsEnabled(false)
                         .setName(context.applicationInfo.loadLabel(context.packageManager))
-                        .setDescription(context.resources.getString(R.string.notificationChannelDescription))
+                        .setDescription(context.localized().getString(R.string.notificationChannelDescription))
                         .build()
                 )
             }

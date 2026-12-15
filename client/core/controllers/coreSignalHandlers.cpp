@@ -242,6 +242,8 @@ void CoreSignalHandlers::initAndroidConnectionHandler()
         m_coreController->m_connectionUiController->onConnectionStateChanged(state);
         m_coreController->m_connectionController->restoreConnection();
     });
+    connect(AndroidController::instance(), &AndroidController::panelLinkOpened, m_coreController->m_panelLoginUiController,
+            &PanelLoginUiController::openLink);
 #endif
 }
 

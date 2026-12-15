@@ -53,6 +53,7 @@ public:
     static PanelAccount accountFromRecord(const QJsonObject &record);
     PanelAccount savedAccount(const QString &serverId) const;
     QJsonArray savedRecords() const;
+    QJsonObject findRecord(const QUrl &baseUrl, const QString &token) const;
     PanelServerRef serverRef(const QString &serverId) const;
     QJsonObject savedLocationState(const PanelServerRef &server) const;
     void saveLocationState(const PanelServerRef &server, const QJsonObject &state);
@@ -71,7 +72,6 @@ private:
                         const std::function<void(const PanelAccount &)> &onSuccess,
                         const std::function<void(const QString &)> &onFailure);
     void getJson(const QUrl &url, const std::function<void(int, const QJsonObject &)> &onDone);
-    QJsonObject findRecord(const QUrl &baseUrl, const QString &token) const;
     void storeRecord(const QJsonObject &record);
     void finishRefresh(bool success);
 

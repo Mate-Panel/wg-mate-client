@@ -24,6 +24,7 @@ object QtAndroidController {
     external fun onFileOpened(uri: String)
     external fun onFileSaved(success: Boolean, cancelled: Boolean)
 
+    external fun onPanelLinkOpened(link: String)
 
     external fun onAuthResult(result: Boolean)
 

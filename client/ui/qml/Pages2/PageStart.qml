@@ -189,6 +189,27 @@ PageType {
     }
 
     Connections {
+        target: PanelLoginController
+
+        function onLinkOpened(link, isCurrentAccount) {
+            if (PageController.isStartPageVisible()) {
+                PageController.goToStartPage()
+            } else {
+                PageController.showNotificationMessage(isCurrentAccount ? qsTr("You are already signed in with this account")
+                                                                        : qsTr("To use another account, sign out first"))
+            }
+        }
+    }
+
+    Connections {
+        target: UpdateNoticeController
+
+        function onVersionChanged() {
+            PageController.showNotificationMessage(qsTr("Version %1 is available. Open the menu to download it.").arg(UpdateNoticeController.version))
+        }
+    }
+
+    Connections {
         target: SmartConnectController
 
         function onBestFound(serverName, latencyMsecs) {
@@ -237,6 +258,14 @@ PageType {
                 sourceSize: Qt.size(20, 20)
                 mirror: AmneziaStyle.isRightToLeft
                 color: "#F4F4F5"
+            }
+
+            DotBadgeType {
+                anchors.right: parent.right
+                anchors.top: parent.top
+                anchors.margins: 8
+                visible: UpdateNoticeController.version !== ""
+                color: "#FB923C"
             }
         }
 

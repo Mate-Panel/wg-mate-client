@@ -90,6 +90,7 @@ bool AndroidController::initialize()
         {"onStatisticsUpdate", "(JJJ)V", reinterpret_cast<void *>(onStatisticsUpdate)},
         {"onFileOpened", "(Ljava/lang/String;)V", reinterpret_cast<void *>(onFileOpened)},
         {"onFileSaved", "(ZZ)V", reinterpret_cast<void *>(onFileSaved)},
+        {"onPanelLinkOpened", "(Ljava/lang/String;)V", reinterpret_cast<void *>(onPanelLinkOpened)},
         {"onAuthResult", "(Z)V", reinterpret_cast<void *>(onAuthResult)},
         {"decodeQrCode", "(Ljava/lang/String;)Z", reinterpret_cast<bool *>(decodeQrCode)},
         {"onImeInsetsChanged", "(I)V", reinterpret_cast<void *>(onImeInsetsChanged)},
@@ -321,6 +322,11 @@ QPixmap AndroidController::getAppIcon(const QString &package, QSize *size, const
 bool AndroidController::isNotificationPermissionGranted()
 {
     return callActivityMethod<jboolean>("isNotificationPermissionGranted", "()Z");
+}
+
+void AndroidController::setAppLanguage(const QString &tag)
+{
+    callActivityMethod("setAppLanguage", "(Ljava/lang/String;)V", QJniObject::fromString(tag).object<jstring>());
 }
 
 void AndroidController::setNotificationEnabled(bool enabled)
@@ -588,6 +594,14 @@ void AndroidController::onFileSaved(JNIEnv *env, jobject thiz, jboolean success,
     Q_UNUSED(thiz);
 
     emit AndroidController::instance()->fileSaved(success, cancelled);
+}
+
+// static
+void AndroidController::onPanelLinkOpened(JNIEnv *env, jobject thiz, jstring link)
+{
+    Q_UNUSED(thiz);
+
+    emit AndroidController::instance()->panelLinkOpened(AndroidUtils::convertJString(env, link));
 }
 
 // static

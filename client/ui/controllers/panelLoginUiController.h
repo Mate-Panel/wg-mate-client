@@ -45,6 +45,7 @@ public:
 
 public slots:
     bool isPanelLink(const QString &text) const;
+    void openLink(const QString &text);
     QVariantMap savedSubscription(const QString &serverId) const;
     QVariantList savedSubscriptions() const;
     void sync();
@@ -61,6 +62,7 @@ signals:
     void syncFinished(bool success);
     void errorOccurred(const QString &message);
     void imported(int count);
+    void linkOpened(const QString &link, bool isCurrentAccount);
 
 private:
     void setBusy(bool busy);

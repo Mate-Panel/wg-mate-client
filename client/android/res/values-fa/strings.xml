@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="disconnected">متصل نیست</string>
+    <string name="connected">متصل است</string>
+    <string name="connecting">در حال اتصال…</string>
+    <string name="disconnecting">در حال قطع اتصال…</string>
+    <string name="reconnecting">در حال اتصال دوباره…</string>
+    <string name="connect">اتصال</string>
+    <string name="disconnect">قطع اتصال</string>
+    <string name="ok">باشه</string>
+    <string name="cancel">لغو</string>
+    <string name="yes">بله</string>
+    <string name="no">خیر</string>
+    <string name="vpnGranted">اجازه‌ی VPN داده شد</string>
+    <string name="vpnSetupFailed">VPN راه‌اندازی نشد</string>
+    <string name="vpnSetupFailedMessage">برای اتصال با Matelink این کارها را انجام دهید:\n\n- به برنامه اجازه دهید اتصال VPN بسازد\n- در تنظیمات VPN گوشی، گزینه‌ی «VPN همیشه روشن» را برای برنامه‌های دیگر خاموش کنید</string>
+    <string name="openVpnSettings">تنظیمات VPN</string>
+    <string name="notificationChannelDescription">وضعیت اتصال Matelink</string>
+    <string name="notificationDialogTitle">اعلان اتصال</string>
+    <string name="notificationDialogMessage">وضعیت VPN در نوار بالای گوشی نشان داده شود؟</string>
+    <string name="notificationSettingsDialogTitle">تنظیمات اعلان</string>
+    <string name="notificationSettingsDialogMessage">برای نمایش اعلان، باید اعلان‌های برنامه را در تنظیمات گوشی روشن کنید</string>
+    <string name="openNotificationSettings">تنظیمات اعلان</string>
+    <string name="cameraGranted">اجازه‌ی دوربین داده شد</string>
+    <string name="cameraDenied">برای اسکن کد QR، اجازه‌ی دوربین لازم است</string>
+    <string name="tvNoFileBrowser">برای انتخاب فایل، یک برنامه‌ی مدیریت فایل نصب کنید</string>
+</resources>

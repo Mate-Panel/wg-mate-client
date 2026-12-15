@@ -177,6 +177,16 @@ bool PanelLoginUiController::isPanelLink(const QString &text) const
     return PanelSubscriptionController::parseLink(text, baseUrl, token);
 }
 
+void PanelLoginUiController::openLink(const QString &text)
+{
+    QUrl baseUrl;
+    QString token;
+    if (PanelSubscriptionController::parseLink(text, baseUrl, token)) {
+        emit linkOpened(baseUrl.toString(QUrl::StripTrailingSlash) + QStringLiteral("/sub/") + token,
+                        !m_panelSubscriptionController->findRecord(baseUrl, token).isEmpty());
+    }
+}
+
 QVariantMap PanelLoginUiController::savedSubscription(const QString &serverId) const
 {
     const PanelAccount account = m_panelSubscriptionController->savedAccount(serverId);

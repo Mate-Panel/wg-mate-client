@@ -56,6 +56,7 @@ public:
     QPixmap getAppIcon(const QString &package, QSize *size, const QSize &requestedSize);
     bool isNotificationPermissionGranted();
     void setNotificationEnabled(bool enabled);
+    void setAppLanguage(const QString &tag);
     bool requestAuthentication();
     void sendTouch(float x, float y);
 
@@ -77,6 +78,7 @@ signals:
     void statisticsUpdated(quint64 rxBytes, quint64 txBytes, qint64 connectedAt);
     void fileOpened(QString uri);
     void fileSaved(bool success, bool cancelled);
+    void panelLinkOpened(const QString &link);
     void initConnectionState(Vpn::ConnectionState state);
     void authenticationResult(bool result);
     void imeInsetsChanged(int heightDp);
@@ -112,6 +114,7 @@ private:
     static void onStatisticsUpdate(JNIEnv *env, jobject thiz, jlong rxBytes, jlong txBytes, jlong connectedAt);
     static void onFileOpened(JNIEnv *env, jobject thiz, jstring uri);
     static void onFileSaved(JNIEnv *env, jobject thiz, jboolean success, jboolean cancelled);
+    static void onPanelLinkOpened(JNIEnv *env, jobject thiz, jstring link);
     static void onAuthResult(JNIEnv *env, jobject thiz, jboolean result);
     static bool decodeQrCode(JNIEnv *env, jobject thiz, jstring data);
     static void onImeInsetsChanged(JNIEnv *env, jobject thiz, jint heightDp);

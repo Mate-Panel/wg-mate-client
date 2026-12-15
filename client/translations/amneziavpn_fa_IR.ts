@@ -105,6 +105,10 @@
 <context>
     <name>SideMenu</name>
     <message>
+        <source>Download version %1</source>
+        <translation>دانلود نسخه‌ی %1</translation>
+    </message>
+    <message>
         <source>Account</source>
         <translation>حساب کاربری</translation>
     </message>
@@ -1407,6 +1411,18 @@
 </context>
 <context>
     <name>PageStart</name>
+    <message>
+        <source>You are already signed in with this account</source>
+        <translation>با همین حساب وارد شده‌اید</translation>
+    </message>
+    <message>
+        <source>To use another account, sign out first</source>
+        <translation>برای استفاده از حساب دیگر، اول از حساب فعلی خارج شوید</translation>
+    </message>
+    <message>
+        <source>Version %1 is available. Open the menu to download it.</source>
+        <translation>نسخه‌ی %1 آماده است. برای دانلود، منو را باز کنید.</translation>
+    </message>
     <message>
         <source>Best server: %1 (%2 ms)</source>
         <translation>بهترین سرور: %1 (%2 ms)</translation>

@@ -20,6 +20,7 @@
 #include "ui/controllers/locationUiController.h"
 #include "ui/controllers/panelLoginUiController.h"
 #include "ui/controllers/smartConnectUiController.h"
+#include "ui/controllers/updateNoticeUiController.h"
 #include "core/controllers/panel/panelSubscriptionController.h"
 #include "core/controllers/selfhosted/importController.h"
 #include "ui/controllers/qml/pageController.h"
@@ -129,6 +130,7 @@ private:
     ImportController* m_importCoreController;
     PanelSubscriptionController* m_panelSubscriptionController;
     PanelLoginUiController* m_panelLoginUiController;
+    UpdateNoticeUiController* m_updateNoticeUiController;
     LocationUiController* m_locationUiController;
     SmartConnectUiController* m_smartConnectUiController;
     LatencyUiController* m_latencyUiController;

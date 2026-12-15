@@ -24,5 +24,8 @@
     <string name="notificationSettingsDialogMessage">To show notifications, you must enable notifications in the system settings</string>
     <string name="openNotificationSettings">Open notification settings</string>
 
+    <string name="cameraGranted">Camera access granted</string>
+    <string name="cameraDenied">Camera access is needed to scan the QR code</string>
+
     <string name="tvNoFileBrowser">Please install a file management utility to browse files</string>
 </resources>

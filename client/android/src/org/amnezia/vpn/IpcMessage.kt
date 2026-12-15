@@ -34,7 +34,8 @@ enum class Action : IpcMessage {
     REQUEST_STATUS,
     NOTIFICATION_PERMISSION_GRANTED,
     SET_SAVE_LOGS,
-    SET_NOTIFICATION_HIDDEN
+    SET_NOTIFICATION_HIDDEN,
+    SET_LANGUAGE
 }
 
 fun <T> T.packToMessage(): Message

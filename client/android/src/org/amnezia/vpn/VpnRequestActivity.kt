@@ -74,7 +74,7 @@ class VpnRequestActivity : ComponentActivity() {
     }
 
     private fun onPermissionGranted() {
-        Toast.makeText(this, resources.getString(R.string.vpnGranted), Toast.LENGTH_LONG).show()
+        Toast.makeText(this, localized().getString(R.string.vpnGranted), Toast.LENGTH_LONG).show()
         vpnProto?.let { proto ->
             Intent(applicationContext, proto.serviceClass).apply {
                 putExtra(AFTER_PERMISSION_CHECK, true)
@@ -91,7 +91,7 @@ class VpnRequestActivity : ComponentActivity() {
     }
 
     private fun showOnVpnPermissionRejectDialog() {
-        AlertDialog.Builder(this, getDialogTheme())
+        AlertDialog.Builder(localized(), getDialogTheme())
             .setTitle(R.string.vpnSetupFailed)
             .setMessage(R.string.vpnSetupFailedMessage)
             .setNegativeButton(R.string.ok) { _, _ -> }

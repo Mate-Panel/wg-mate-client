@@ -110,6 +110,9 @@ void CoreController::initControllers()
     m_panelLoginUiController = new PanelLoginUiController(m_panelSubscriptionController, this);
     setQmlContextProperty("PanelLoginController", m_panelLoginUiController);
 
+    m_updateNoticeUiController = new UpdateNoticeUiController(this);
+    setQmlContextProperty("UpdateNoticeController", m_updateNoticeUiController);
+
     m_locationUiController = new LocationUiController(m_panelSubscriptionController, m_serversController, this);
     setQmlContextProperty("LocationController", m_locationUiController);
 
@@ -237,6 +240,9 @@ void CoreController::updateTranslator(const QLocale &locale)
         }
     }
 
+#ifdef Q_OS_ANDROID
+    AndroidController::instance()->setAppLanguage(locale.bcp47Name());
+#endif
     QGuiApplication::setLayoutDirection(locale.language() == QLocale::Persian ? Qt::RightToLeft : Qt::LeftToRight);
 
     if (m_engine) {

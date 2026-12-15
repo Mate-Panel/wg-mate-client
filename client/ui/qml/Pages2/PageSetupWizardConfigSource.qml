@@ -41,6 +41,10 @@ PageType {
     Connections {
         target: PanelLoginController
 
+        function onLinkOpened(link, isCurrentAccount) {
+            linkField.text = link
+        }
+
         function onAccountChanged() {
             if (root.waiting && PanelLoginController.hasAccount) {
                 root.waiting = false

@@ -69,6 +69,7 @@ const val MSG_VPN_CONFIG = "VPN_CONFIG"
 const val MSG_ERROR = "ERROR"
 const val MSG_SAVE_LOGS = "SAVE_LOGS"
 const val MSG_NOTIFICATION_HIDDEN = "NOTIFICATION_HIDDEN"
+const val MSG_LANGUAGE = "LANGUAGE"
 const val MSG_CLIENT_NAME = "CLIENT_NAME"
 const val MSG_CONNECTED_AT = "CONNECTED_AT"
 
@@ -188,6 +189,13 @@ open class AmneziaVpnService : VpnService() {
 
                     Action.SET_NOTIFICATION_HIDDEN -> {
                         setNotificationHidden(msg.data.getBoolean(MSG_NOTIFICATION_HIDDEN))
+                    }
+
+                    Action.SET_LANGUAGE -> {
+                        AppLanguage.tag = msg.data.getString(MSG_LANGUAGE, "")
+                        if (isConnected) {
+                            serviceNotification.updateNotification(serverName, vpnProto?.label, protocolState.value)
+                        }
                     }
                 }
             }

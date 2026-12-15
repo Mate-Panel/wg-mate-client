@@ -210,6 +210,21 @@ class AmneziaActivity : QtActivity() {
         openFileDeliveryScheduled = false
         registerBroadcastReceivers()
         runBlocking { vpnProto = proto.await() }
+        if (savedInstanceState == null) intent?.let(::openPanelLink)
+    }
+
+    override fun onNewIntent(intent: Intent?) {
+        super.onNewIntent(intent)
+        intent?.let(::openPanelLink)
+    }
+
+    private fun openPanelLink(intent: Intent) {
+        if (intent.action != Intent.ACTION_VIEW || intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0) return
+        val link = intent.dataString ?: return
+        mainScope.launch {
+            qtInitialized.await()
+            QtAndroidController.onPanelLinkOpened(link)
+        }
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -537,7 +552,7 @@ class AmneziaActivity : QtActivity() {
             startActivityForResult(intent, CHECK_VPN_PERMISSION_ACTION_CODE, ActivityResultHandler(
                 onSuccess = {
                     Log.d(TAG, "Vpn permission granted")
-                    Toast.makeText(this@AmneziaActivity, resources.getText(R.string.vpnGranted), Toast.LENGTH_LONG).show()
+                    Toast.makeText(this@AmneziaActivity, localized().getText(R.string.vpnGranted), Toast.LENGTH_LONG).show()
                     onPermissionGranted()
                 },
                 onFail = {
@@ -553,7 +568,7 @@ class AmneziaActivity : QtActivity() {
     }
 
     private fun showOnVpnPermissionRejectDialog() {
-        AlertDialog.Builder(this)
+        AlertDialog.Builder(localized())
             .setTitle(R.string.vpnSetupFailed)
             .setMessage(R.string.vpnSetupFailedMessage)
             .setNegativeButton(R.string.ok) { _, _ -> }
@@ -577,7 +592,7 @@ class AmneziaActivity : QtActivity() {
 
     @RequiresApi(Build.VERSION_CODES.TIRAMISU)
     private fun showNotificationPermissionDialog(onChecked: () -> Unit) {
-        AlertDialog.Builder(this)
+        AlertDialog.Builder(localized())
             .setTitle(R.string.notificationDialogTitle)
             .setMessage(R.string.notificationDialogMessage)
             .setNegativeButton(R.string.no) { _, _ ->
@@ -872,7 +887,7 @@ class AmneziaActivity : QtActivity() {
     }
 
     private fun showNoFileBrowserAlertDialog() {
-        AlertDialog.Builder(this)
+        AlertDialog.Builder(localized())
             .setMessage(R.string.tvNoFileBrowser)
             .setCancelable(false)
             .setPositiveButton(android.R.string.ok) { _, _ ->
@@ -1051,6 +1066,18 @@ class AmneziaActivity : QtActivity() {
         }
     }
 
+    @Suppress("unused")
+    fun setAppLanguage(tag: String) {
+        mainScope.launch {
+            AppLanguage.save(tag)
+            vpnServiceMessenger.send {
+                Action.SET_LANGUAGE.packToMessage {
+                    putString(MSG_LANGUAGE, tag)
+                }
+            }
+        }
+    }
+
     private fun requestNotificationPermission() {
         if (applicationContext.isNotificationPermissionGranted()) {
             openNotificationSettings()
@@ -1085,7 +1112,7 @@ class AmneziaActivity : QtActivity() {
     }
 
     private fun showNotificationSettingsDialog() {
-        AlertDialog.Builder(this)
+        AlertDialog.Builder(localized())
             .setTitle(R.string.notificationSettingsDialogTitle)
             .setMessage(R.string.notificationSettingsDialogMessage)
             .setNegativeButton(R.string.cancel) { _, _ -> }

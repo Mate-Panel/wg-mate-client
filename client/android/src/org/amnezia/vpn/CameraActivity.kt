@@ -68,10 +68,10 @@ class CameraActivity : ComponentActivity() {
             val requestPermissionLauncher =
                 registerForActivityResult(RequestPermission()) { isGranted ->
                     if (isGranted) {
-                        Toast.makeText(this, "Camera permission granted", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(this, localized().getText(R.string.cameraGranted), Toast.LENGTH_SHORT).show()
                         onSuccess()
                     } else {
-                        Toast.makeText(this, "Camera permission denied", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(this, localized().getText(R.string.cameraDenied), Toast.LENGTH_SHORT).show()
                         onFail()
                     }
                 }

@@ -222,6 +222,19 @@ Drawer {
             Layout.fillHeight: true
         }
 
+        SettingsRow {
+            Layout.bottomMargin: 8
+            showSeparator: false
+            visible: UpdateNoticeController.version !== ""
+            iconSource: "qrc:/images/controls/download.svg"
+            text: qsTr("Download version %1").arg(UpdateNoticeController.version)
+
+            onClicked: {
+                root.close()
+                UpdateNoticeController.openDownloadPage()
+            }
+        }
+
         RowLayout {
             Layout.fillWidth: true
             Layout.leftMargin: 12
