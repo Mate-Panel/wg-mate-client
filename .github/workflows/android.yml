@@ -23,18 +23,6 @@ jobs:
   build:
     runs-on: ubuntu-24.04
     timeout-minutes: 180
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - abi: arm64-v8a
-            qt_arch: android_arm64_v8a
-          - abi: armeabi-v7a
-            qt_arch: android_armv7
-          - abi: x86_64
-            qt_arch: android_x86_64
-          - abi: x86
-            qt_arch: android_x86
     env:
       QT_VERSION: 6.10.3
       NDK_VERSION: 27.0.11718014
@@ -54,13 +42,43 @@ jobs:
           modules: qtremoteobjects qt5compat qtshadertools
           dir: ${{ runner.temp }}
 
-      - name: Install Qt for Android
+      - name: Install Qt for Android arm64-v8a
         uses: jurplel/install-qt-action@v4
         with:
           version: ${{ env.QT_VERSION }}
           host: all_os
           target: android
-          arch: ${{ matrix.qt_arch }}
+          arch: android_arm64_v8a
+          modules: qtremoteobjects qt5compat qtshadertools
+          dir: ${{ runner.temp }}
+
+      - name: Install Qt for Android armeabi-v7a
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: ${{ env.QT_VERSION }}
+          host: all_os
+          target: android
+          arch: android_armv7
+          modules: qtremoteobjects qt5compat qtshadertools
+          dir: ${{ runner.temp }}
+
+      - name: Install Qt for Android x86_64
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: ${{ env.QT_VERSION }}
+          host: all_os
+          target: android
+          arch: android_x86_64
+          modules: qtremoteobjects qt5compat qtshadertools
+          dir: ${{ runner.temp }}
+
+      - name: Install Qt for Android x86
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: ${{ env.QT_VERSION }}
+          host: all_os
+          target: android
+          arch: android_x86
           modules: qtremoteobjects qt5compat qtshadertools
           dir: ${{ runner.temp }}
 
@@ -86,7 +104,7 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: ~/.conan2/p
-          key: conan-android-${{ matrix.abi }}-${{ hashFiles('conanfile.py', 'recipes/**') }}
+          key: conan-android-${{ hashFiles('conanfile.py', 'recipes/**') }}
 
       - name: Build
         env:
@@ -101,31 +119,37 @@ jobs:
           export ANDROID_SDK_ROOT="$ANDROID_HOME" ANDROID_NDK_ROOT="$ANDROID_HOME/ndk/$NDK_VERSION"
           trap 'rm -f "$QT_ANDROID_KEYSTORE_PATH"' EXIT
           base64 --decode <<< "$KEYSTORE_BASE64" > "$QT_ANDROID_KEYSTORE_PATH"
-          deploy/build.sh -t android --abi ${{ matrix.abi }} --sign
+          deploy/build.sh -t android --sign
 
       - name: Save prebuilt libraries
         if: always() && steps.conan-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
         with:
           path: ~/.conan2/p
-          key: conan-android-${{ matrix.abi }}-${{ hashFiles('conanfile.py', 'recipes/**') }}
+          key: conan-android-${{ hashFiles('conanfile.py', 'recipes/**') }}
 
-      - name: Check APK
+      - name: Check APK files
         run: |
           version=$(sed -n 's/^CMAKE_PROJECT_VERSION:STATIC=//p' deploy/build/CMakeCache.txt)
-          apk="Matelink-$version-android-${{ matrix.abi }}.apk"
-          cp "$(find deploy/build -name '*.apk' ! -name '*unsigned*' -printf '%T@ %p\n' | sort -n | tail -1 | cut -d' ' -f2-)" "$apk"
           tools="$ANDROID_HOME/build-tools/36.0.0"
-          "$tools/apksigner" verify --print-certs "$apk" | grep -q "$SIGNING_CERTIFICATE"
-          "$tools/aapt2" dump badging "$apk" > badging.txt
-          grep -E "^package|native-code" badging.txt
-          grep -q "name='com.matelink.app'" badging.txt
-          grep -q "versionName='$version'" badging.txt
-          grep -qx "native-code: '${{ matrix.abi }}'" badging.txt
+          for abi in arm64-v8a armeabi-v7a x86_64 x86 universal; do
+            apk="Matelink-$version-android-$abi.apk"
+            cp deploy/build/client/android-build/build/outputs/apk/oss/release/*-"$abi"-release.apk "$apk"
+            codes="'$abi'"
+            if [ "$abi" = universal ]; then
+              codes="'arm64-v8a' 'armeabi-v7a' 'x86' 'x86_64'"
+            fi
+            "$tools/apksigner" verify --print-certs "$apk" | grep -q "$SIGNING_CERTIFICATE"
+            "$tools/aapt2" dump badging "$apk" > badging.txt
+            grep -E "^package|native-code" badging.txt
+            grep -q "name='com.matelink.app'" badging.txt
+            grep -q "versionName='$version'" badging.txt
+            grep -qx "native-code: $codes" badging.txt
+          done
 
-      - name: Upload APK
+      - name: Upload APK files
         uses: actions/upload-artifact@v4
         with:
-          name: Matelink-android-${{ matrix.abi }}
+          name: Matelink-android
           path: Matelink-*.apk
           if-no-files-found: error

@@ -45,7 +45,7 @@
 
 | سیستم | حداقل نسخه | فایل |
 |---|---|---|
-| اندروید | اندروید ۱۱ | <span dir="ltr">`android-arm64-v8a.apk`</span> برای بیشتر گوشی‌ها، <span dir="ltr">`android-armeabi-v7a.apk`</span> برای گوشی‌های ۳۲ بیتی |
+| اندروید | اندروید ۱۱ | <span dir="ltr">`android-universal.apk`</span> برای همه‌ی گوشی‌ها، یا فایل کم‌حجم‌تر: <span dir="ltr">`android-arm64-v8a.apk`</span> برای بیشتر گوشی‌ها، <span dir="ltr">`android-armeabi-v7a.apk`</span> برای گوشی‌های ۳۲ بیتی |
 | ویندوز | ویندوز ۱۰ یا ۱۱، ۶۴ بیتی | <span dir="ltr">`windows-x64.msi`</span> |
 | مک | macOS 13، اینتل یا سری M | <span dir="ltr">`macos-universal.pkg`</span> |
 
