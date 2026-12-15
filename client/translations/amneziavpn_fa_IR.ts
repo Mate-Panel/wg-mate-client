@@ -166,6 +166,14 @@
 <context>
     <name>PageSettings</name>
     <message>
+        <source>App update</source>
+        <translation>به‌روزرسانی برنامه</translation>
+    </message>
+    <message>
+        <source>New version</source>
+        <translation>نسخه‌ی جدید</translation>
+    </message>
+    <message>
         <source>Settings</source>
         <translation>تنظیمات</translation>
     </message>
@@ -1154,6 +1162,65 @@
         <location filename="../ui/qml/Pages2/PageHome.qml" line="121"/>
         <source>Logging enabled</source>
         <translation>لاگ‌برداری فعال شد</translation>
+    </message>
+</context>
+<context>
+    <name>PageSettingsUpdate</name>
+    <message>
+        <source>Checking for a new version…</source>
+        <translation>در حال بررسی نسخه‌ی جدید…</translation>
+    </message>
+    <message>
+        <source>Downloading… %1%</source>
+        <translation>در حال دانلود… %1٪</translation>
+    </message>
+    <message>
+        <source>Version %1 is available</source>
+        <translation>نسخه‌ی %1 آماده است</translation>
+    </message>
+    <message>
+        <source>Could not check for a new version. Check your internet connection.</source>
+        <translation>بررسی نسخه‌ی جدید انجام نشد. اینترنت خود را بررسی کنید.</translation>
+    </message>
+    <message>
+        <source>You have the latest version</source>
+        <translation>آخرین نسخه را دارید</translation>
+    </message>
+    <message>
+        <source>The download failed. Check your internet connection and try again.</source>
+        <translation>دانلود انجام نشد. اینترنت خود را بررسی کنید و دوباره امتحان کنید.</translation>
+    </message>
+    <message>
+        <source>App update</source>
+        <translation>به‌روزرسانی برنامه</translation>
+    </message>
+    <message>
+        <source>Your version: %1</source>
+        <translation>نسخه‌ی شما: %1</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>لغو</translation>
+    </message>
+    <message>
+        <source>Check again</source>
+        <translation>بررسی دوباره</translation>
+    </message>
+    <message>
+        <source>Open the download page</source>
+        <translation>باز کردن صفحه‌ی دانلود</translation>
+    </message>
+    <message>
+        <source>Install</source>
+        <translation>نصب</translation>
+    </message>
+    <message>
+        <source>Download and install</source>
+        <translation>دانلود و نصب</translation>
+    </message>
+    <message>
+        <source>The VPN disconnects during the installation. The first time, your phone asks you to allow Matelink to install apps.</source>
+        <translation>هنگام نصب، VPN قطع می‌شود. بار اول، گوشی از شما می‌خواهد به Matelink اجازه‌ی نصب برنامه بدهید.</translation>
     </message>
 </context>
 <context>

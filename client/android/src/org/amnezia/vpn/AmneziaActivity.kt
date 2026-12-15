@@ -776,6 +776,24 @@ class AmneziaActivity : QtActivity() {
     }
 
     @Suppress("unused")
+    fun installPackage(path: String) {
+        Log.d(TAG, "Install package")
+        mainScope.launch {
+            try {
+                startActivity(Intent(Intent.ACTION_VIEW).apply {
+                    setDataAndType(
+                        FileProvider.getUriForFile(this@AmneziaActivity, FILE_PROVIDER_AUTHORITY, File(path)),
+                        "application/vnd.android.package-archive"
+                    )
+                    addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                })
+            } catch (e: ActivityNotFoundException) {
+                Log.e(TAG, "Failed to install package: $e")
+            }
+        }
+    }
+
+    @Suppress("unused")
     fun shareFile(path: String, mime: String) {
         Log.d(TAG, "Share file $path, $mime")
         mainScope.launch {

@@ -229,10 +229,7 @@ Drawer {
             iconSource: "qrc:/images/controls/download.svg"
             text: qsTr("Download version %1").arg(UpdateNoticeController.version)
 
-            onClicked: {
-                root.close()
-                UpdateNoticeController.openDownloadPage()
-            }
+            onClicked: root.openPage(PageEnum.PageSettingsUpdate)
         }
 
         RowLayout {

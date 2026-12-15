@@ -57,6 +57,7 @@ public:
     bool isNotificationPermissionGranted();
     void setNotificationEnabled(bool enabled);
     void openVpnSettings();
+    void installPackage(const QString &path);
     void setAppLanguage(const QString &tag);
     bool requestAuthentication();
     void sendTouch(float x, float y);

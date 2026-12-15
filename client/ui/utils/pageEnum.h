@@ -24,6 +24,7 @@ namespace PageLoader
         PageSettingsKillSwitch,
         PageSettingsKillSwitchExceptions,
         PageSettingsKillSwitchAndroid,
+        PageSettingsUpdate,
 
         PageSetupWizardConfigSource,
         PageSetupWizardPanelLogin,
