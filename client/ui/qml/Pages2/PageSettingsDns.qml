@@ -122,7 +122,7 @@ PageType {
                     headerText: qsTr("Primary DNS")
                     textField.text: SettingsController.primaryDns
                     textField.validator: RegularExpressionValidator {
-                        regularExpression: InstallController.ipAddressRegExp()
+                        regularExpression: SettingsController.ipAddressRegExp()
                     }
                 }
 
@@ -134,7 +134,7 @@ PageType {
                     headerText: qsTr("Secondary DNS")
                     textField.text: SettingsController.secondaryDns
                     textField.validator: RegularExpressionValidator {
-                        regularExpression: InstallController.ipAddressRegExp()
+                        regularExpression: SettingsController.ipAddressRegExp()
                     }
                 }
 

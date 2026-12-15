@@ -11,15 +11,12 @@ namespace PageLoader
         PageStart = 0,
         PageHome,
         PageServers,
-        PageShare,
-        PageDeinstalling,
-        PageAbout,
 
         PageSettingsServerInfo,
-        PageSettingsServerProtocol,
         PageSettings,
         PageSettingsDns,
         PageSettingsAbout,
+        PageSettingsAccount,
         PageSettingsLogging,
         PageSettingsLogViewer,
         PageSettingsSplitTunneling,
@@ -27,50 +24,9 @@ namespace PageLoader
         PageSettingsKillSwitch,
         PageSettingsKillSwitchExceptions,
 
-        PageServiceSftpSettings,
-        PageServiceTorWebsiteSettings,
-        PageServiceDnsSettings,
-        PageServiceSocksProxySettings,
-        PageServiceMtProxySettings,
-        PageServiceTelemtSettings,
-        PageServiceTProxySettings,
-
-        PageSetupWizardCredentials,
-        PageSetupWizardProtocols,
-        PageSetupWizardEasy,
-        PageSetupWizardProtocolSettings,
-        PageSetupWizardInstalling,
         PageSetupWizardConfigSource,
         PageSetupWizardPanelLogin,
-        PageSetupWizardTextKey,
-        PageSetupWizardViewConfig,
         PageSetupWizardQrReader,
-
-        PageProtocolOpenVpnSettings,
-        PageProtocolXraySettings,
-        PageProtocolWireGuardSettings,
-        PageProtocolAwgSettings,
-        PageProtocolIKev2Settings,
-
-        PageProtocolWireGuardClientSettings,
-        PageProtocolAwgClientSettings,
-
-        PageShareFullAccess,
-        PageShareConnection,
-
-
-
-        PageProtocolXraySnapshots,
-        PageProtocolXrayTransportSettings,
-        PageProtocolXrayXmuxSettings,
-        PageProtocolXrayXPaddingSettings,
-        PageProtocolXrayFlowSettings,
-        PageProtocolXraySecuritySettings,
-        PageProtocolXrayXPaddingBytesSettings,
-
-        PageSettingsLanguage,
-
-        PageUpdate,
     };
     Q_ENUM_NS(PageEnum)
 

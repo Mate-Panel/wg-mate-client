@@ -41,7 +41,7 @@ android {
         targetSdk = qtTargetSdkVersion.toInt()
 
         // keeps language resources for only the locales specified below
-        resourceConfigurations += listOf("en", "ru", "b+zh+Hans")
+        resourceConfigurations += listOf("en", "fa")
         // ndk.abiFilters is only used for single-ABI builds; multi-ABI uses splits below
         if (abiList.size == 1) {
             ndk.abiFilters += abiList
@@ -171,7 +171,6 @@ dependencies {
     implementation(project(":wireguard"))
     implementation(project(":awg"))
     implementation(project(":openvpn"))
-    implementation(project(":xray"))
     implementation(libs.androidx.core)
     implementation(libs.androidx.activity)
     implementation(libs.androidx.fragment)

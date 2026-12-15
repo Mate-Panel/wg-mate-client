@@ -36,6 +36,37 @@ namespace
         }
         return static_cast<int>(qMax<qint64>(0, QDate::currentDate().daysTo(expiresAt.toLocalTime().date())));
     }
+
+    QString remainingTextOf(const PanelAccount &account)
+    {
+        return account.quotaBytes < 0 ? QString() : sizeText(qMax<qint64>(0, account.quotaBytes - account.usedBytes));
+    }
+
+    QString dateText(const QDate &date, const QString &format)
+    {
+        const QLocale locale = displayLocale();
+        const QCalendar calendar = locale.language() == QLocale::Persian ? QCalendar(QCalendar::System::Jalali) : QCalendar();
+        return locale.toString(date, format, calendar);
+    }
+
+    QString expiryTextOf(const PanelAccount &account)
+    {
+        if (account.expiresAt.isEmpty()) {
+            return PanelLoginUiController::tr("No expiry date");
+        }
+        const QDate date = QDateTime::fromString(account.expiresAt, Qt::ISODate).toLocalTime().date();
+        return date.isValid() ? dateText(date, QStringLiteral("d MMMM yyyy")) : account.expiresAt;
+    }
+
+    QString syncedTextOf(const QDateTime &syncedAt)
+    {
+        if (!syncedAt.isValid()) {
+            return QString();
+        }
+        const QDateTime local = syncedAt.toLocalTime();
+        return dateText(local.date(), QStringLiteral("d MMMM")) + QStringLiteral(" · ")
+                + displayLocale().toString(local.time(), QStringLiteral("HH:mm"));
+    }
 }
 
 PanelLoginUiController::PanelLoginUiController(PanelSubscriptionController *panelSubscriptionController, QObject *parent)
@@ -110,10 +141,7 @@ QString PanelLoginUiController::quotaText() const
 
 QString PanelLoginUiController::remainingText() const
 {
-    if (m_account.quotaBytes < 0) {
-        return QString();
-    }
-    return sizeText(qMax<qint64>(0, m_account.quotaBytes - m_account.usedBytes));
+    return remainingTextOf(m_account);
 }
 
 int PanelLoginUiController::usagePercent() const
@@ -123,16 +151,7 @@ int PanelLoginUiController::usagePercent() const
 
 QString PanelLoginUiController::expiryText() const
 {
-    if (m_account.expiresAt.isEmpty()) {
-        return tr("No expiry date");
-    }
-    const QDate date = QDateTime::fromString(m_account.expiresAt, Qt::ISODate).toLocalTime().date();
-    if (!date.isValid()) {
-        return m_account.expiresAt;
-    }
-    const QLocale locale = displayLocale();
-    const QCalendar calendar = locale.language() == QLocale::Persian ? QCalendar(QCalendar::System::Jalali) : QCalendar();
-    return locale.toString(date, QStringLiteral("d MMMM yyyy"), calendar);
+    return expiryTextOf(m_account);
 }
 
 int PanelLoginUiController::daysLeft() const
@@ -183,10 +202,21 @@ QVariantList PanelLoginUiController::savedSubscriptions() const
         for (const QString &key : servers.keys()) {
             nodeIds.insert(key.section(QLatin1Char('|'), 0, 0));
         }
+        const PanelAccount account = PanelSubscriptionController::accountFromRecord(record);
         list.append(QVariantMap {
-                { QStringLiteral("brandName"), record.value(QStringLiteral("brandName")).toString() },
+                { QStringLiteral("brandName"), account.brandName },
+                { QStringLiteral("username"), account.username },
+                { QStringLiteral("status"), account.status },
+                { QStringLiteral("usedText"), sizeText(account.usedBytes) },
+                { QStringLiteral("quotaText"), sizeText(account.quotaBytes) },
+                { QStringLiteral("remainingText"), remainingTextOf(account) },
+                { QStringLiteral("usagePercent"), usagePercentOf(account) },
+                { QStringLiteral("expiryText"), expiryTextOf(account) },
+                { QStringLiteral("daysLeft"), daysLeftOf(account) },
                 { QStringLiteral("syncedAt"), static_cast<double>(syncedAt.toMSecsSinceEpoch()) },
+                { QStringLiteral("syncedText"), syncedTextOf(syncedAt) },
                 { QStringLiteral("nodeCount"), nodeIds.size() },
+                { QStringLiteral("serversText"), displayLocale().toString(servers.size()) },
                 { QStringLiteral("serverIds"), servers.values() } });
     }
     return list;

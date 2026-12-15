@@ -8,7 +8,6 @@ import QtCore
 import SortFilterProxyModel 0.2
 
 import PageEnum 1.0
-import ContainerProps 1.0
 import Style 1.0
 
 import "./"
@@ -149,11 +148,11 @@ PageType {
                 moreActionsMenu.close()
                 var fileName = ""
                 if (GC.isMobile()) {
-                    fileName = "amnezia_killswitch_exceptions.json"
+                    fileName = "matelink_killswitch_exceptions.json"
                 } else {
                     fileName = SystemController.getFileName(qsTr("Save addresses"),
                                                             qsTr("Address files (*.json)"),
-                                                            StandardPaths.standardLocations(StandardPaths.DocumentsLocation) + "/amnezia_killswitch_exceptions",
+                                                            StandardPaths.standardLocations(StandardPaths.DocumentsLocation) + "/matelink_killswitch_exceptions",
                                                             true,
                                                             ".json")
                 }

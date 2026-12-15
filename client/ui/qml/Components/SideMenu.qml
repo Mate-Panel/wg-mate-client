@@ -15,13 +15,22 @@ Drawer {
 
     signal logoutRequested()
 
+    property string username
+
     edge: AmneziaStyle.isRightToLeft ? Qt.RightEdge : Qt.LeftEdge
     width: Math.min(parent.width * 0.82, 320)
     height: parent.height
     dragMargin: 0
+    topPadding: 0
+    bottomPadding: 0
 
     background: Rectangle {
         color: "#131318"
+    }
+
+    onAboutToShow: {
+        const subscriptions = PanelLoginController.savedSubscriptions()
+        root.username = subscriptions.length > 0 ? subscriptions[0].username : ""
     }
 
     function openPage(page) {
@@ -32,7 +41,7 @@ Drawer {
     ColumnLayout {
         anchors.fill: parent
         anchors.topMargin: PageController.safeAreaTopMargin + 16
-        anchors.bottomMargin: PageController.safeAreaBottomMargin + 20
+        anchors.bottomMargin: PageController.safeAreaBottomMargin + 4
         anchors.leftMargin: 12
         anchors.rightMargin: 12
 
@@ -83,6 +92,84 @@ Drawer {
                     font.pixelSize: 12
                 }
             }
+        }
+
+        AbstractButton {
+            id: accountButton
+
+            Layout.fillWidth: true
+            Layout.leftMargin: 12
+            Layout.rightMargin: 12
+            Layout.bottomMargin: 12
+            Layout.preferredHeight: 60
+
+            visible: root.username !== ""
+            leftPadding: 12
+            rightPadding: 12
+
+            Accessible.name: qsTr("Account")
+
+            background: Rectangle {
+                radius: 16
+                color: accountButton.down ? "#26262E" : "#1E1E25"
+            }
+
+            contentItem: RowLayout {
+                spacing: 12
+
+                Rectangle {
+                    Layout.preferredWidth: 36
+                    Layout.preferredHeight: 36
+                    radius: 18
+                    color: "#29FB923C"
+
+                    Text {
+                        anchors.centerIn: parent
+                        text: root.username.charAt(0).toUpperCase()
+                        color: "#FDBA74"
+                        font.family: AmneziaStyle.fontFamily
+                        font.pixelSize: 16
+                        font.weight: Font.Bold
+                    }
+                }
+
+                ColumnLayout {
+                    Layout.fillWidth: true
+                    spacing: 0
+
+                    Text {
+                        Layout.fillWidth: true
+                        horizontalAlignment: Text.AlignLeft
+                        text: qsTr("Account")
+                        color: "#A1A1AA"
+                        font.family: AmneziaStyle.fontFamily
+                        font.pixelSize: 12
+                    }
+
+                    Text {
+                        Layout.fillWidth: true
+                        horizontalAlignment: Text.AlignLeft
+                        elide: Text.ElideRight
+                        text: root.username
+                        textFormat: Text.PlainText
+                        color: "#F4F4F5"
+                        font.family: AmneziaStyle.fontFamily
+                        font.pixelSize: 15
+                        font.weight: Font.DemiBold
+                    }
+                }
+
+                IconImage {
+                    Layout.preferredWidth: 18
+                    Layout.preferredHeight: 18
+                    source: "qrc:/images/controls/chevron-right.svg"
+                    sourceSize: Qt.size(18, 18)
+                    rotation: AmneziaStyle.isRightToLeft ? 180 : 0
+                    color: "#8B8B94"
+                }
+            }
+
+            onClicked: root.openPage(PageEnum.PageSettingsAccount)
         }
 
         SettingsRow {
@@ -207,12 +294,24 @@ Drawer {
 
                         onClicked: {
                             if (!languageButton.current) {
-                                LanguageUiController.changeLanguage(modelData.language)
+                                root.close()
+                                Dialogs.languageChangeRequested(modelData.language)
                             }
                         }
                     }
                 }
             }
+        }
+
+        Text {
+            Layout.fillWidth: true
+            Layout.topMargin: 12
+
+            horizontalAlignment: Text.AlignHCenter
+            text: "Powered by WG-Mate"
+            color: "#A1A1AA"
+            font.family: AmneziaStyle.fontFamily
+            font.pixelSize: 12
         }
     }
 }

@@ -159,6 +159,10 @@ ErrorCode ConnectionController::prepareConnection(const QString &serverId,
         return ErrorCode::InternalError;
     }
 
+    if (!containerConfigModel.protocolConfig.hasClientConfig()) {
+        return ErrorCode::InternalError;
+    }
+
     vpnConfiguration = createConnectionConfiguration(dns, hostName, description, containerConfigModel, container);
 
     return ErrorCode::NoError;
@@ -228,7 +232,7 @@ QJsonObject ConnectionController::createConnectionConfiguration(const QPair<QStr
         }
     };
 
-    auto configurator = ConfiguratorBase::create(proto, nullptr);
+    auto configurator = ConfiguratorBase::create(proto);
     ProtocolConfig processedConfig = configurator->processConfigWithLocalSettings(connectionSettings,
                                                                                   containerConfig.protocolConfig);
 

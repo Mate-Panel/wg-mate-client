@@ -4,7 +4,6 @@ import org.amnezia.vpn.protocol.Protocol
 import org.amnezia.vpn.protocol.awg.Awg
 import org.amnezia.vpn.protocol.openvpn.OpenVpn
 import org.amnezia.vpn.protocol.wireguard.Wireguard
-import org.amnezia.vpn.protocol.xray.Xray
 
 enum class VpnProto(
     val label: String,
@@ -33,22 +32,6 @@ enum class VpnProto(
         OpenVpnService::class.java
     ) {
         override fun createProtocol(): Protocol = OpenVpn()
-    },
-
-    XRAY(
-        "XRay",
-        "${BuildConfig.APPLICATION_ID}:amneziaXrayService",
-        XrayService::class.java
-    ) {
-        override fun createProtocol(): Protocol = Xray.instance
-    },
-
-    SSXRAY(
-        "SSXRay",
-        "${BuildConfig.APPLICATION_ID}:amneziaXrayService",
-        XrayService::class.java
-    ) {
-        override fun createProtocol(): Protocol = Xray.instance
     };
 
     private var _protocol: Protocol? = null

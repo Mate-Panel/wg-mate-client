@@ -19,47 +19,6 @@ namespace amnezia
         AmneziaServiceNotRunning = 103,
         NotSupportedOnThisPlatform = 104,
 
-        // Server errors
-        ServerCheckFailed = 200,
-        ServerPortAlreadyAllocatedError = 201,
-        ServerContainerMissingError = 202,
-        ServerDockerFailedError = 203,
-        ServerCancelInstallation = 204,
-        ServerUserNotInSudo = 205,
-        ServerPacketManagerError = 206,
-        ServerSudoPackageIsNotPreinstalled = 207,
-        ServerUserDirectoryNotAccessible = 208,
-        ServerUserNotAllowedInSudoers = 209,
-        ServerUserPasswordRequired = 210,
-        ServerDockerOnCgroupsV2 = 211,
-        ServerCgroupMountpoint = 212,
-        DockerPullRateLimit = 213,
-        ServerLinuxKernelTooOld = 214,
-        XrayServerConfigInvalid = 215,
-        XrayServerNoVlessClients = 216,
-        XrayKeysReadFailed = 217,
-        ServerContainerRuntimeNotSupported = 218,
-        ContainerRuntimeServiceNotRunning = 219,
-        XrayKeyMigrationFailed = 220,
-        XrayTlsNotSupported = 221,
-        XrayServerConfigRejected = 222,
-        XrayServerConfigRolledBack = 223,
-        XrayServerNotServing = 224,
-        ServerDataVolumeNotRemoved = 225,
-        XrayKeyGenerationFailed = 226,
-        XrayKeyMigrationNeedsConfirm = 227,
-
-        // Ssh connection errors
-        SshRequestDeniedError = 300,
-        SshInterruptedError = 301,
-        SshInternalError = 302,
-        SshPrivateKeyError = 303,
-        SshPrivateKeyFormatError = 304,
-        SshTimeoutError = 305,
-
-        // Ssh scp errors
-        SshScpFailureError = 400,
-
         // Local errors
         OpenVpnConfigMissing = 500,
         OpenVpnManagementServerError = 501,
@@ -68,7 +27,6 @@ namespace amnezia
         OpenVpnExecutableMissing = 600,
         AmneziaServiceConnectionFailed = 603,
         ExecutableMissing = 604,
-        XrayExecutableMissing = 605,
         Tun2SockExecutableMissing = 606,
 
         // VPN errors
@@ -79,7 +37,6 @@ namespace amnezia
 
         // 3rd party utils errors
         OpenSslFailed = 800,
-        XrayExecutableCrashed = 803,
         Tun2SockExecutableCrashed = 804,
 
         // import and install errors
@@ -91,7 +48,6 @@ namespace amnezia
         LegacyContainerNotSupportedError = 906,
         ConfigFormatVersionNotSupportedError = 907,
         RestoreBackupUnsupportedConfigsSkipped = 908,
-        ImportXraySettingsFileUseXrayPage = 909,
 
         // Android errors
         AndroidError = 1000,

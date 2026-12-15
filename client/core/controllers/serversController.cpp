@@ -80,38 +80,7 @@ void ServersController::setDefaultServer(const QString &serverId)
     m_serversRepository->setDefaultServer(serverId);
 }
 
-void ServersController::setDefaultContainer(const QString &serverId, DockerContainer container)
-{
-    const serverConfigUtils::ConfigType kind = m_serversRepository->serverKind(serverId);
-    switch (kind) {
-    case serverConfigUtils::ConfigType::SelfHostedAdmin: {
-        auto cfg = m_serversRepository->selfHostedAdminConfig(serverId);
-        if (!cfg.has_value()) return;
-        cfg->defaultContainer = container;
-        m_serversRepository->editServer(serverId, cfg->toJson(), kind);
-        return;
-    }
-    case serverConfigUtils::ConfigType::SelfHostedUser: {
-        auto cfg = m_serversRepository->selfHostedUserConfig(serverId);
-        if (!cfg.has_value()) return;
-        cfg->defaultContainer = container;
-        m_serversRepository->editServer(serverId, cfg->toJson(), kind);
-        return;
-    }
-    case serverConfigUtils::ConfigType::Native: {
-        auto cfg = m_serversRepository->nativeConfig(serverId);
-        if (!cfg.has_value()) return;
-        cfg->defaultContainer = container;
-        m_serversRepository->editServer(serverId, cfg->toJson(), kind);
-        return;
-    }
-    case serverConfigUtils::ConfigType::Invalid:
-    default:
-        return;
-    }
-}
-
-QVector<ServerDescription> ServersController::buildServerDescriptions(bool isAmneziaDnsEnabled) const
+QVector<ServerDescription> ServersController::buildServerDescriptions() const
 {
     QVector<ServerDescription> out;
     const QVector<QString> ids = m_serversRepository->orderedServerIds();
@@ -127,7 +96,7 @@ QVector<ServerDescription> ServersController::buildServerDescriptions(bool isAmn
             if (!cfg) {
                 continue;
             }
-            d = buildServerDescription(*cfg, isAmneziaDnsEnabled);
+            d = buildServerDescription(*cfg);
             break;
         }
         case Kind::SelfHostedUser: {
@@ -135,7 +104,7 @@ QVector<ServerDescription> ServersController::buildServerDescriptions(bool isAmn
             if (!cfg) {
                 continue;
             }
-            d = buildServerDescription(*cfg, isAmneziaDnsEnabled);
+            d = buildServerDescription(*cfg);
             break;
         }
         case Kind::Native: {
@@ -143,7 +112,7 @@ QVector<ServerDescription> ServersController::buildServerDescriptions(bool isAmn
             if (!cfg) {
                 continue;
             }
-            d = buildServerDescription(*cfg, isAmneziaDnsEnabled);
+            d = buildServerDescription(*cfg);
             break;
         }
         case Kind::Invalid:
@@ -270,37 +239,4 @@ QString ServersController::notificationDisplayName(const QString &serverId) cons
         return QString::number(idx + 1);
     }
     return serverId;
-}
-
-std::optional<SelfHostedAdminServerConfig> ServersController::selfHostedAdminConfig(const QString &serverId) const
-{
-    return m_serversRepository->selfHostedAdminConfig(serverId);
-}
-
-ServerCredentials ServersController::getServerCredentials(const QString &serverId) const
-{
-    const auto cfg = m_serversRepository->selfHostedAdminConfig(serverId);
-    if (cfg.has_value()) {
-        const ServerCredentials creds = cfg->credentials();
-        if (creds.isValid()) {
-            return creds;
-        }
-    }
-    return ServerCredentials {};
-}
-
-bool ServersController::hasInstalledContainers(const QString &serverId) const
-{
-    const QMap<DockerContainer, ContainerConfig> containers = getServerContainersMap(serverId);
-
-    for (auto it = containers.begin(); it != containers.end(); ++it) {
-        DockerContainer container = it.key();
-        if (ContainerUtils::containerService(container) == ServiceType::Vpn) {
-            return true;
-        }
-        if (container == DockerContainer::SSXray) {
-            return true;
-        }
-    }
-    return false;
 }

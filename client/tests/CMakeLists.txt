@@ -24,11 +24,6 @@ set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTORCC ON)
 set(CMAKE_AUTOUIC ON)
 
-qt6_add_resources(TEST_QRC
-    ../server_scripts/serverScripts.qrc
-    ../resources/countries.qrc
-)
-
 set(_main_cpp "${CMAKE_CURRENT_SOURCE_DIR}/../main.cpp")
 get_filename_component(_main_cpp "${_main_cpp}" REALPATH)
 
@@ -40,7 +35,6 @@ add_library(test_common OBJECT
     ${HEADERS}
     ../ui/utils/pageEnum.h
     utils/testUtils.cpp
-    ${TEST_QRC}
 )
 
 qt_add_repc_replicas(test_common
@@ -62,56 +56,11 @@ target_include_directories(test_common PUBLIC
 )
 
 if(NOT ANDROID)
-    add_executable(test_multiple_imports
-        testMultipleImports.cpp
-    )
-
-    target_link_libraries(test_multiple_imports PRIVATE
-        Qt6::Test
-        test_common
-    )
-
-    add_executable(test_server_edit
-        testServerEdit.cpp
-    )
-
-    target_link_libraries(test_server_edit PRIVATE
-        Qt6::Test
-        test_common
-    )
-
-    add_executable(test_default_server_change
-        testDefaultServerChange.cpp
-    )
-
-    target_link_libraries(test_default_server_change PRIVATE
-        Qt6::Test
-        test_common
-    )
-
     add_executable(test_server_edge_cases
         testServerEdgeCases.cpp
     )
 
     target_link_libraries(test_server_edge_cases PRIVATE
-        Qt6::Test
-        test_common
-    )
-
-    add_executable(test_signal_order
-        testSignalOrder.cpp
-    )
-
-    target_link_libraries(test_signal_order PRIVATE
-        Qt6::Test
-        test_common
-    )
-
-    add_executable(test_servers_model_sync
-        testServersModelSync.cpp
-    )
-
-    target_link_libraries(test_servers_model_sync PRIVATE
         Qt6::Test
         test_common
     )
@@ -134,65 +83,11 @@ if(NOT ANDROID)
         test_common
     )
 
-    add_executable(test_ui_servers_model_and_controller
-        testUiServersModelAndController.cpp
-    )
-
-    target_link_libraries(test_ui_servers_model_and_controller PRIVATE
-        Qt6::Test
-        test_common
-    )
-
     add_executable(test_config_format_version
         testConfigFormatVersion.cpp
     )
 
     target_link_libraries(test_config_format_version PRIVATE
-        Qt6::Test
-        test_common
-    )
-
-    add_executable(test_xray_serialization
-        testXraySerialization.cpp
-    )
-
-    target_link_libraries(test_xray_serialization PRIVATE
-        Qt6::Test
-        test_common
-    )
-
-    add_executable(test_xray_server_inbound
-        testXrayServerInbound.cpp
-    )
-
-    target_link_libraries(test_xray_server_inbound PRIVATE
-        Qt6::Test
-        test_common
-    )
-
-    add_executable(test_xray_generator_matrix
-        testXrayGeneratorMatrix.cpp
-    )
-
-    target_link_libraries(test_xray_generator_matrix PRIVATE
-        Qt6::Test
-        test_common
-    )
-
-    add_executable(test_xray_config_model
-        testXrayConfigModel.cpp
-    )
-
-    target_link_libraries(test_xray_config_model PRIVATE
-        Qt6::Test
-        test_common
-    )
-
-    add_executable(test_xray_core_accepts
-        testXrayCoreAccepts.cpp
-    )
-
-    target_link_libraries(test_xray_core_accepts PRIVATE
         Qt6::Test
         test_common
     )
@@ -238,15 +133,6 @@ if(NOT ANDROID)
     )
 
     target_link_libraries(test_backup_export_import PRIVATE
-        Qt6::Test
-        test_common
-    )
-
-    add_executable(test_connection
-        testConnection.cpp
-    )
-
-    target_link_libraries(test_connection PRIVATE
         Qt6::Test
         test_common
     )
@@ -452,33 +338,20 @@ print('SONAME patch done.')
 endif()
 
 if(NOT ANDROID)
-    add_subdirectory(selfHostedAdmin)
 endif()
 
 enable_testing()
 
 if(NOT ANDROID)
-    add_test(NAME MultipleImportsTest              COMMAND test_multiple_imports)
-    add_test(NAME ServerEditTest                   COMMAND test_server_edit)
-    add_test(NAME DefaultServerChangeTest          COMMAND test_default_server_change)
     add_test(NAME ServerEdgeCasesTest              COMMAND test_server_edge_cases)
-    add_test(NAME SignalOrderTest                  COMMAND test_signal_order)
-    add_test(NAME ServersModelSyncTest             COMMAND test_servers_model_sync)
     add_test(NAME ServerRenameTest                 COMMAND test_server_rename)
     add_test(NAME SettingsSignalsTest              COMMAND test_settings_signals)
-    add_test(NAME UiServersModelAndControllerTest  COMMAND test_ui_servers_model_and_controller)
-    add_test(NAME XraySerializationTest            COMMAND test_xray_serialization)
-    add_test(NAME XrayServerInboundTest            COMMAND test_xray_server_inbound)
-    add_test(NAME XrayGeneratorMatrixTest          COMMAND test_xray_generator_matrix)
-    add_test(NAME XrayConfigModelTest              COMMAND test_xray_config_model)
-    add_test(NAME XrayCoreAcceptsTest              COMMAND test_xray_core_accepts)
     add_test(NAME ConfigFormatVersionTest          COMMAND test_config_format_version)
     add_test(NAME UiLanguageModelAndControllerTest COMMAND test_ui_language_model_and_controller)
     add_test(NAME UiIpModelAndControllerTest       COMMAND test_ui_ip_model_and_controller)
     add_test(NAME UiAppSTModelAndControllerTest    COMMAND test_ui_app_st_model_and_controller)
     add_test(NAME UiAllowedDnsModelAndControllerTest COMMAND test_ui_allowed_dns_model_and_controller)
     add_test(NAME BackupExportImportTest           COMMAND test_backup_export_import)
-    add_test(NAME ConnectionTest                   COMMAND test_connection)
     add_test(NAME OpenSSLLibraryTest               COMMAND test_openssl_library)
     add_test(NAME LogsControllerTest               COMMAND test_logs_controller)
 endif()

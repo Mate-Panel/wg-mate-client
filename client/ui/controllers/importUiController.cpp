@@ -1,12 +1,7 @@
 #include "importUiController.h"
 
-#include <QDebug>
-#include <QFile>
-#include <QFileInfo>
 #include <QMutex>
-#include <QJsonDocument>
 
-#include "systemController.h"
 #include "core/controllers/panel/panelSubscriptionController.h"
 
 #ifdef Q_OS_ANDROID
@@ -20,8 +15,7 @@ static QMutex qrDecodeMutex;
 
 ImportUiController::ImportUiController(ImportController* importController, QObject *parent)
     : QObject(parent),
-      m_importController(importController),
-      m_isNativeWireGuardConfig(false)
+      m_importController(importController)
 {
 #if defined Q_OS_ANDROID
     mInstance = this;
@@ -30,37 +24,6 @@ ImportUiController::ImportUiController(ImportController* importController, QObje
     connect(m_importController, &ImportController::importFinished, this, &ImportUiController::importFinished);
     connect(m_importController, &ImportController::importErrorOccurred, this, &ImportUiController::importErrorOccurred);
     connect(m_importController, &ImportController::restoreAppConfig, this, &ImportUiController::restoreAppConfig);
-}
-
-bool ImportUiController::extractConfigFromFile(const QString &fileName)
-{
-    QString data;
-    if (!SystemController::readFile(fileName, data)) {
-        emit importErrorOccurred(ErrorCode::ImportOpenConfigError, false);
-        return false;
-    }
-    
-    QString configFileName = QFileInfo(QFile(fileName).fileName()).fileName();
-#ifdef Q_OS_ANDROID
-    if (configFileName.isEmpty()) {
-        configFileName = AndroidController::instance()->getFileName(fileName);
-    }
-#endif
-    
-    auto result = m_importController->extractConfigFromData(data, configFileName);
-    
-    if (result.errorCode != ErrorCode::NoError) {
-        emit importErrorOccurred(result.errorCode, false);
-        return false;
-    }
-    
-    m_config = result.config;
-    m_configFileName = result.configFileName;
-    m_maliciousWarningText = result.maliciousWarningText;
-    m_isNativeWireGuardConfig = result.isNativeWireGuardConfig;
-    
-    emit importConfigChanged();
-    return true;
 }
 
 bool ImportUiController::extractConfigFromData(QString data)
@@ -73,74 +36,13 @@ bool ImportUiController::extractConfigFromData(QString data)
     }
     
     m_config = result.config;
-    m_configFileName = result.configFileName;
-    m_maliciousWarningText = result.maliciousWarningText;
-    m_isNativeWireGuardConfig = result.isNativeWireGuardConfig;
-    
-    emit importConfigChanged();
     return true;
-}
-
-bool ImportUiController::extractConfigFromQr(const QByteArray &data)
-{
-    auto result = m_importController->extractConfigFromQr(data);
-    
-    if (result.errorCode != ErrorCode::NoError) {
-        emit importErrorOccurred(result.errorCode, false);
-        return false;
-    }
-    
-    m_config = result.config;
-    m_configFileName = result.configFileName;
-    m_maliciousWarningText = result.maliciousWarningText;
-    m_isNativeWireGuardConfig = result.isNativeWireGuardConfig;
-    
-    emit importConfigChanged();
-    return true;
-}
-
-QString ImportUiController::getConfig()
-{
-    return QJsonDocument(m_config).toJson(QJsonDocument::Indented);
-}
-
-QString ImportUiController::getConfigFileName()
-{
-    return m_configFileName;
-}
-
-QString ImportUiController::getMaliciousWarningText()
-{
-    return m_maliciousWarningText;
-}
-
-bool ImportUiController::isNativeWireGuardConfig()
-{
-    return m_isNativeWireGuardConfig;
-}
-
-void ImportUiController::processNativeWireGuardConfig()
-{
-    m_config = m_importController->processNativeWireGuardConfig(m_config);
-    emit importConfigChanged();
 }
 
 void ImportUiController::importConfig()
 {
     m_importController->importConfig(m_config);
-    
     m_config = {};
-    m_configFileName.clear();
-    m_maliciousWarningText.clear();
-    m_isNativeWireGuardConfig = false;
-    
-    emit importConfigChanged();
-}
-
-void ImportUiController::clearConfigFileName()
-{
-    m_configFileName.clear();
-    emit importConfigChanged();
 }
 
 #if defined Q_OS_ANDROID || defined Q_OS_IOS
@@ -198,12 +100,3 @@ bool ImportUiController::decodeQrCode(const QString &code)
     return mInstance->parseQrCodeChunk(code);
 }
 #endif
-
-QString ImportUiController::readTextFile(const QString &fileName)
-{
-    QFile file(fileName);
-    if (!file.open(QIODevice::ReadOnly | QIODevice::Text)) {
-        return {};
-    }
-    return QString::fromUtf8(file.readAll());
-}

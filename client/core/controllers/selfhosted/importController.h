@@ -19,10 +19,7 @@ namespace
         OpenVpn,
         WireGuard,
         Awg,
-        Xray,
-        ShadowSocks,
         Backup,
-        XraySettings,
         Invalid
     };
 }
@@ -59,13 +56,11 @@ public:
     ImportResult extractConfigFromQr(const QByteArray &data);
 
     void startDecodingQr();
-    QrParseResult parseQrCodeChunk(const QString &code);
     bool isQrDecodingActive() const;
     int qrChunksReceived() const;
     int qrChunksTotal() const;
 
     void importConfig(const QJsonObject &config);
-    QJsonObject processNativeWireGuardConfig(const QJsonObject &config);
 
 signals:
     void importFinished();
@@ -76,7 +71,6 @@ private:
     ConfigTypes checkConfigFormat(const QString &config) const;
     QJsonObject extractOpenVpnConfig(const QString &data) const;
     QJsonObject extractWireGuardConfig(const QString &data, ConfigTypes &configType) const;
-    QJsonObject extractXrayConfig(const QString &data, ConfigTypes configType, const QString &description = "") const;
     void checkForMaliciousStrings(const QJsonObject &serverConfig, QString &warningText) const;
     void processAmneziaConfig(QJsonObject &config) const;
 

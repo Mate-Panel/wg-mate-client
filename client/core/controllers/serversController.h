@@ -21,7 +21,6 @@
 #include "core/models/serverDescription.h"
 
 class SshSession;
-class InstallController;
 
 using namespace amnezia;
 
@@ -41,24 +40,20 @@ public:
     void setDefaultServer(const QString &serverId);
 
     // Container management
-    void setDefaultContainer(const QString &serverId, DockerContainer container);
 
     // Getters
-    QVector<ServerDescription> buildServerDescriptions(bool isAmneziaDnsEnabled) const;
+    QVector<ServerDescription> buildServerDescriptions() const;
     int getDefaultServerIndex() const;
     QString getDefaultServerId() const;
     int getServersCount() const;
     QString getServerId(int serverIndex) const;
     int indexOfServerId(const QString &serverId) const;
     QString notificationDisplayName(const QString &serverId) const;
-    std::optional<SelfHostedAdminServerConfig> selfHostedAdminConfig(const QString &serverId) const;
-    ServerCredentials getServerCredentials(const QString &serverId) const;
     QMap<DockerContainer, ContainerConfig> getServerContainersMap(const QString &serverId) const;
     DockerContainer getDefaultContainer(const QString &serverId) const;
     ContainerConfig getContainerConfig(const QString &serverId, DockerContainer container) const;
 
     // Validation
-    bool hasInstalledContainers(const QString &serverId) const;
 
 private:
     void ensureDefaultServerValid();

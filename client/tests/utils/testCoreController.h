@@ -14,16 +14,12 @@ public:
         , m_serversRepository(serversRepositoryProtected())
         , m_appSettingsRepository(appSettingsRepositoryProtected())
         , m_serversModel(serversModelProtected())
-        , m_containersModel(containersModelProtected())
         , m_allowedDnsModel(allowedDnsModelProtected())
         , m_appSplitTunnelingModel(appSplitTunnelingModelProtected())
         , m_ipSplitTunnelingModel(ipSplitTunnelingModelProtected())
         , m_languageModel(languageModelProtected())
         , m_connectionUiController(connectionUiControllerProtected())
-        , m_installUiController(installUiControllerProtected())
         , m_importCoreController(importCoreControllerProtected())
-        , m_exportController(exportControllerProtected())
-        , m_installController(installControllerProtected())
         , m_serversController(serversControllerProtected())
         , m_settingsUiController(settingsUiControllerProtected())
         , m_settingsController(settingsControllerProtected())
@@ -41,17 +37,13 @@ public:
     SecureServersRepository *m_serversRepository;
     SecureAppSettingsRepository *m_appSettingsRepository;
     ServersModel *m_serversModel;
-    ContainersModel *m_containersModel;
     AllowedDnsModel *m_allowedDnsModel;
     AppSplitTunnelingModel *m_appSplitTunnelingModel;
     IpSplitTunnelingModel *m_ipSplitTunnelingModel;
     LanguageModel *m_languageModel;
 
     ConnectionUiController *m_connectionUiController;
-    InstallUiController *m_installUiController;
     ImportController *m_importCoreController;
-    ExportController *m_exportController;
-    InstallController *m_installController;
     ServersController *m_serversController;
     SettingsUiController *m_settingsUiController;
     SettingsController *m_settingsController;

@@ -24,8 +24,6 @@ namespace amnezia
         QList<DockerContainer> allContainers();
 
         QMap<DockerContainer, QString> containerHumanNames();
-        QMap<DockerContainer, QString> containerDescriptions();
-        QMap<DockerContainer, QString> containerDetailedDescriptions();
 
         ServiceType containerService(DockerContainer c);
 
@@ -34,14 +32,6 @@ namespace amnezia
         Proto defaultProtocol(DockerContainer c);
 
         bool isSupportedByCurrentPlatform(DockerContainer c);
-        QStringList fixedPortsForContainer(DockerContainer c);
-
-        bool isEasySetupContainer(DockerContainer container);
-        QString easySetupHeader(DockerContainer container);
-        QString easySetupDescription(DockerContainer container);
-        int easySetupOrder(DockerContainer container);
-
-        bool isShareable(DockerContainer container);
 
         bool isAwgContainer(DockerContainer container);
 
@@ -49,10 +39,8 @@ namespace amnezia
 
         QJsonObject getProtocolConfigFromContainer(const Proto protocol, const QJsonObject &containerConfig);
 
-        int installPageOrder(DockerContainer container);
     }
 }
 
 #endif // CONTAINERUTILS_H
-
 

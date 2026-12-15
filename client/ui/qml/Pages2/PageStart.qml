@@ -34,24 +34,6 @@ PageType {
             }
         }
 
-        function onGoToPageViewConfig() {
-            var pagePath = PageController.getPagePath(PageEnum.PageSetupWizardViewConfig)
-            tabBarStackView.push(pagePath, { "objectName" : pagePath }, StackView.PushTransition)
-        }
-
-        function onGoToShareConnectionPage(headerText, configContentHeaderText, configCaption, configExtension, configFileName) {
-            var pagePath = PageController.getPagePath(PageEnum.PageShareConnection)
-            tabBarStackView.push(pagePath,
-                                 { "objectName" : pagePath,
-                                     "headerText" : headerText,
-                                     "configContentHeaderText" : configContentHeaderText,
-                                     "configCaption" : configCaption,
-                                     "configExtension" : configExtension,
-                                     "configFileName" : configFileName
-                                 },
-                                 StackView.PushTransition)
-        }
-
         function onDisableControls(disabled) {
             isControlsDisabled = disabled
         }
@@ -90,86 +72,11 @@ PageType {
                 return
             }
 
-            var pageName = tabBarStackView.currentItem.objectName
-            if ((pageName === PageController.getPagePath(PageEnum.PageShare)) ||
-                    (pageName === PageController.getPagePath(PageEnum.PageSetupWizardConfigSource))) {
+            if (tabBarStackView.currentItem.objectName === PageController.getPagePath(PageEnum.PageSetupWizardConfigSource)) {
                 PageController.goToPageHome()
             } else {
                 PageController.closePage()
             }
-        }
-    }
-
-    Connections {
-        target: ConnectionController
-
-        function onNoInstalledContainers() {
-            PageController.setTriggeredByConnectButton(true)
-
-            ServersUiController.setProcessedServerId(ServersUiController.defaultServerId)
-            PageController.goToPage(PageEnum.PageSetupWizardEasy)
-        }
-    }
-
-    Connections {
-        target: InstallController
-
-        function onInstallationErrorOccurred(error) {
-            PageController.showBusyIndicator(false)
-
-            PageController.showErrorMessage(error)
-
-            var needCloseCurrentPage = false
-            var currentPageName = tabBarStackView.currentItem.objectName
-
-            if (currentPageName === PageController.getPagePath(PageEnum.PageSetupWizardInstalling)) {
-                needCloseCurrentPage = true
-            } else if (currentPageName === PageController.getPagePath(PageEnum.PageDeinstalling)) {
-                needCloseCurrentPage = true
-            }
-            if (needCloseCurrentPage) {
-                PageController.closePage()
-            }
-        }
-
-        function onWrongInstallationUser(message) {
-            onInstallationErrorOccurred(message)
-        }
-
-        function onUpdateContainerFinished(message, closePage) {
-            PageController.showNotificationMessage(message)
-            if (closePage) {
-                PageController.closePage()
-            }
-        }
-
-        function onCachedProfileCleared(message) {
-            PageController.showNotificationMessage(message)
-        }
-
-        function onRemoveServerFinished(finishedMessage) {
-            if (!ServersUiController.getServersCount()) {
-                PageController.goToPageHome()
-            } else {
-                tabBar.setCurrentIndex(1)
-                tabBarStackView.goToTabBarPage(PageEnum.PageServers)
-            }
-            PageController.showNotificationMessage(finishedMessage)
-        }
-
-        function onRemoveAllContainersFinished(finishedMessage) {
-            if (tabBarStackView.currentItem.objectName === PageController.getPagePath(PageEnum.PageDeinstalling)) {
-                PageController.closePage()
-            }
-            PageController.showNotificationMessage(finishedMessage)
-        }
-
-        function onRemoveContainerFinished(finishedMessage) {
-            if (tabBarStackView.currentItem.objectName === PageController.getPagePath(PageEnum.PageDeinstalling)) {
-                PageController.closePage()
-            }
-            PageController.closePage()
-            PageController.showNotificationMessage(finishedMessage)
         }
     }
 
@@ -277,30 +184,6 @@ PageType {
 
             onClicked: {
                 tabBarStackView.goToTabBarPage(PageEnum.PageServers)
-            }
-        }
-
-        TabBarButtonType {
-            id: shareTabButton
-
-            Connections {
-                target: ServersModel
-
-                function onModelReset() {
-                    if (!SettingsController.isOnTv()) {
-                        var hasServerWithWriteAccess = ServersUiController.hasServerWithWriteAccess()
-                        shareTabButton.visible = hasServerWithWriteAccess
-                    }
-                }
-            }
-
-            visible: !SettingsController.isOnTv() && ServersUiController.hasServerWithWriteAccess()
-
-            text: qsTr("Share")
-            icon.source: "qrc:/images/controls/share-2.svg"
-
-            onClicked: {
-                tabBarStackView.goToTabBarPage(PageEnum.PageShare)
             }
         }
     }

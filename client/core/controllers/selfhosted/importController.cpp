@@ -18,13 +18,11 @@
 #include "core/utils/containers/containerUtils.h"
 #include "core/utils/protocolEnum.h"
 #include "core/utils/serverConfigUtils.h"
-#include "core/utils/serialization/serialization.h"
 #include "core/utils/utilities.h"
 #include "core/utils/protocolEnum.h"
 #include "core/protocols/protocolUtils.h"
 #include "core/utils/constants/configKeys.h"
 #include "core/utils/constants/protocolConstants.h"
-#include "core/utils/qrCodeUtils.h"
 
 using namespace amnezia;
 using namespace ProtocolUtils;
@@ -52,15 +50,11 @@ namespace
         const QString wireguardConfigPatternSectionInterface = "[Interface]";
         const QString wireguardConfigPatternSectionPeer = "[Peer]";
 
-        const QString xrayConfigPatternInbound = "inbounds";
-        const QString xrayConfigPatternOutbound = "outbounds";
-
         const QString amneziaConfigPattern = "containers";
         const QString amneziaConfigPatternHostName = "hostName";
         const QString amneziaConfigPatternUserName = "userName";
         const QString amneziaConfigPatternPassword = "password";
         const QString backupPattern = "Servers/serversList";
-        const QString xraySettingsPattern = "serverConfig";
 
         if (config.contains(backupPattern)) {
             return ConfigTypes::Backup;
@@ -70,13 +64,9 @@ namespace
             return ConfigTypes::Amnezia;
         } else if (config.contains(wireguardConfigPatternSectionInterface) && config.contains(wireguardConfigPatternSectionPeer)) {
             return ConfigTypes::WireGuard;
-        } else if ((config.contains(xrayConfigPatternInbound)) && (config.contains(xrayConfigPatternOutbound))) {
-            return ConfigTypes::Xray;
         } else if (config.contains(openVpnConfigPatternCli)
                    && (config.contains(openVpnConfigPatternDriver1) || config.contains(openVpnConfigPatternDriver2))) {
             return ConfigTypes::OpenVpn;
-        } else if (QJsonDocument::fromJson(config.toUtf8()).object().value(xraySettingsPattern).isObject()) {
-            return ConfigTypes::XraySettings;
         }
         return ConfigTypes::Invalid;
     }
@@ -98,80 +88,7 @@ ImportController::ImportResult ImportController::extractConfigFromData(const QSt
     result.maliciousWarningText.clear();
 
     QString config = data;
-    QString prefix;
-    QString errormsg;
-    ConfigTypes configType = ConfigTypes::Invalid;
-
-    if (config.startsWith("vless://")) {
-        configType = ConfigTypes::Xray;
-        result.config = extractXrayConfig(
-                Utils::JsonToString(serialization::vless::Deserialize(config, &prefix, &errormsg), QJsonDocument::JsonFormat::Compact),
-                configType, prefix);
-        if (!result.config.empty()) {
-            result.configType = configType;
-            return result;
-        }
-    }
-
-    if (config.startsWith("vmess://") && config.contains("@")) {
-        configType = ConfigTypes::Xray;
-        result.config = extractXrayConfig(
-                Utils::JsonToString(serialization::vmess_new::Deserialize(config, &prefix, &errormsg), QJsonDocument::JsonFormat::Compact),
-                configType, prefix);
-        if (!result.config.empty()) {
-            result.configType = configType;
-            return result;
-        }
-    }
-
-    if (config.startsWith("vmess://")) {
-        configType = ConfigTypes::Xray;
-        result.config = extractXrayConfig(
-                Utils::JsonToString(serialization::vmess::Deserialize(config, &prefix, &errormsg), QJsonDocument::JsonFormat::Compact),
-                configType, prefix);
-        if (!result.config.empty()) {
-            result.configType = configType;
-            return result;
-        }
-    }
-
-    if (config.startsWith("trojan://")) {
-        configType = ConfigTypes::Xray;
-        result.config = extractXrayConfig(
-                Utils::JsonToString(serialization::trojan::Deserialize(config, &prefix, &errormsg), QJsonDocument::JsonFormat::Compact),
-                configType, prefix);
-        if (!result.config.empty()) {
-            result.configType = configType;
-            return result;
-        }
-    }
-
-    if (config.startsWith("ss://") && !config.contains("plugin=")) {
-        configType = ConfigTypes::ShadowSocks;
-        result.config = extractXrayConfig(
-                Utils::JsonToString(serialization::ss::Deserialize(config, &prefix, &errormsg), QJsonDocument::JsonFormat::Compact),
-                configType, prefix);
-        if (!result.config.empty()) {
-            result.configType = configType;
-            return result;
-        }
-    }
-
-    if (config.startsWith("ssd://")) {
-        QStringList tmp;
-        QList<std::pair<QString, QJsonObject>> servers = serialization::ssd::Deserialize(config, &prefix, &tmp);
-        configType = ConfigTypes::ShadowSocks;
-        // Took only first config from list
-        if (!servers.isEmpty()) {
-            result.config = extractXrayConfig(servers.first().first, configType);
-        }
-        if (!result.config.empty()) {
-            result.configType = configType;
-            return result;
-        }
-    }
-
-    configType = checkConfigFormat(config);
+    ConfigTypes configType = checkConfigFormat(config);
     if (configType == ConfigTypes::Invalid) {
         config.replace("vpn://", "");
         QByteArray ba = QByteArray::fromBase64(config.toUtf8(), QByteArray::Base64UrlEncoding | QByteArray::OmitTrailingEquals);
@@ -206,14 +123,6 @@ ImportController::ImportResult ImportController::extractConfigFromData(const QSt
         result.errorCode = ErrorCode::ImportInvalidConfigError;
         return result;
     }
-    case ConfigTypes::Xray: {
-        result.config = extractXrayConfig(config, configType);
-        if (!result.config.empty()) {
-            return result;
-        }
-        result.errorCode = ErrorCode::ImportInvalidConfigError;
-        return result;
-    }
     case ConfigTypes::Amnezia: {
         result.config = QJsonDocument::fromJson(config.toUtf8()).object();
 
@@ -231,10 +140,6 @@ ImportController::ImportResult ImportController::extractConfigFromData(const QSt
     }
     case ConfigTypes::Backup: {
         result.errorCode = ErrorCode::ImportBackupFileUseRestoreInstead;
-        return result;
-    }
-    case ConfigTypes::XraySettings: {
-        result.errorCode = ErrorCode::ImportXraySettingsFileUseXrayPage;
         return result;
     }
     case ConfigTypes::Invalid: {
@@ -308,69 +213,6 @@ void ImportController::startDecodingQr()
     m_isQrCodeProcessed = true;
 }
 
-ImportController::QrParseResult ImportController::parseQrCodeChunk(const QString &code)
-{
-    QrParseResult parseResult;
-    parseResult.chunksReceived = m_receivedQrCodeChunksCount;
-    parseResult.chunksTotal = m_totalQrCodeChunksCount;
-
-    if (!m_isQrCodeProcessed) {
-        return parseResult;
-    }
-
-    QByteArray ba = QByteArray::fromBase64(code.toUtf8(), QByteArray::Base64UrlEncoding | QByteArray::OmitTrailingEquals);
-    QDataStream s(&ba, QIODevice::ReadOnly);
-    qint16 magic;
-    s >> magic;
-
-    if (magic == qrCodeUtils::qrMagicCode) {
-        quint8 chunksCount;
-        s >> chunksCount;
-        if (m_totalQrCodeChunksCount != chunksCount) {
-            m_qrCodeChunks.clear();
-        }
-
-        m_totalQrCodeChunksCount = chunksCount;
-
-        quint8 chunkId;
-        s >> chunkId;
-        s >> m_qrCodeChunks[chunkId];
-        m_receivedQrCodeChunksCount = m_qrCodeChunks.size();
-        parseResult.chunksReceived = m_receivedQrCodeChunksCount;
-        parseResult.chunksTotal = m_totalQrCodeChunksCount;
-
-        if (m_qrCodeChunks.size() == m_totalQrCodeChunksCount) {
-            QByteArray data;
-            for (int i = 0; i < m_totalQrCodeChunksCount; ++i) {
-                data.append(m_qrCodeChunks.value(i));
-            }
-
-            ImportResult result = extractConfigFromQr(data);
-            if (result.errorCode == ErrorCode::NoError) {
-                parseResult.success = true;
-                parseResult.importResult = result;
-                m_isQrCodeProcessed = false;
-            } else {
-                m_qrCodeChunks.clear();
-                m_totalQrCodeChunksCount = 0;
-                m_receivedQrCodeChunksCount = 0;
-            }
-        }
-    } else {
-        ImportResult result = extractConfigFromQr(code.toUtf8());
-        if (result.errorCode != ErrorCode::NoError) {
-            result = extractConfigFromQr(ba);
-        }
-        if (result.errorCode == ErrorCode::NoError) {
-            parseResult.success = true;
-            parseResult.importResult = result;
-            m_isQrCodeProcessed = false;
-        }
-    }
-
-    return parseResult;
-}
-
 bool ImportController::isQrDecodingActive() const
 {
     return m_isQrCodeProcessed;
@@ -407,43 +249,6 @@ void ImportController::importConfig(const QJsonObject &config)
         qDebug().noquote() << QJsonDocument(config).toJson();
         emit importErrorOccurred(ErrorCode::ImportInvalidConfigError, false);
     }
-}
-
-QJsonObject ImportController::processNativeWireGuardConfig(const QJsonObject &config)
-{
-    QJsonObject result = config;
-    auto containers = result.value(configKey::containers).toArray();
-    if (!containers.isEmpty()) {
-        auto container = containers.at(0).toObject();
-        auto serverProtocolConfig = container.value(ContainerUtils::containerTypeToProtocolString(DockerContainer::WireGuard)).toObject();
-        auto clientProtocolConfig = QJsonDocument::fromJson(serverProtocolConfig.value(configKey::lastConfig).toString().toUtf8()).object();
-
-        QString junkPacketCount = QString::number(QRandomGenerator::global()->bounded(4, 7));
-        QString junkPacketMinSize = QString::number(10);
-        QString junkPacketMaxSize = QString::number(50);
-        clientProtocolConfig[configKey::junkPacketCount] = junkPacketCount;
-        clientProtocolConfig[configKey::junkPacketMinSize] = junkPacketMinSize;
-        clientProtocolConfig[configKey::junkPacketMaxSize] = junkPacketMaxSize;
-        clientProtocolConfig[configKey::initPacketJunkSize] = "0";
-        clientProtocolConfig[configKey::responsePacketJunkSize] = "0";
-        clientProtocolConfig[configKey::initPacketMagicHeader] = "1";
-        clientProtocolConfig[configKey::responsePacketMagicHeader] = "2";
-        clientProtocolConfig[configKey::underloadPacketMagicHeader] = "3";
-        clientProtocolConfig[configKey::transportPacketMagicHeader] = "4";
-
-        clientProtocolConfig[configKey::cookieReplyPacketJunkSize] = "0";
-        clientProtocolConfig[configKey::transportPacketJunkSize] = "0";
-
-        clientProtocolConfig[configKey::specialJunk1] = protocols::awg::defaultSpecialJunk1;
-
-        clientProtocolConfig[configKey::isObfuscationEnabled] = true;
-
-        serverProtocolConfig[configKey::lastConfig] = QString(QJsonDocument(clientProtocolConfig).toJson());
-        container[configKey::wireguard] = serverProtocolConfig;
-        containers.replace(0, container);
-        result[configKey::containers] = containers;
-    }
-    return result;
 }
 
 ConfigTypes ImportController::checkConfigFormat(const QString &config) const
@@ -621,65 +426,6 @@ QJsonObject ImportController::extractWireGuardConfig(const QString &data, Config
     config[configKey::hostName] = hostName;
 
     configType = detectedType;
-    return config;
-}
-
-QJsonObject ImportController::extractXrayConfig(const QString &data, ConfigTypes configType, const QString &description) const
-{
-    QJsonParseError parserErr;
-    QJsonDocument jsonConf = QJsonDocument::fromJson(data.toLocal8Bit(), &parserErr);
-    if (parserErr.error != QJsonParseError::NoError || !jsonConf.isObject()) {
-        qDebug() << "Xray config JSON parse failed:" << parserErr.errorString();
-        return QJsonObject();
-    }
-
-    const QJsonObject parsedConfig = jsonConf.object();
-    if (!parsedConfig.value(protocols::xray::inbounds).isArray()
-            || !parsedConfig.value(protocols::xray::outbounds).isArray()) {
-        qDebug() << "Xray config is missing inbounds or outbounds";
-        return QJsonObject();
-    }
-
-    const QString serializedConfig = QString::fromUtf8(jsonConf.toJson());
-
-    QJsonObject xrayVpnConfig;
-    xrayVpnConfig[configKey::config] = serializedConfig;
-    QJsonObject lastConfig;
-    lastConfig[configKey::lastConfig] = serializedConfig;
-    lastConfig[configKey::isThirdPartyConfig] = true;
-
-    QJsonObject containers;
-    if (configType == ConfigTypes::ShadowSocks) {
-        containers.insert(configKey::ssxray, QJsonValue(lastConfig));
-        containers.insert(configKey::container, QJsonValue(configKey::amneziaSsxray));
-    } else {
-        containers.insert(configKey::container, QJsonValue(configKey::amneziaXray));
-        containers.insert(configKey::xray, QJsonValue(lastConfig));
-    }
-
-    QJsonArray arr;
-    arr.push_back(containers);
-
-    QString hostName;
-
-    const static QRegularExpression hostNameRegExp("\"address\":\\s*\"([^\"]+)");
-    QRegularExpressionMatch hostNameMatch = hostNameRegExp.match(data);
-    if (hostNameMatch.hasMatch()) {
-        hostName = hostNameMatch.captured(1);
-    }
-
-    QJsonObject config;
-    config[configKey::containers] = arr;
-    config[configKey::defaultContainer] = (configType == ConfigTypes::ShadowSocks)
-            ? configKey::amneziaSsxray
-            : configKey::amneziaXray;
-    if (description.isEmpty()) {
-        config[configKey::description] = m_serversRepository->nextAvailableServerName();
-    } else {
-        config[configKey::description] = description;
-    }
-    config[configKey::hostName] = hostName;
-
     return config;
 }
 

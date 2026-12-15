@@ -34,15 +34,11 @@ const ServerDescription &emptyServerDescription()
 ServersUiController::ServersUiController(ServersController* serversController,
                                          SettingsController* settingsController,
                                          ServersModel* serversModel,
-                                         ContainersModel* containersModel,
-                                         ContainersModel* defaultServerContainersModel,
                                          QObject *parent)
     : QObject(parent),
       m_serversController(serversController),
       m_settingsController(settingsController),
-      m_serversModel(serversModel),
-      m_containersModel(containersModel),
-      m_defaultServerContainersModel(defaultServerContainersModel)
+      m_serversModel(serversModel)
 {
 }
 
@@ -71,14 +67,6 @@ void ServersUiController::setDefaultServerAtIndex(int index)
     }
 }
 
-void ServersUiController::setDefaultContainerAtIndex(int index, int containerIndex)
-{
-    const QString serverId = getServerId(index);
-    if (!serverId.isEmpty()) {
-        setDefaultContainer(serverId, containerIndex);
-    }
-}
-
 void ServersUiController::editServerName(const QString &serverId, const QString &name)
 {
     if (serverId.isEmpty()) {
@@ -99,34 +87,15 @@ void ServersUiController::setDefaultServer(const QString &serverId)
     m_serversController->setDefaultServer(serverId);
 }
 
-void ServersUiController::setDefaultContainer(const QString &serverId, int containerIndex)
-{
-    if (serverId.isEmpty()) {
-        return;
-    }
-    auto container = static_cast<DockerContainer>(containerIndex);
-    m_serversController->setDefaultContainer(serverId, container);
-    updateModel();
-}
-
-void ServersUiController::toggleAmneziaDns(bool enabled)
-{
-    m_settingsController->toggleAmneziaDns(enabled);
-    updateModel();
-}
-
 void ServersUiController::onDefaultServerChanged(const QString &defaultServerId)
 {
     m_serversModel->setDefaultServerId(defaultServerId);
-    updateDefaultServerContainersModel();
-
     emit defaultServerIdChanged(defaultServerId);
 }
 
 void ServersUiController::updateModel()
 {
-    QVector<ServerDescription> descriptions =
-        m_serversController->buildServerDescriptions(m_settingsController->isAmneziaDnsEnabled());
+    QVector<ServerDescription> descriptions = m_serversController->buildServerDescriptions();
 
     const QString defaultServerId = m_serversController->getDefaultServerId();
 
@@ -144,11 +113,6 @@ void ServersUiController::updateModel()
     }
 
     m_serversModel->updateModel(m_orderedServerDescriptions, defaultServerId);
-
-    if (!m_processedServerId.isEmpty()) {
-        updateContainersModel();
-    }
-    updateDefaultServerContainersModel();
 
     emit defaultServerIdChanged(defaultServerId);
 }
@@ -247,16 +211,6 @@ bool ServersUiController::isDefaultServerDefaultContainerHasSplitTunneling() con
     return false;
 }
 
-bool ServersUiController::hasServerWithWriteAccess() const
-{
-    for (const auto &description : m_orderedServerDescriptions) {
-        if (description.hasWriteAccess) {
-            return true;
-        }
-    }
-    return false;
-}
-
 QString ServersUiController::serverName(const QString &serverId) const
 {
     return serverDescriptionById(serverId).serverName;
@@ -265,36 +219,6 @@ QString ServersUiController::serverName(const QString &serverId) const
 QString ServersUiController::serverHostName(const QString &serverId) const
 {
     return serverDescriptionById(serverId).hostName;
-}
-
-int ServersUiController::serverDefaultContainer(const QString &serverId) const
-{
-    const auto &description = serverDescriptionById(serverId);
-    return description.serverId.isEmpty() ? -1 : static_cast<int>(description.defaultContainer);
-}
-
-bool ServersUiController::isServerHasWriteAccess(const QString &serverId) const
-{
-    return serverDescriptionById(serverId).hasWriteAccess;
-}
-
-bool ServersUiController::serverHasInstalledContainers(const QString &serverId) const
-{
-    return serverDescriptionById(serverId).hasInstalledVpnContainers;
-}
-
-int ServersUiController::getProcessedContainerIndex() const
-{
-    return m_processedContainerIndex;
-}
-
-void ServersUiController::setProcessedContainerIndex(int index)
-{
-    if (m_processedContainerIndex != index) {
-        m_processedContainerIndex = index;
-        m_containersModel->setProcessedContainerIndex(index);
-        emit processedContainerIndexChanged(m_processedContainerIndex);
-    }
 }
 
 QString ServersUiController::getProcessedServerId() const
@@ -309,78 +233,8 @@ void ServersUiController::setProcessedServerId(const QString &serverId)
 
     if (m_processedServerId != normalizedServerId) {
         m_processedServerId = normalizedServerId;
-
-        if (newIndex >= 0) {
-            updateContainersModel();
-        }
-
         emit processedServerIdChanged(m_processedServerId);
     }
-}
-
-bool ServersUiController::isDefaultServerCurrentlyProcessed() const
-{
-    return m_serversController->getDefaultServerId() == m_processedServerId;
-}
-
-bool ServersUiController::serverHasOutdatedAwgContainer(const QString &serverId) const
-{
-    // The warning suggests reinstalling the container, so it only makes sense
-    // for servers the user can administer
-    if (!isServerHasWriteAccess(serverId)) {
-        return false;
-    }
-
-    const QMap<DockerContainer, ContainerConfig> containers = m_serversController->getServerContainersMap(serverId);
-    for (DockerContainer container : { DockerContainer::Awg, DockerContainer::Awg2 }) {
-        const auto it = containers.constFind(container);
-        if (it == containers.cend()) {
-            continue;
-        }
-        if (const auto* awgConfig = it->getAwgProtocolConfig()) {
-            if (awgConfig->serverConfig.protocolVersion != protocols::awg::awgV3) {
-                return true;
-            }
-        }
-    }
-    return false;
-}
-
-bool ServersUiController::defaultServerHasOutdatedAwgContainer() const
-{
-    return serverHasOutdatedAwgContainer(getDefaultServerId());
-}
-
-bool ServersUiController::isContainerOutdatedAwg(int containerIndex) const
-{
-    if (!isProcessedServerHasWriteAccess()) {
-        return false;
-    }
-
-    DockerContainer container = static_cast<DockerContainer>(containerIndex);
-    if (!ContainerUtils::isAwgContainer(container)) {
-        return false;
-    }
-
-    const QMap<DockerContainer, ContainerConfig> containers = m_serversController->getServerContainersMap(m_processedServerId);
-    const auto it = containers.constFind(container);
-    if (it == containers.cend()) {
-        return false;
-    }
-    if (const auto* awgConfig = it->getAwgProtocolConfig()) {
-        return awgConfig->serverConfig.protocolVersion != protocols::awg::awgV3;
-    }
-    return false;
-}
-
-bool ServersUiController::isProcessedContainerOutdatedAwg() const
-{
-    return isContainerOutdatedAwg(m_processedContainerIndex);
-}
-
-bool ServersUiController::isProcessedServerHasWriteAccess() const
-{
-    return isServerHasWriteAccess(m_processedServerId);
 }
 
 const ServerDescription &ServersUiController::processedServerDescription() const
@@ -416,59 +270,7 @@ int ServersUiController::getServersCount() const
     return m_orderedServerDescriptions.size();
 }
 
-void ServersUiController::updateContainersModel()
-{
-    if (m_processedServerId.isEmpty()) {
-        return;
-    }
-    const QMap<DockerContainer, ContainerConfig> containers =
-            m_serversController->getServerContainersMap(m_processedServerId);
-    m_containersModel->updateModel(containers);
-}
-
-void ServersUiController::updateDefaultServerContainersModel()
-{
-    const QString defaultServerId = m_serversController->getDefaultServerId();
-    if (defaultServerId.isEmpty()) {
-        return;
-    }
-    const QMap<DockerContainer, ContainerConfig> containers =
-            m_serversController->getServerContainersMap(defaultServerId);
-    m_defaultServerContainersModel->updateModel(containers);
-}
-
-QStringList ServersUiController::getAllInstalledServicesName(int serverIndex) const
-{
-    QStringList servicesName;
-    const QString serverId = getServerId(serverIndex);
-    const QMap<DockerContainer, ContainerConfig> containers = m_serversController->getServerContainersMap(serverId);
-
-    for (auto it = containers.begin(); it != containers.end(); ++it) {
-        DockerContainer container = it.key();
-        if (ContainerUtils::containerService(container) == ServiceType::Other) {
-            if (container == DockerContainer::Dns) {
-                servicesName.append("DNS");
-            } else if (container == DockerContainer::Sftp) {
-                servicesName.append("SFTP");
-            } else if (container == DockerContainer::TorWebSite) {
-                servicesName.append("TOR");
-            } else if (container == DockerContainer::Socks5Proxy) {
-                servicesName.append("SOCKS5");
-            } else if (container == DockerContainer::MtProxy) {
-                servicesName.append("MTProxy");
-            } else if (container == DockerContainer::Telemt) {
-                servicesName.append("Telemt");
-            } else if (container == DockerContainer::TProxy) {
-                servicesName.append("TProxy");
-            }
-        }
-    }
-    servicesName.sort();
-    return servicesName;
-}
-
 int ServersUiController::serverIndexForId(const QString &serverId) const
 {
     return rowForServerId(m_orderedServerDescriptions, serverId);
 }
-

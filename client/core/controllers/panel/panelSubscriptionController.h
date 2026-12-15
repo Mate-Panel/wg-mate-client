@@ -50,6 +50,7 @@ public:
     void refreshAll();
     void removeAll();
     bool isRefreshing() const;
+    static PanelAccount accountFromRecord(const QJsonObject &record);
     PanelAccount savedAccount(const QString &serverId) const;
     QJsonArray savedRecords() const;
     PanelServerRef serverRef(const QString &serverId) const;

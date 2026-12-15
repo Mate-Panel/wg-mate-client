@@ -12,7 +12,6 @@
 #include "core/models/serverDescription.h"
 #include "core/controllers/settingsController.h"
 #include "ui/models/serversModel.h"
-#include "ui/models/containersModel.h"
 
 class ServersUiController : public QObject
 {
@@ -25,17 +24,13 @@ class ServersUiController : public QObject
     Q_PROPERTY(QString defaultServerDescriptionCollapsed READ getDefaultServerDescriptionCollapsed NOTIFY defaultServerIdChanged)
     Q_PROPERTY(QString defaultServerDescriptionExpanded READ getDefaultServerDescriptionExpanded NOTIFY defaultServerIdChanged)
     Q_PROPERTY(bool isDefaultServerDefaultContainerHasSplitTunneling READ isDefaultServerDefaultContainerHasSplitTunneling NOTIFY defaultServerIdChanged)
-    Q_PROPERTY(bool defaultServerHasOutdatedAwgContainer READ defaultServerHasOutdatedAwgContainer NOTIFY defaultServerIdChanged)
     
     Q_PROPERTY(QString processedServerId READ getProcessedServerId WRITE setProcessedServerId NOTIFY processedServerIdChanged)
-    Q_PROPERTY(int processedContainerIndex READ getProcessedContainerIndex WRITE setProcessedContainerIndex NOTIFY processedContainerIndexChanged)
 
 public:
     explicit ServersUiController(ServersController* serversController,
                                  SettingsController* settingsController,
                                  ServersModel* serversModel,
-                                 ContainersModel* containersModel,
-                                 ContainersModel* defaultServerContainersModel,
                                  QObject *parent = nullptr);
 
 public slots:
@@ -47,10 +42,7 @@ public slots:
     void setDefaultServer(const QString &serverId);
     void setDefaultServerAtIndex(int index);
 
-    void setDefaultContainer(const QString &serverId, int containerIndex);
-    void setDefaultContainerAtIndex(int index, int containerIndex);
 
-    void toggleAmneziaDns(bool enabled);
     void onDefaultServerChanged(const QString &defaultServerId);
     
     // Getters for properties
@@ -60,42 +52,28 @@ public slots:
     QString getDefaultServerDescriptionCollapsed() const;
     QString getDefaultServerDescriptionExpanded() const;
     bool isDefaultServerDefaultContainerHasSplitTunneling() const;
-    bool hasServerWithWriteAccess() const;
 
-    bool serverHasOutdatedAwgContainer(const QString &serverId) const;
-    bool defaultServerHasOutdatedAwgContainer() const;
-    bool isContainerOutdatedAwg(int containerIndex) const;
-    bool isProcessedContainerOutdatedAwg() const;
 
     QString serverName(const QString &serverId) const;
     QString serverTitle(const QString &serverId) const;
     QString serverFlag(const QString &serverId) const;
     QString serverProtocolName(const QString &serverId) const;
     QString serverHostName(const QString &serverId) const;
-    int serverDefaultContainer(const QString &serverId) const;
-    bool isServerHasWriteAccess(const QString &serverId) const;
-    bool serverHasInstalledContainers(const QString &serverId) const;
     
     QString getProcessedServerId() const;
     void setProcessedServerId(const QString &serverId);
 
-    int getProcessedContainerIndex() const;
-    void setProcessedContainerIndex(int index);
     
-    bool isDefaultServerCurrentlyProcessed() const;
-    bool isProcessedServerHasWriteAccess() const;
 
     QString getServerId(int index) const;
     int getServerIndexById(const QString &serverId) const;
     int getServersCount() const;
-    QStringList getAllInstalledServicesName(int serverIndex) const;
 
 signals:
     void errorOccurred(const QString &errorMessage);
     void finished(const QString &message);
     void defaultServerIdChanged(const QString &serverId);
     void processedServerIdChanged(const QString &serverId);
-    void processedContainerIndexChanged(int index);
 
 public:
     void updateModel();
@@ -105,19 +83,14 @@ private:
     const ServerDescription &processedServerDescription() const;
     int serverIndexForId(const QString &serverId) const;
 
-    void updateContainersModel();
-    void updateDefaultServerContainersModel();
 
     ServersController* m_serversController;
     SettingsController* m_settingsController;
     ServersModel* m_serversModel;
-    ContainersModel* m_containersModel;
-    ContainersModel* m_defaultServerContainersModel;
 
     QVector<amnezia::ServerDescription> m_orderedServerDescriptions;
     
     QString m_processedServerId;
-    int m_processedContainerIndex = -1;
 };
 
 #endif // SERVERSUICONTROLLER_H

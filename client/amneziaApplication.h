@@ -16,8 +16,6 @@
 #include "core/controllers/coreController.h"
 #include "secureQSettings.h"
 #include "vpnConnection.h"
-#include "ui/models/containerProps.h"
-#include "ui/models/protocolProps.h"
 
 #define amnApp (static_cast<AmneziaApplication *>(QCoreApplication::instance()))
 
@@ -57,8 +55,6 @@ private:
 
     QScopedPointer<CoreController> m_coreController;
 
-    QSharedPointer<ContainerProps> m_containerProps;
-    QSharedPointer<ProtocolProps> m_protocolProps;
 
     QCommandLineParser m_parser;
 

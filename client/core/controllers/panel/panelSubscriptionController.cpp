@@ -423,23 +423,28 @@ QJsonArray PanelSubscriptionController::savedRecords() const
     return m_appSettingsRepository->panelSubscriptions();
 }
 
-PanelAccount PanelSubscriptionController::savedAccount(const QString &serverId) const
+PanelAccount PanelSubscriptionController::accountFromRecord(const QJsonObject &record)
 {
     PanelAccount account;
+    account.token = record.value(QStringLiteral("token")).toString();
+    account.brandName = record.value(QStringLiteral("brandName")).toString();
+    account.username = record.value(QStringLiteral("username")).toString();
+    account.status = record.value(QStringLiteral("status")).toString();
+    account.usedBytes = static_cast<qint64>(record.value(QStringLiteral("usedBytes")).toDouble());
+    account.quotaBytes = static_cast<qint64>(record.value(QStringLiteral("quotaBytes")).toDouble(-1));
+    account.expiresAt = record.value(QStringLiteral("expiresAt")).toString();
+    return account;
+}
+
+PanelAccount PanelSubscriptionController::savedAccount(const QString &serverId) const
+{
     for (const QJsonValue &value : m_appSettingsRepository->panelSubscriptions()) {
         const QJsonObject record = value.toObject();
-        if (!record.value(QStringLiteral("servers")).toObject().toVariantMap().values().contains(QVariant(serverId))) {
-            continue;
+        if (record.value(QStringLiteral("servers")).toObject().toVariantMap().values().contains(QVariant(serverId))) {
+            return accountFromRecord(record);
         }
-        account.token = record.value(QStringLiteral("token")).toString();
-        account.brandName = record.value(QStringLiteral("brandName")).toString();
-        account.status = record.value(QStringLiteral("status")).toString();
-        account.usedBytes = static_cast<qint64>(record.value(QStringLiteral("usedBytes")).toDouble());
-        account.quotaBytes = static_cast<qint64>(record.value(QStringLiteral("quotaBytes")).toDouble(-1));
-        account.expiresAt = record.value(QStringLiteral("expiresAt")).toString();
-        break;
     }
-    return account;
+    return {};
 }
 
 QJsonObject PanelSubscriptionController::findRecord(const QUrl &baseUrl, const QString &token) const

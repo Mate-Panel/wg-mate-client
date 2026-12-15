@@ -8,6 +8,7 @@
 #include "core/utils/errorCodes.h"
 #include "core/utils/routeModes.h"
 #include "core/utils/commonStructs.h"
+#include "core/utils/networkUtilities.h"
 #include "core/controllers/logsController.h"
 #include "systemController.h"
 #include "amneziaApplication.h"
@@ -145,6 +146,11 @@ void SettingsUiController::restoreAppConfigFromData(const QByteArray &data)
 QString SettingsUiController::getAppVersion()
 {
     return m_settingsController->getAppVersion();
+}
+
+QRegularExpression SettingsUiController::ipAddressRegExp() const
+{
+    return NetworkUtilities::ipAddressRegExp();
 }
 
 void SettingsUiController::clearSettings()

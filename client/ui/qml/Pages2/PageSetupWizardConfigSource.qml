@@ -336,6 +336,21 @@ PageType {
                 onClicked: root.submit(linkField.text)
             }
 
+            Text {
+                Layout.fillWidth: true
+                Layout.topMargin: 12
+                Layout.leftMargin: 24
+                Layout.rightMargin: 24
+
+                horizontalAlignment: Text.AlignHCenter
+                wrapMode: Text.WordWrap
+                lineHeight: 1.4
+                text: qsTr("When you continue, your phone model, Android version, app version and a device ID are sent to your provider.")
+                color: "#A1A1AA"
+                font.family: AmneziaStyle.fontFamily
+                font.pixelSize: 12
+            }
+
             RowLayout {
                 Layout.fillWidth: true
                 Layout.topMargin: 24
@@ -449,9 +464,9 @@ PageType {
                     }
                 }
 
-                onClicked: LanguageUiController.changeLanguage(LanguageUiController.currentLanguageIndex === AvailableLanguageEnum.Persian
-                                                               ? AvailableLanguageEnum.English
-                                                               : AvailableLanguageEnum.Persian)
+                onClicked: Dialogs.languageChangeRequested(LanguageUiController.currentLanguageIndex === AvailableLanguageEnum.Persian
+                                                           ? AvailableLanguageEnum.English
+                                                           : AvailableLanguageEnum.Persian)
             }
         }
     }

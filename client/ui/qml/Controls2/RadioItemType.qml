@@ -10,7 +10,6 @@ RadioDelegate {
 
     property string subtitle
     property color subtitleColor: AmneziaStyle.color.textTertiary
-    property string flagCode
     property int maximumLineCount: 2
     property bool locked: false
     property bool showSeparator: true
@@ -102,17 +101,6 @@ RadioDelegate {
                 }
                 return AmneziaStyle.color.textPrimary
             }
-        }
-
-        Image {
-            Layout.preferredWidth: 20
-            Layout.preferredHeight: 15
-            Layout.rightMargin: 4
-
-            visible: root.flagCode !== ""
-            opacity: root.locked ? 0.4 : 1.0
-            source: root.flagCode !== "" ? "qrc:/countriesFlags/images/flagKit/" + root.flagCode + ".svg" : ""
-            sourceSize: Qt.size(20, 15)
         }
 
         RowLayout {

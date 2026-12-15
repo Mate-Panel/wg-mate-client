@@ -1,11 +1,9 @@
 #include <QDebug>
 #include <QTimer>
-#include <libssh/libssh.h>
 #include <openssl/ssl.h>
 
 #include "amneziaApplication.h"
 #include "core/utils/osSignalHandler.h"
-#include "core/utils/migrations.h"
 #include "core/utils/appUiConfig.h"
 #include "version.h"
 
@@ -38,8 +36,6 @@ bool isAnotherInstanceRunning()
 
 int main(int argc, char *argv[])
 {
-    Migrations migrationsManager;
-    migrationsManager.doMigrations();
 
 #ifdef Q_OS_WIN
     AllowSetForegroundWindow(ASFW_ANY);
@@ -55,11 +51,6 @@ int main(int argc, char *argv[])
     OsSignalHandler::setup();
 
     anchorOpenSSL();
-
-    ssh_init();
-    QObject::connect(&app, &QCoreApplication::aboutToQuit, []() {
-        ssh_finalize();
-    });
 
 #if !defined(Q_OS_ANDROID) && !defined(Q_OS_IOS) && !defined(MACOS_NE)
     if (isAnotherInstanceRunning()) {

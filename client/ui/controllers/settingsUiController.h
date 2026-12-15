@@ -2,6 +2,7 @@
 #define SETTINGSUICONTROLLER_H
 
 #include <QObject>
+#include <QRegularExpression>
 
 #include "core/controllers/settingsController.h"
 #include "core/controllers/serversController.h"
@@ -50,6 +51,7 @@ public slots:
     void restoreAppConfigFromData(const QByteArray &data);
 
     QString getAppVersion();
+    QRegularExpression ipAddressRegExp() const;
 
     void clearSettings();
 

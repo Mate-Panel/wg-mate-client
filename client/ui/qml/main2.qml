@@ -95,10 +95,6 @@ Window  {
             popupNotificationMessage.show(message)
         }
 
-        function onShowPassphraseRequestDrawer() {
-            privateKeyPassphraseDrawer.open()
-        }
-
         function onGoToPageSettingsBackup() {
             PageController.goToPage(PageEnum.PageSettings)
         }
@@ -143,66 +139,6 @@ Window  {
         duration: 0
     }
 
-    SheetType {
-        id: privateKeyPassphraseDrawer
-
-        property bool isCloseByUser: false
-
-        expandedHeight: windowHeight * 0.35 + PageController.safeAreaBottomMargin + PageController.imeHeight
-
-        onAboutToShow: {
-            PageController.showBusyIndicator(false)
-        }
-
-        onOpened: {
-            passphrase.textField.text = ""
-            passphrase.textField.forceActiveFocus()
-        }
-
-        onAboutToHide: {
-            if (privateKeyPassphraseDrawer.isCloseByUser === false) {
-                privateKeyPassphraseDrawer.isCloseByUser = true
-                PageController.passphraseRequestDrawerClosed("")
-            }
-
-            if (passphrase.textField.text !== "") {
-                PageController.showBusyIndicator(true)
-            }
-        }
-
-        ColumnLayout {
-            anchors.top: parent.top
-            anchors.left: parent.left
-            anchors.right: parent.right
-            anchors.topMargin: 16
-            anchors.leftMargin: 16
-            anchors.rightMargin: 16
-
-            TextFieldType {
-                id: passphrase
-
-                Layout.fillWidth: true
-                headerText: qsTr("Private key passphrase")
-                passwordToggle: true
-            }
-
-            ButtonType {
-                id: saveButton
-                variant: ButtonType.Secondary
-
-                Layout.fillWidth: true
-
-                text: qsTr("Save")
-
-                onClicked: {
-                    privateKeyPassphraseDrawer.isCloseByUser = true
-                    privateKeyPassphraseDrawer.close()
-                    PageController.passphraseRequestDrawerClosed(passphrase.textField.text)
-                }
-            }
-        }
-    }
-
     QuestionDrawer {
         id: questionDrawer
     }
@@ -216,39 +152,16 @@ Window  {
         blurSource: pageStart
     }
 
-    Rectangle {
-        id: languageFade
-
-        parent: Overlay.overlay
-        anchors.fill: parent
-        z: 1000
-
-        color: AmneziaStyle.color.bgBase
-        opacity: 0
-        visible: opacity > 0
-
-        NumberAnimation {
-            id: languageFadeAnimation
-
-            target: languageFade
-            property: "opacity"
-            from: 1
-            to: 0
-            duration: 400
-            easing.type: Easing.OutCubic
-        }
-    }
-
-    Connections {
-        target: LanguageUiController
-
-        function onTranslationsUpdated() {
-            languageFadeAnimation.restart()
-        }
+    LanguageTransition {
+        id: languageTransition
     }
 
     Connections {
         target: Dialogs
+
+        function onLanguageChangeRequested(language) {
+            languageTransition.start(language)
+        }
 
         function onQuestionRequested(headerText, descriptionText, yesButtonText, noButtonText, yesButtonFunction, noButtonFunction) {
             root.showQuestionDrawer(headerText, descriptionText, yesButtonText, noButtonText, yesButtonFunction, noButtonFunction)
