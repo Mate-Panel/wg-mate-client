@@ -38,6 +38,8 @@ class TrafficStats {
     fun isSupported(): Boolean =
         lastTrafficData.rx != TrafficStats.UNSUPPORTED.toLong() && lastTrafficData.tx != TrafficStats.UNSUPPORTED.toLong()
 
+    fun getTotal(): TrafficData = getTrafficDataCompat()
+
     fun getSpeed(): TrafficData {
         val timestamp = SystemClock.elapsedRealtime()
         val elapsedSeconds = (timestamp - lastTimestamp) / 1000.0

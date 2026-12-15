@@ -83,11 +83,11 @@
     </message>
     <message>
         <source>Data usage</source>
-        <translation>مصرف حجم</translation>
+        <translation>حجم مصرفی</translation>
     </message>
     <message>
         <source>Expires</source>
-        <translation>تاریخ انقضا</translation>
+        <translation>انقضا</translation>
     </message>
     <message>
         <source>Available servers</source>
@@ -102,6 +102,72 @@
         <translation>
             <numerusform>%n اتصال</numerusform>
         </translation>
+    </message>
+    <message>
+        <source>Back</source>
+        <translation>بازگشت</translation>
+    </message>
+    <message>
+        <source>Confirm subscription</source>
+        <translation>تأیید اشتراک</translation>
+    </message>
+    <message>
+        <source>Account: %1</source>
+        <translation>حساب: %1</translation>
+    </message>
+    <message>
+        <source>Active</source>
+        <translation>فعال</translation>
+    </message>
+    <message>
+        <source>Expired</source>
+        <translation>منقضی</translation>
+    </message>
+    <message>
+        <source>Inactive</source>
+        <translation>غیرفعال</translation>
+    </message>
+    <message>
+        <source>of unlimited</source>
+        <translation>از نامحدود</translation>
+    </message>
+    <message>
+        <source>of %1</source>
+        <translation>از %1</translation>
+    </message>
+    <message>
+        <source>%1 remaining</source>
+        <translation>%1 باقی‌مانده</translation>
+    </message>
+    <message>
+        <source>Never</source>
+        <translation>بدون انقضا</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n day(s) left</source>
+        <translation>
+            <numerusform>%n روز مانده</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>No expiry date</source>
+        <translation>تاریخ انقضا ندارد</translation>
+    </message>
+    <message>
+        <source>Servers</source>
+        <translation>سرورها</translation>
+    </message>
+    <message>
+        <source>Synced with the panel</source>
+        <translation>همگام با پنل</translation>
+    </message>
+    <message>
+        <source>Connections to be added</source>
+        <translation>اتصال‌هایی که اضافه می‌شوند</translation>
+    </message>
+    <message>
+        <source>Servers sync with the panel automatically every 15 minutes</source>
+        <translation>سرورها هر ۱۵ دقیقه خودکار با پنل همگام می‌شوند</translation>
     </message>
 </context>
 <context>
@@ -255,6 +321,18 @@
 <context>
     <name>ConnectButton</name>
     <message>
+        <source>Cancel</source>
+        <translation>لغو</translation>
+    </message>
+    <message>
+        <source>Disconnect</source>
+        <translation>قطع اتصال</translation>
+    </message>
+    <message>
+        <source>Connect</source>
+        <translation>اتصال</translation>
+    </message>
+    <message>
         <location filename="../ui/qml/Components/ConnectButton.qml" line="28"/>
         <source>Unable to disconnect during configuration preparation</source>
         <translation>در هنگام آماده‌سازی پیکربندی، نمی‌توان از اتصال خارج شد.</translation>
@@ -265,7 +343,7 @@
     <message>
         <location filename="../ui/controllers/connectionUiController.cpp" line="59"/>
         <source>Connecting...</source>
-        <translation>در حال ارتباط...</translation>
+        <translation>در حال اتصال…</translation>
     </message>
     <message>
         <location filename="../ui/controllers/connectionUiController.cpp" line="66"/>
@@ -971,6 +1049,72 @@ Already installed containers were found on the server. All installed containers 
 </context>
 <context>
     <name>PageHome</name>
+    <message>
+        <source>You are connected</source>
+        <translation>متصل هستید</translation>
+    </message>
+    <message>
+        <source>You are not connected</source>
+        <translation>متصل نیستید</translation>
+    </message>
+    <message>
+        <source>Tap the button to connect</source>
+        <translation>برای اتصال، دکمه را بزنید</translation>
+    </message>
+    <message>
+        <source>Tap again to cancel</source>
+        <translation>برای لغو، دوباره بزنید</translation>
+    </message>
+    <message>
+        <source>Please wait a moment</source>
+        <translation>چند لحظه صبر کنید</translation>
+    </message>
+    <message>
+        <source>Download</source>
+        <translation>دانلود</translation>
+    </message>
+    <message>
+        <source>Upload</source>
+        <translation>آپلود</translation>
+    </message>
+    <message>
+        <source>Change server</source>
+        <translation>تغییر سرور</translation>
+    </message>
+    <message>
+        <source>Split tunneling</source>
+        <translation>جداسازی ترافیک</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>روشن</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>خاموش</translation>
+    </message>
+    <message>
+        <source>of %1</source>
+        <translation>از %1</translation>
+    </message>
+    <message>
+        <source>of unlimited</source>
+        <translation>از نامحدود</translation>
+    </message>
+    <message>
+        <source>Expired</source>
+        <translation>منقضی</translation>
+    </message>
+    <message>
+        <source>No expiry date</source>
+        <translation>بدون تاریخ انقضا</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n day(s) left</source>
+        <translation>
+            <numerusform>%n روز مانده</numerusform>
+        </translation>
+    </message>
     <message>
         <location filename="../ui/qml/Pages2/PageHome.qml" line="121"/>
         <source>Logging enabled</source>
@@ -5604,6 +5748,34 @@ Only one can be active at a time: VPN or local proxy</source>
         <location filename="../ui/qml/Pages2/PageSetupWizardConfigSource.qml" line="266"/>
         <source>I have nothing</source>
         <translation>من هیچی ندارم</translation>
+    </message>
+    <message>
+        <source>Back</source>
+        <translation>بازگشت</translation>
+    </message>
+    <message>
+        <source>Welcome to %1</source>
+        <translation>به %1 خوش آمدید</translation>
+    </message>
+    <message>
+        <source>Enter the subscription link you received from your provider and your servers will be added automatically.</source>
+        <translation>لینک اشتراکی را که از ارائه‌دهنده‌ی خود گرفته‌اید وارد کنید تا سرورها خودکار اضافه شوند.</translation>
+    </message>
+    <message>
+        <source>Paste</source>
+        <translation>چسباندن</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>پاک کردن</translation>
+    </message>
+    <message>
+        <source>Scan QR code</source>
+        <translation>اسکن کد QR</translation>
+    </message>
+    <message>
+        <source>or</source>
+        <translation>یا</translation>
     </message>
 </context>
 <context>

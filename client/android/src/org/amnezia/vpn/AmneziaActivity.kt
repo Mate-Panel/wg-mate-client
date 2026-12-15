@@ -107,7 +107,7 @@ class AmneziaActivity : QtActivity() {
         object : Handler(Looper.getMainLooper()) {
             override fun handleMessage(msg: Message) {
                 val event = msg.extractIpcMessage<ServiceEvent>()
-                Log.d(TAG, "Handle event: $event")
+                if (event != ServiceEvent.STATISTICS_UPDATE) Log.d(TAG, "Handle event: $event")
                 when (event) {
                     ServiceEvent.STATUS_CHANGED -> {
                         msg.data?.getStatus()?.let { (state) ->
@@ -125,7 +125,7 @@ class AmneziaActivity : QtActivity() {
 
                     ServiceEvent.STATISTICS_UPDATE -> {
                         msg.data?.getStatistics()?.let { (rxBytes, txBytes) ->
-                            QtAndroidController.onStatisticsUpdate(rxBytes, txBytes)
+                            QtAndroidController.onStatisticsUpdate(rxBytes, txBytes, msg.data.getLong(MSG_CONNECTED_AT))
                         }
                     }
 

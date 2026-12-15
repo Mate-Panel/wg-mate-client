@@ -10,17 +10,18 @@ TabButton {
 
     property bool showBadge: false
 
-    implicitWidth: 44
-    implicitHeight: 44
+    implicitWidth: 56
+    implicitHeight: 52
     Layout.fillWidth: true
+    Layout.preferredWidth: 1
 
     hoverEnabled: true
 
     padding: 0
 
-    icon.width: 24
-    icon.height: 24
-    icon.color: root.checked ? AmneziaStyle.color.accentLight : AmneziaStyle.color.iconDefault
+    icon.width: 22
+    icon.height: 22
+    icon.color: root.checked ? "#FDBA74" : "#A1A1AA"
 
     Accessible.name: root.text
 
@@ -31,30 +32,50 @@ TabButton {
         }
     }
 
-    contentItem: Item {
-        implicitWidth: root.icon.width
-        implicitHeight: root.icon.height
+    contentItem: ColumnLayout {
+        spacing: 2
 
-        IconImage {
-            rotation: AmneziaStyle.isMirroredIcon(root.icon.source) ? 180 : 0
-            anchors.centerIn: parent
+        Rectangle {
+            Layout.alignment: Qt.AlignHCenter
+            Layout.preferredWidth: 56
+            Layout.preferredHeight: 30
 
-            width: root.icon.width
-            height: root.icon.height
+            radius: 15
+            color: root.checked ? "#29FB923C" : root.down ? "#14FFFFFF" : "#00FB923C"
 
-            source: root.icon.source
-            sourceSize: Qt.size(root.icon.width, root.icon.height)
-            color: root.icon.color
-
-            DotBadgeType {
-                anchors.horizontalCenter: parent.left
-                anchors.horizontalCenterOffset: 20.5
-                anchors.verticalCenter: parent.top
-                anchors.verticalCenterOffset: 3.5
-
-                visible: root.showBadge
-                color: AmneziaStyle.color.accentLight
+            Behavior on color {
+                ColorAnimation { duration: 150 }
             }
+
+            IconImage {
+                anchors.centerIn: parent
+
+                width: root.icon.width
+                height: root.icon.height
+
+                source: root.icon.source
+                sourceSize: Qt.size(root.icon.width, root.icon.height)
+                color: root.icon.color
+
+                DotBadgeType {
+                    anchors.horizontalCenter: parent.right
+                    anchors.verticalCenter: parent.top
+
+                    visible: root.showBadge
+                    color: AmneziaStyle.color.accentLight
+                }
+            }
+        }
+
+        Text {
+            Layout.fillWidth: true
+            horizontalAlignment: Text.AlignHCenter
+            elide: Text.ElideRight
+            text: root.text
+            color: root.checked ? "#FDBA74" : "#A1A1AA"
+            font.family: AmneziaStyle.fontFamily
+            font.pixelSize: 12
+            font.weight: root.checked ? Font.Bold : Font.Medium
         }
     }
 

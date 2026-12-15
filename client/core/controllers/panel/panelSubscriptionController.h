@@ -41,10 +41,12 @@ public:
     void fetchAccount(const QString &link);
     int saveAccount(const PanelAccount &account, bool restoreHidden = false);
     void refreshAll();
+    PanelAccount savedAccount(const QString &serverId) const;
 
 signals:
     void accountFetched(const PanelAccount &account);
     void accountFetchFailed(const QString &message);
+    void savedAccountsChanged();
 
 private:
     void requestAccount(const QUrl &baseUrl, const QString &token,

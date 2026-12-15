@@ -2,6 +2,7 @@
 #define PANELLOGINUICONTROLLER_H
 
 #include <QObject>
+#include <QVariant>
 
 #include "core/controllers/panel/panelSubscriptionController.h"
 
@@ -14,9 +15,14 @@ class PanelLoginUiController : public QObject
     Q_PROPERTY(bool hasAccount READ hasAccount NOTIFY accountChanged)
     Q_PROPERTY(QString brandName READ brandName NOTIFY accountChanged)
     Q_PROPERTY(QString username READ username NOTIFY accountChanged)
-    Q_PROPERTY(QString usageText READ usageText NOTIFY accountChanged)
+    Q_PROPERTY(QString status READ status NOTIFY accountChanged)
+    Q_PROPERTY(QString usedText READ usedText NOTIFY accountChanged)
+    Q_PROPERTY(QString quotaText READ quotaText NOTIFY accountChanged)
+    Q_PROPERTY(QString remainingText READ remainingText NOTIFY accountChanged)
+    Q_PROPERTY(int usagePercent READ usagePercent NOTIFY accountChanged)
     Q_PROPERTY(QString expiryText READ expiryText NOTIFY accountChanged)
-    Q_PROPERTY(int configCount READ configCount NOTIFY accountChanged)
+    Q_PROPERTY(int daysLeft READ daysLeft NOTIFY accountChanged)
+    Q_PROPERTY(QVariantList connections READ connections NOTIFY accountChanged)
 
 public:
     explicit PanelLoginUiController(PanelSubscriptionController *panelSubscriptionController, QObject *parent = nullptr);
@@ -26,12 +32,18 @@ public:
     bool hasAccount() const;
     QString brandName() const;
     QString username() const;
-    QString usageText() const;
+    QString status() const;
+    QString usedText() const;
+    QString quotaText() const;
+    QString remainingText() const;
+    int usagePercent() const;
     QString expiryText() const;
-    int configCount() const;
+    int daysLeft() const;
+    QVariantList connections() const;
 
 public slots:
     bool isPanelLink(const QString &text) const;
+    QVariantMap savedSubscription(const QString &serverId) const;
     void fetch(const QString &link);
     void confirm();
     void reset();
@@ -39,6 +51,7 @@ public slots:
 signals:
     void busyChanged();
     void accountChanged();
+    void savedSubscriptionsChanged();
     void errorOccurred(const QString &message);
     void imported(int count);
 

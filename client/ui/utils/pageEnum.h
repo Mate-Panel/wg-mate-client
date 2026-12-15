@@ -41,7 +41,6 @@ namespace PageLoader
         PageServiceTelemtSettings,
         PageServiceTProxySettings,
 
-        PageSetupWizardStart,
         PageSetupWizardCredentials,
         PageSetupWizardProtocols,
         PageSetupWizardEasy,

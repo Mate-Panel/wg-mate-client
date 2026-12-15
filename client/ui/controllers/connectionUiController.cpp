@@ -6,10 +6,16 @@
     #include <QApplication>
 #endif
 
+#include <QDateTime>
+
 #include "amneziaApplication.h"
 #include "core/controllers/serversController.h"
 #include "core/models/containerConfig.h"
 #include "core/utils/containerEnum.h"
+
+#ifdef Q_OS_ANDROID
+    #include "platforms/android/android_controller.h"
+#endif
 
 ConnectionUiController::ConnectionUiController(ConnectionController* connectionController,
                                                 ServersController* serversController,
@@ -21,6 +27,10 @@ ConnectionUiController::ConnectionUiController(ConnectionController* connectionC
     connect(m_connectionController, &ConnectionController::connectionStateChanged, this, &ConnectionUiController::onConnectionStateChanged);
 
     connect(this, &ConnectionUiController::connectButtonClicked, this, &ConnectionUiController::toggleConnection, Qt::QueuedConnection);
+
+#ifdef Q_OS_ANDROID
+    connect(AndroidController::instance(), &AndroidController::statisticsUpdated, this, &ConnectionUiController::onStatisticsUpdated);
+#endif
 
     m_state = Vpn::ConnectionState::Disconnected;
 }
@@ -103,7 +113,37 @@ void ConnectionUiController::onConnectionStateChanged(Vpn::ConnectionState state
         break;
     }
     }
+
+    if (m_isConnected && m_connectedAt == 0) {
+        m_connectedAt = QDateTime::currentMSecsSinceEpoch();
+    } else if (!m_isConnected) {
+        m_statisticsTimer.invalidate();
+        m_downloadMbps = 0;
+        m_uploadMbps = 0;
+        if (state != Vpn::ConnectionState::Reconnecting) {
+            m_connectedAt = 0;
+        }
+    }
+    emit trafficChanged();
     emit connectionStateChanged();
+}
+
+void ConnectionUiController::onStatisticsUpdated(quint64 rxBytes, quint64 txBytes, qint64 connectedAt)
+{
+    if (!m_isConnected) {
+        return;
+    }
+
+    if (m_statisticsTimer.isValid()) {
+        const double elapsedMsecs = qMax<qint64>(1, m_statisticsTimer.elapsed());
+        m_downloadMbps = rxBytes > m_rxBytes ? (rxBytes - m_rxBytes) * 8 / 1000.0 / elapsedMsecs : 0;
+        m_uploadMbps = txBytes > m_txBytes ? (txBytes - m_txBytes) * 8 / 1000.0 / elapsedMsecs : 0;
+    }
+    m_statisticsTimer.start();
+    m_rxBytes = rxBytes;
+    m_txBytes = txBytes;
+    m_connectedAt = connectedAt;
+    emit trafficChanged();
 }
 
 void ConnectionUiController::onTranslationsUpdated()
@@ -161,6 +201,11 @@ void ConnectionUiController::notifyConnectionBlocked(ErrorCode errorCode)
 bool ConnectionUiController::isConnectionInProgress() const
 {
     return m_isConnectionInProgress;
+}
+
+bool ConnectionUiController::isCancellable() const
+{
+    return m_state == Vpn::ConnectionState::Connecting || m_state == Vpn::ConnectionState::Reconnecting;
 }
 
 bool ConnectionUiController::isConnected() const

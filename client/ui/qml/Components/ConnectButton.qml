@@ -1,25 +1,31 @@
 import QtQuick
 import QtQuick.Controls
+import QtQuick.Controls.impl
 import QtQuick.Shapes
 
 import Style 1.0
 
 import "../Controls2"
-import "../Controls2/TextTypes"
 
 Button {
     id: root
 
-    property bool connected: ConnectionController.isConnected
-    property bool inProgress: ConnectionController.isConnectionInProgress
+    readonly property bool inProgress: ConnectionController.isConnectionInProgress
+    readonly property bool connected: ConnectionController.isConnected && !inProgress
+    readonly property real coreSize: width * 160 / 208
 
-    implicitWidth: 190
-    implicitHeight: 190
+    implicitWidth: 208
+    implicitHeight: 208
 
     padding: 0
     hoverEnabled: true
+    scale: root.down ? 0.97 : 1
 
-    text: ConnectionController.connectionStateText
+    Accessible.name: root.inProgress ? qsTr("Cancel") : root.connected ? qsTr("Disconnect") : qsTr("Connect")
+
+    Behavior on scale {
+        NumberAnimation { duration: 120 }
+    }
 
     Connections {
         target: ConnectionController
@@ -29,97 +35,69 @@ Button {
         }
     }
 
-    QtObject {
-        id: d
-
-        readonly property real ringRadius: (Math.min(root.width, root.height) - 2) / 2
-        readonly property color ringColor: root.connected && !root.inProgress ? AmneziaStyle.color.accentLight
-                                                                               : AmneziaStyle.color.borderEmphasis
-        readonly property int glowMargin: 24
-    }
-
     background: Item {
-        implicitWidth: 190
-        implicitHeight: 190
+        Shape {
+            id: halo
 
-        Item {
-            anchors.fill: parent
+            readonly property real haloRadius: root.width * 0.64
 
-            opacity: 0.1
+            anchors.centerIn: parent
+            width: haloRadius * 2
+            height: haloRadius * 2
+            opacity: root.connected ? 1 : 0
 
-            Item {
-                id: diskSource
-
-                anchors.fill: parent
-                anchors.margins: -d.glowMargin
-
-                Shape {
-                    anchors.fill: parent
-
-                    preferredRendererType: Shape.CurveRenderer
-
-                    ShapePath {
-                        fillColor: AmneziaStyle.color.transparent
-                        strokeColor: d.ringColor
-                        strokeWidth: 1
-
-                        PathAngleArc {
-                            centerX: diskSource.width / 2
-                            centerY: diskSource.height / 2
-                            radiusX: d.ringRadius
-                            radiusY: d.ringRadius
-                            startAngle: 0
-                            sweepAngle: 360
-                        }
-                    }
-                }
+            Behavior on opacity {
+                NumberAnimation { duration: 300 }
             }
 
-            ShadowType {
-                anchors.fill: diskSource
-                z: -1
-
-                source: diskSource
-                color: AmneziaStyle.color.shadowGlow
-                blur: 6
+            ShapePath {
+                strokeWidth: -1
+                fillGradient: RadialGradient {
+                    centerX: halo.haloRadius
+                    centerY: halo.haloRadius
+                    centerRadius: halo.haloRadius
+                    focalX: halo.haloRadius
+                    focalY: halo.haloRadius
+                    GradientStop { position: 0.55; color: "#80FB923C" }
+                    GradientStop { position: 1; color: "#00FB923C" }
+                }
+                PathAngleArc {
+                    centerX: halo.haloRadius
+                    centerY: halo.haloRadius
+                    radiusX: halo.haloRadius
+                    radiusY: halo.haloRadius
+                    startAngle: 0
+                    sweepAngle: 360
+                }
             }
         }
 
-        Item {
+        Rectangle {
             anchors.fill: parent
+            radius: width / 2
+            color: root.connected ? "#1FFB923C" : "#131318"
+            border.width: root.inProgress ? 4 : 1
+            border.color: root.connected ? "#66FB923C" : root.inProgress ? "#26262E" : "#23232B"
+        }
 
-            RingGlowType {
-                anchors.fill: parent
-                anchors.margins: -d.glowMargin
+        Shape {
+            anchors.fill: parent
+            visible: root.inProgress
+            preferredRendererType: Shape.CurveRenderer
 
-                color: d.ringColor
-                radius: d.ringRadius
-                startAngle: 100
-                sweepAngle: root.inProgress ? 160 : 360
-            }
+            ShapePath {
+                fillColor: AmneziaStyle.color.transparent
+                strokeColor: "#FB923C"
+                strokeWidth: 4
+                capStyle: ShapePath.RoundCap
 
-            Shape {
-                id: ringSource
-
-                anchors.fill: parent
-                anchors.margins: -d.glowMargin
-
-                preferredRendererType: Shape.CurveRenderer
-
-                ShapePath {
-                    fillColor: AmneziaStyle.color.transparent
-                    strokeColor: d.ringColor
-                    strokeWidth: 2
-                    capStyle: ShapePath.RoundCap
-
-                    PathAngleArc {
-                        centerX: ringSource.width / 2
-                        centerY: ringSource.height / 2
-                        radiusX: d.ringRadius
-                        radiusY: d.ringRadius
-                        startAngle: 100
-                        sweepAngle: root.inProgress ? 160 : 360
-                    }
+                PathAngleArc {
+                    centerX: root.width / 2
+                    centerY: root.height / 2
+                    radiusX: root.width / 2 - 2
+                    radiusY: root.height / 2 - 2
+                    startAngle: -90
+                    sweepAngle: 108
                 }
             }
 
@@ -128,7 +106,7 @@ Button {
                 from: 0
                 to: 360
                 loops: Animation.Infinite
-                duration: 1000
+                duration: 1100
             }
         }
 
@@ -139,28 +117,52 @@ Button {
         }
     }
 
-    contentItem: ButtonTextType {
-        text: root.text
+    contentItem: Item {
+        Rectangle {
+            anchors.centerIn: parent
+            width: root.coreSize
+            height: root.coreSize
+            radius: width / 2
+            border.width: 1
+            border.color: root.inProgress ? "#4A3420" : "#34343E"
+            gradient: Gradient {
+                GradientStop { position: 0; color: root.inProgress ? "#33261B" : "#2A2A33" }
+                GradientStop { position: 1; color: root.inProgress ? "#1C1712" : "#18181D" }
+            }
+        }
 
-        color: root.connected && !root.inProgress ? AmneziaStyle.color.textAccent : AmneziaStyle.color.textPrimary
-        lineHeight: 30 + LanguageUiController.getLineHeightAppend()
-        font.pixelSize: 20
-        font.weight: 700
+        Rectangle {
+            anchors.centerIn: parent
+            width: root.coreSize
+            height: root.coreSize
+            radius: width / 2
+            opacity: root.connected ? 1 : 0
+            gradient: Gradient {
+                GradientStop { position: 0; color: "#FDBA74" }
+                GradientStop { position: 0.45; color: "#FB923C" }
+                GradientStop { position: 1; color: "#E8590C" }
+            }
 
-        leftPadding: 16
-        rightPadding: 16
+            Behavior on opacity {
+                NumberAnimation { duration: 300 }
+            }
+        }
 
-        horizontalAlignment: Text.AlignHCenter
-        verticalAlignment: Text.AlignVCenter
+        IconImage {
+            anchors.centerIn: parent
+            width: root.coreSize * 0.375
+            height: width
+            source: "qrc:/images/controls/power.svg"
+            sourceSize: Qt.size(60, 60)
+            color: root.connected ? "#1C0D02" : root.inProgress ? "#FDBA74" : "#F4F4F5"
+        }
     }
 
     HoverHandler {
         cursorShape: Qt.PointingHandCursor
     }
 
-    onClicked: {
-        ConnectionController.connectButtonClicked()
-    }
+    onClicked: ConnectionController.connectButtonClicked()
 
     Keys.onEnterPressed: root.clicked()
     Keys.onReturnPressed: root.clicked()

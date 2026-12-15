@@ -1,20 +1,30 @@
 import QtQuick
 import QtQuick.Controls
+import QtQuick.Controls.impl
 import QtQuick.Layouts
-import QtQuick.Dialogs
-
-import QtCore
+import QtQuick.Shapes
 
 import PageEnum 1.0
 import Style 1.0
+import AvailableLanguageEnum 1.0
 
 import "./"
 import "../Controls2"
-import "../Controls2/TextTypes"
 import "../Config"
 
 PageType {
     id: root
+
+    property bool waiting: false
+
+    function submit(link) {
+        if (!PanelLoginController.isPanelLink(link)) {
+            PageController.showErrorMessage(qsTr("This is not a subscription link"))
+            return
+        }
+        root.waiting = true
+        PanelLoginController.fetch(link)
+    }
 
     Connections {
         target: ImportController
@@ -23,8 +33,52 @@ PageType {
             if (Qt.platform.os === "ios") {
                 PageController.closePage()
             }
-            PanelLoginController.fetch(link)
-            PageController.goToPage(PageEnum.PageSetupWizardPanelLogin)
+            linkField.text = link
+            root.submit(link)
+        }
+    }
+
+    Connections {
+        target: PanelLoginController
+
+        function onAccountChanged() {
+            if (root.waiting && PanelLoginController.hasAccount) {
+                root.waiting = false
+                PageController.goToPage(PageEnum.PageSetupWizardPanelLogin)
+            }
+        }
+
+        function onErrorOccurred(message) {
+            if (root.waiting) {
+                root.waiting = false
+                PageController.showErrorMessage(message)
+            }
+        }
+    }
+
+    Rectangle {
+        anchors.fill: parent
+        color: "#0E0E11"
+    }
+
+    Shape {
+        width: 420
+        height: 420
+        y: -140 + PageController.safeAreaTopMargin
+        anchors.horizontalCenter: parent.horizontalCenter
+
+        ShapePath {
+            strokeWidth: -1
+            fillGradient: RadialGradient {
+                centerX: 210
+                centerY: 210
+                centerRadius: 210
+                focalX: 210
+                focalY: 210
+                GradientStop { position: 0; color: "#38FB923C" }
+                GradientStop { position: 1; color: "#00FB923C" }
+            }
+            PathAngleArc { centerX: 210; centerY: 210; radiusX: 210; radiusY: 210; startAngle: 0; sweepAngle: 360 }
         }
     }
 
@@ -45,81 +99,305 @@ PageType {
 
             spacing: 0
 
-            NavigationBarType {
+            Item {
                 Layout.fillWidth: true
-
-                title: qsTr("Connection")
-                description: qsTr("Paste your subscription link or scan its QR code")
-                backButtonVisible: !PageController.isStartPageVisible() && root.stackView !== null && root.stackView.depth > 1
+                Layout.preferredHeight: PageController.safeAreaTopMargin + 56
 
                 IconButtonType {
-                    id: moreButton
+                    anchors.left: parent.left
+                    anchors.leftMargin: 12
+                    anchors.bottom: parent.bottom
 
-                    visible: SettingsController.getInstallationUuid() !== "" || PageController.isStartPageVisible()
-                    icon.source: "qrc:/images/controls/more-vertical.svg"
+                    visible: !PageController.isStartPageVisible() && root.stackView !== null && root.stackView.depth > 1
+                    icon.source: "qrc:/images/controls/arrow-left.svg"
+                    rotation: AmneziaStyle.isRightToLeft ? 180 : 0
+                    Accessible.name: qsTr("Back")
 
-                    onClicked: moreActionsDrawer.open()
+                    onClicked: PageController.closePage()
                 }
             }
 
-            ColumnLayout {
+            Rectangle {
+                Layout.topMargin: 16
+                Layout.alignment: Qt.AlignHCenter
+                Layout.preferredWidth: 84
+                Layout.preferredHeight: 84
+
+                radius: 24
+                border.color: "#2A2A33"
+                gradient: Gradient {
+                    GradientStop { position: 0; color: "#2A2A33" }
+                    GradientStop { position: 1; color: "#131318" }
+                }
+
+                Image {
+                    anchors.centerIn: parent
+                    width: 120
+                    height: 120
+                    source: "qrc:/images/matelinkMark.svg"
+                    sourceSize: Qt.size(120 * Screen.devicePixelRatio, 120 * Screen.devicePixelRatio)
+                }
+            }
+
+            Text {
+                Layout.topMargin: 14
+                Layout.alignment: Qt.AlignHCenter
+
+                text: Qt.application.name
+                color: "#F4F4F5"
+                font.family: AmneziaStyle.fontFamily
+                font.pixelSize: 22
+                font.weight: Font.ExtraBold
+            }
+
+            Text {
                 Layout.fillWidth: true
-                Layout.leftMargin: 16
-                Layout.rightMargin: 16
+                Layout.topMargin: 40
+                Layout.leftMargin: 24
+                Layout.rightMargin: 24
 
-                spacing: 12
+                horizontalAlignment: Text.AlignHCenter
+                wrapMode: Text.WordWrap
+                text: qsTr("Welcome to %1").arg(Qt.application.name)
+                color: "#F4F4F5"
+                font.family: AmneziaStyle.fontFamily
+                font.pixelSize: 24
+                font.weight: Font.ExtraBold
+            }
 
-                TextFieldType {
-                    id: textKey
+            Text {
+                Layout.fillWidth: true
+                Layout.topMargin: 8
+                Layout.leftMargin: 24
+                Layout.rightMargin: 24
 
-                    Layout.fillWidth: true
+                horizontalAlignment: Text.AlignHCenter
+                wrapMode: Text.WordWrap
+                lineHeight: 1.5
+                text: qsTr("Enter the subscription link you received from your provider and your servers will be added automatically.")
+                color: "#A1A1AA"
+                font.family: AmneziaStyle.fontFamily
+                font.pixelSize: 15
+            }
 
-                    headerText: qsTr("Subscription link")
-                    buttonText: textField.text === "" ? qsTr("Insert") : ""
-                    trailingIconSource: textField.text === "" ? "" : "qrc:/images/controls/close.svg"
+            Text {
+                Layout.fillWidth: true
+                Layout.topMargin: 36
+                Layout.leftMargin: 24
+                Layout.rightMargin: 24
 
-                    clickedFunc: function() {
-                        textField.text = ""
-                        textField.paste()
+                horizontalAlignment: Text.AlignLeft
+                text: qsTr("Subscription link")
+                color: "#A1A1AA"
+                font.family: AmneziaStyle.fontFamily
+                font.pixelSize: 13
+                font.weight: Font.DemiBold
+            }
+
+            Rectangle {
+                Layout.fillWidth: true
+                Layout.topMargin: 8
+                Layout.leftMargin: 24
+                Layout.rightMargin: 24
+                Layout.preferredHeight: 56
+
+                radius: 16
+                color: "#18181D"
+                border.width: 1
+                border.color: linkField.activeFocus ? "#FB923C" : "#2E2E37"
+
+                RowLayout {
+                    anchors.fill: parent
+                    anchors.leftMargin: 16
+                    anchors.rightMargin: 6
+
+                    spacing: 8
+
+                    TextField {
+                        id: linkField
+
+                        Layout.fillWidth: true
+                        Layout.fillHeight: true
+
+                        LayoutMirroring.enabled: false
+                        horizontalAlignment: TextInput.AlignLeft
+                        verticalAlignment: TextInput.AlignVCenter
+                        inputMethodHints: Qt.ImhUrlCharactersOnly | Qt.ImhNoAutoUppercase | Qt.ImhNoPredictiveText
+                        placeholderText: "https://panel.example.com/sub/…"
+                        placeholderTextColor: "#6B6B75"
+                        color: "#F4F4F5"
+                        selectionColor: "#FB923C"
+                        font.family: AmneziaStyle.fontFamily
+                        font.pixelSize: 15
+                        leftPadding: 0
+                        rightPadding: 0
+                        background: null
+
+                        onAccepted: root.submit(text)
                     }
 
-                    onTrailingClicked: {
-                        textField.clear()
-                        textField.forceActiveFocus()
-                    }
-                }
+                    Button {
+                        Layout.preferredHeight: 44
 
-                ButtonType {
-                    id: continueButton
+                        hoverEnabled: true
+                        leftPadding: 14
+                        rightPadding: 14
 
-                    Layout.fillWidth: true
-
-                    visible: textKey.textField.text !== ""
-
-                    text: qsTr("Continue")
-
-                    onClicked: {
-                        if (!PanelLoginController.isPanelLink(textKey.textField.text)) {
-                            PageController.showErrorMessage(qsTr("This is not a subscription link"))
-                            return
+                        background: Rectangle {
+                            radius: 12
+                            color: parent.down ? "#30303A" : "#26262E"
                         }
-                        PanelLoginController.fetch(textKey.textField.text)
-                        PageController.goToPage(PageEnum.PageSetupWizardPanelLogin)
+
+                        contentItem: RowLayout {
+                            spacing: 6
+
+                            IconImage {
+                                Layout.preferredWidth: 18
+                                Layout.preferredHeight: 18
+                                source: linkField.text === "" ? "qrc:/images/controls/copy.svg" : "qrc:/images/controls/close.svg"
+                                sourceSize: Qt.size(18, 18)
+                                color: "#F4F4F5"
+                            }
+
+                            Text {
+                                visible: linkField.text === ""
+                                text: qsTr("Paste")
+                                color: "#F4F4F5"
+                                font.family: AmneziaStyle.fontFamily
+                                font.pixelSize: 14
+                                font.weight: Font.DemiBold
+                            }
+                        }
+
+                        Accessible.name: linkField.text === "" ? qsTr("Paste") : qsTr("Clear")
+
+                        onClicked: {
+                            if (linkField.text === "") {
+                                linkField.paste()
+                            } else {
+                                linkField.clear()
+                                linkField.forceActiveFocus()
+                            }
+                        }
                     }
                 }
             }
 
-            BasicCardType {
+            Button {
+                id: continueButton
+
+                Layout.fillWidth: true
+                Layout.topMargin: 16
+                Layout.leftMargin: 24
+                Layout.rightMargin: 24
+                Layout.preferredHeight: 56
+
+                enabled: linkField.text !== "" && !root.waiting
+
+                background: Rectangle {
+                    radius: 16
+                    color: continueButton.down ? "#F97316" : "#FB923C"
+                    opacity: continueButton.enabled || root.waiting ? 1 : 0.45
+                }
+
+                contentItem: Item {
+                    RowLayout {
+                        anchors.centerIn: parent
+                        visible: !root.waiting
+                        spacing: 8
+
+                        Text {
+                            text: qsTr("Continue")
+                            color: "#1C0D02"
+                            font.family: AmneziaStyle.fontFamily
+                            font.pixelSize: 16
+                            font.weight: Font.Bold
+                        }
+
+                        IconImage {
+                            Layout.preferredWidth: 18
+                            Layout.preferredHeight: 18
+                            source: "qrc:/images/controls/arrow-right.svg"
+                            sourceSize: Qt.size(18, 18)
+                            rotation: AmneziaStyle.isRightToLeft ? 180 : 0
+                            color: "#1C0D02"
+                        }
+                    }
+
+                    SpinnerType {
+                        anchors.centerIn: parent
+                        visible: root.waiting
+                        running: root.waiting
+                        size: SpinnerType.Regular
+                        color: "#1C0D02"
+                    }
+                }
+
+                onClicked: root.submit(linkField.text)
+            }
+
+            RowLayout {
                 Layout.fillWidth: true
                 Layout.topMargin: 24
-                Layout.rightMargin: 16
-                Layout.leftMargin: 16
+                Layout.leftMargin: 24
+                Layout.rightMargin: 24
 
                 visible: SettingsController.isCameraPresent()
+                spacing: 12
 
-                text: qsTr("QR code")
+                Rectangle { Layout.fillWidth: true; Layout.preferredHeight: 1; color: "#26262E" }
 
-                icon.source: "qrc:/images/controls/scan-line.svg"
+                Text {
+                    text: qsTr("or")
+                    color: "#6B6B75"
+                    font.family: AmneziaStyle.fontFamily
+                    font.pixelSize: 13
+                }
+
+                Rectangle { Layout.fillWidth: true; Layout.preferredHeight: 1; color: "#26262E" }
+            }
+
+            Button {
+                id: qrButton
+
+                Layout.fillWidth: true
+                Layout.topMargin: 24
+                Layout.leftMargin: 24
+                Layout.rightMargin: 24
+                Layout.preferredHeight: 56
+
+                visible: SettingsController.isCameraPresent()
+                enabled: !root.waiting
+
+                background: Rectangle {
+                    radius: 16
+                    color: qrButton.down ? "#18181D" : "transparent"
+                    border.width: 1
+                    border.color: "#2E2E37"
+                }
+
+                contentItem: Item {
+                    RowLayout {
+                        anchors.centerIn: parent
+                        spacing: 10
+
+                        IconImage {
+                            Layout.preferredWidth: 20
+                            Layout.preferredHeight: 20
+                            source: "qrc:/images/controls/scan-line.svg"
+                            sourceSize: Qt.size(20, 20)
+                            color: "#FB923C"
+                        }
+
+                        Text {
+                            text: qsTr("Scan QR code")
+                            color: "#F4F4F5"
+                            font.family: AmneziaStyle.fontFamily
+                            font.pixelSize: 15
+                            font.weight: Font.DemiBold
+                        }
+                    }
+                }
 
                 onClicked: {
                     ImportController.startDecodingQr()
@@ -131,145 +409,49 @@ PageType {
 
             Item {
                 Layout.fillHeight: true
-            }
-        }
-    }
-
-    SheetType {
-        id: moreActionsDrawer
-
-        readonly property bool loggingRowsVisible: PageController.isStartPageVisible()
-
-        expandedHeight: moreSheetContent.implicitHeight + 24 + 8 + PageController.safeAreaBottomMargin
-
-        ColumnLayout {
-            id: moreSheetContent
-
-            anchors.top: parent.top
-            anchors.left: parent.left
-            anchors.right: parent.right
-            spacing: 0
-
-            H2TextType {
-                Layout.fillWidth: true
-                Layout.topMargin: 16
-                Layout.leftMargin: 16
-                Layout.rightMargin: 16
-
-                text: qsTr("Settings")
+                Layout.minimumHeight: 32
             }
 
-            ListItemType {
-                Layout.fillWidth: true
-                Layout.topMargin: 32
-                Layout.leftMargin: 16
-                Layout.rightMargin: 16
+            Button {
+                id: languageButton
 
-                visible: moreActionsDrawer.loggingRowsVisible
+                Layout.alignment: Qt.AlignHCenter
+                Layout.bottomMargin: 40 + PageController.safeAreaBottomMargin
+                Layout.preferredHeight: 36
 
-                text: qsTr("Enable logs")
+                visible: PageController.isStartPageVisible()
+                leftPadding: 14
+                rightPadding: 14
 
-                onClicked: {
-                    loggingSwitch.toggle()
-                    loggingSwitch.toggled()
+                background: Rectangle {
+                    radius: height / 2
+                    color: "#18181D"
+                    border.width: 1
+                    border.color: "#26262E"
                 }
 
-                SwitchType {
-                    id: loggingSwitch
+                contentItem: RowLayout {
+                    spacing: 6
 
-                    focusPolicy: Qt.NoFocus
-
-                    checked: SettingsController.isLoggingEnabled
-                    onToggled: {
-                        if (checked !== SettingsController.isLoggingEnabled) {
-                            SettingsController.isLoggingEnabled = checked
-                        }
-                    }
-                }
-            }
-
-            ListItemType {
-                Layout.fillWidth: true
-                Layout.leftMargin: 16
-                Layout.rightMargin: 16
-
-                visible: moreActionsDrawer.loggingRowsVisible
-                showSeparator: false
-
-                text: qsTr("Export client logs")
-                trailingIconSource: "qrc:/images/controls/chevron-right.svg"
-
-                onClicked: {
-                    var fileName = ""
-                    if (GC.isMobile()) {
-                        fileName = "AmneziaVPN.log"
-                    } else {
-                        fileName = SystemController.getFileName(qsTr("Save"),
-                                                                qsTr("Logs files (*.log)"),
-                                                                StandardPaths.standardLocations(StandardPaths.DocumentsLocation) + "/AmneziaVPN",
-                                                                true,
-                                                                ".log")
-                    }
-                    if (fileName !== "") {
-                        PageController.showBusyIndicator(true)
-                        SettingsController.exportLogsFile(fileName)
-                        PageController.showBusyIndicator(false)
-                        PageController.showNotificationMessage(qsTr("Logs file saved"))
-                    }
-                }
-            }
-
-            RowLayout {
-                id: supportUuidRow
-
-                Layout.fillWidth: true
-                Layout.topMargin: moreActionsDrawer.loggingRowsVisible ? 24 : 32
-                Layout.leftMargin: 16
-                Layout.rightMargin: 16
-
-                spacing: 16
-
-                visible: SettingsController.getInstallationUuid() !== ""
-
-                ColumnLayout {
-                    Layout.fillWidth: true
-                    Layout.topMargin: 12
-                    Layout.bottomMargin: 12
-
-                    spacing: 8
-
-                    SmallTextType {
-                        Layout.fillWidth: true
-
-                        text: qsTr("Support tag")
-                        color: AmneziaStyle.color.textTertiary
-                        elide: Text.ElideRight
-                        wrapMode: Text.NoWrap
+                    IconImage {
+                        Layout.preferredWidth: 16
+                        Layout.preferredHeight: 16
+                        source: "qrc:/images/controls/globe-2.svg"
+                        sourceSize: Qt.size(16, 16)
+                        color: "#A1A1AA"
                     }
 
-                    BodyTextType {
-                        id: supportUuidText
-
-                        Layout.fillWidth: true
-
-                        text: SettingsController.getInstallationUuid()
-                        color: AmneziaStyle.color.textSecondary
-                        elide: Text.ElideRight
-                        wrapMode: Text.NoWrap
+                    Text {
+                        text: AmneziaStyle.isRightToLeft ? "English" : "فارسی"
+                        color: "#A1A1AA"
+                        font.family: AmneziaStyle.isRightToLeft ? "PT Root UI VF" : "Vazirmatn"
+                        font.pixelSize: 13
                     }
                 }
 
-                IconButtonType {
-                    id: supportUuid
-
-                    icon.source: "qrc:/images/controls/copy.svg"
-                    Accessible.name: qsTr("Support tag")
-
-                    onClicked: {
-                        GC.copyToClipBoard(supportUuidText.text)
-                        PageController.showNotificationMessage(qsTr("Copied"))
-                    }
-                }
+                onClicked: LanguageUiController.changeLanguage(LanguageUiController.currentLanguageIndex === AvailableLanguageEnum.Persian
+                                                               ? AvailableLanguageEnum.English
+                                                               : AvailableLanguageEnum.Persian)
             }
         }
     }

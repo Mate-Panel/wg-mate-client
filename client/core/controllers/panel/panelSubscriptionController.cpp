@@ -267,6 +267,24 @@ void PanelSubscriptionController::refreshAll()
     }
 }
 
+PanelAccount PanelSubscriptionController::savedAccount(const QString &serverId) const
+{
+    PanelAccount account;
+    for (const QJsonValue &value : m_appSettingsRepository->panelSubscriptions()) {
+        const QJsonObject record = value.toObject();
+        if (!record.value(QStringLiteral("servers")).toObject().toVariantMap().values().contains(QVariant(serverId))) {
+            continue;
+        }
+        account.token = record.value(QStringLiteral("token")).toString();
+        account.status = record.value(QStringLiteral("status")).toString();
+        account.usedBytes = static_cast<qint64>(record.value(QStringLiteral("usedBytes")).toDouble());
+        account.quotaBytes = static_cast<qint64>(record.value(QStringLiteral("quotaBytes")).toDouble(-1));
+        account.expiresAt = record.value(QStringLiteral("expiresAt")).toString();
+        break;
+    }
+    return account;
+}
+
 QJsonObject PanelSubscriptionController::findRecord(const QUrl &baseUrl, const QString &token) const
 {
     const QString base = baseUrl.toString(QUrl::StripTrailingSlash);
@@ -288,9 +306,11 @@ void PanelSubscriptionController::storeRecord(const QJsonObject &record)
             && existing.value(QStringLiteral("token")) == record.value(QStringLiteral("token"))) {
             records.replace(i, record);
             m_appSettingsRepository->setPanelSubscriptions(records);
+            emit savedAccountsChanged();
             return;
         }
     }
     records.append(record);
     m_appSettingsRepository->setPanelSubscriptions(records);
+    emit savedAccountsChanged();
 }

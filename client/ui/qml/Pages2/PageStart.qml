@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Controls
+import QtQuick.Controls.impl
 import QtQuick.Layouts
 
 import PageEnum 1.0
@@ -25,7 +26,7 @@ PageType {
         function onGoToPageHome() {
             if (PageController.isStartPageVisible()) {
                 root.isTabBarShown = false
-                tabBarStackView.goToTabBarPage(PageEnum.PageSetupWizardStart)
+                tabBarStackView.goToTabBarPage(PageEnum.PageSetupWizardConfigSource)
             } else {
                 root.isTabBarShown = true
                 tabBar.setCurrentIndex(0)
@@ -227,7 +228,7 @@ PageType {
             var pagePath
             if (PageController.isStartPageVisible()) {
                 root.isTabBarShown = false
-                pagePath = PageController.getPagePath(PageEnum.PageSetupWizardStart)
+                pagePath = PageController.getPagePath(PageEnum.PageSetupWizardConfigSource)
             } else {
                 root.isTabBarShown = true
                 pagePath = PageController.getPagePath(PageEnum.PageHome)
@@ -315,15 +316,45 @@ PageType {
         }
     }
 
-    IconButtonType {
+    Connections {
+        target: tabBarStackView.currentItem
+        ignoreUnknownSignals: true
+
+        function onServersTabRequested() {
+            tabBar.setCurrentIndex(1)
+            tabBarStackView.goToTabBarPage(PageEnum.PageServers)
+        }
+    }
+
+    Button {
+        id: menuButton
+
         anchors.top: parent.top
         anchors.left: parent.left
-        anchors.topMargin: PageController.safeAreaTopMargin + 8
-        anchors.leftMargin: 8
+        anchors.topMargin: PageController.safeAreaTopMargin + 12
+        anchors.leftMargin: 20
+        width: 44
+        height: 44
 
         visible: tabBar.visible && tabBar.currentIndex === 0
 
-        icon.source: "qrc:/images/controls/settings.svg"
+        background: Rectangle {
+            radius: 14
+            color: menuButton.down ? "#22222A" : "#18181D"
+        }
+
+        contentItem: Item {
+            IconImage {
+                anchors.centerIn: parent
+                width: 20
+                height: 20
+                source: "qrc:/images/controls/menu.svg"
+                sourceSize: Qt.size(20, 20)
+                mirror: AmneziaStyle.isRightToLeft
+                color: "#F4F4F5"
+            }
+        }
+
         Accessible.name: qsTr("Settings")
 
         onClicked: sideMenu.open()

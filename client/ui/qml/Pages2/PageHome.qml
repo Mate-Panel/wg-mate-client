@@ -1,87 +1,543 @@
 import QtQuick
 import QtQuick.Controls
+import QtQuick.Controls.impl
 import QtQuick.Layouts
+import QtQuick.Shapes
 
 import PageEnum 1.0
 import Style 1.0
 
 import "./"
 import "../Controls2"
-import "../Controls2/TextTypes"
 import "../Config"
 import "../Components"
 
 PageType {
     id: root
 
-    Item {
+    signal serversTabRequested()
+
+    readonly property bool inProgress: ConnectionController.isConnectionInProgress
+    readonly property bool connected: ConnectionController.isConnected && !inProgress
+    readonly property bool splitTunneling: IpSplitTunnelingController.isSplitTunnelingEnabled
+                                           || AppSplitTunnelingController.isSplitTunnelingEnabled
+                                           || ServersUiController.isDefaultServerDefaultContainerHasSplitTunneling
+    readonly property string protocolName: ServersUiController.defaultServerDefaultContainerName
+    readonly property string serverName: {
+        const name = ServersUiController.defaultServerName
+        const suffix = " · " + root.protocolName
+        return name.endsWith(suffix) ? name.slice(0, -suffix.length) : name
+    }
+    readonly property bool rightToLeft: AmneziaStyle.isRightToLeft
+
+    property double now: Date.now()
+    property var subscription: ({})
+
+    function localDigits(text) {
+        return root.rightToLeft ? text.replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]) : text
+    }
+
+    function clockText() {
+        const seconds = Math.max(0, Math.floor((root.now - ConnectionController.connectedAt) / 1000))
+        const parts = [Math.floor(seconds / 3600), Math.floor(seconds / 60) % 60, seconds % 60]
+        return localDigits(parts.map(part => String(part).padStart(2, "0")).join(":"))
+    }
+
+    function speedText(mbps) {
+        if (!root.connected) {
+            return "—"
+        }
+        const kilo = mbps < 1
+        return Number(kilo ? mbps * 1000 : mbps).toLocaleString(Qt.locale(root.rightToLeft ? "fa_IR" : "en_US"), "f", kilo ? 0 : 1)
+                + (kilo ? " Kbps" : " Mbps")
+    }
+
+    function loadSubscription() {
+        root.subscription = PanelLoginController.savedSubscription(ServersUiController.defaultServerId)
+    }
+
+    onRightToLeftChanged: loadSubscription()
+    Component.onCompleted: loadSubscription()
+
+    Connections {
+        target: PanelLoginController
+
+        function onSavedSubscriptionsChanged() {
+            root.loadSubscription()
+        }
+    }
+
+    Connections {
+        target: ServersUiController
+
+        function onDefaultServerIdChanged() {
+            root.loadSubscription()
+        }
+    }
+
+    Timer {
+        interval: 1000
+        repeat: true
+        running: root.connected
+        triggeredOnStart: true
+        onTriggered: root.now = Date.now()
+    }
+
+    Rectangle {
         anchors.fill: parent
+        color: "#0E0E11"
+    }
 
-        ColumnLayout {
-            anchors.fill: parent
-            anchors.topMargin: PageController.safeAreaTopMargin
-            anchors.bottomMargin: 12
+    Shape {
+        width: 560
+        height: 560
+        anchors.horizontalCenter: parent.horizontalCenter
+        y: column.y + connectArea.y + connectArea.height / 2 - 280
+        opacity: root.connected ? 1 : 0
 
-            spacing: 0
+        Behavior on opacity {
+            NumberAnimation { duration: 300 }
+        }
 
-            HomeInfoButton {
+        ShapePath {
+            strokeWidth: -1
+            fillGradient: RadialGradient {
+                centerX: 280
+                centerY: 280
+                centerRadius: 280
+                focalX: 280
+                focalY: 280
+                GradientStop { position: 0; color: "#3DFB923C" }
+                GradientStop { position: 1; color: "#00FB923C" }
+            }
+            PathAngleArc { centerX: 280; centerY: 280; radiusX: 280; radiusY: 280; startAngle: 0; sweepAngle: 360 }
+        }
+    }
+
+    ColumnLayout {
+        id: column
+
+        anchors.fill: parent
+        anchors.topMargin: PageController.safeAreaTopMargin + 8
+        anchors.leftMargin: 20
+        anchors.rightMargin: 20
+        anchors.bottomMargin: 16
+
+        spacing: 0
+
+        Item {
+            Layout.fillWidth: true
+            Layout.preferredHeight: 52
+
+            Row {
+                anchors.centerIn: parent
+                spacing: 2
+                LayoutMirroring.enabled: false
+
+                Image {
+                    anchors.verticalCenter: parent.verticalCenter
+                    width: 40
+                    height: 40
+                    source: "qrc:/images/matelinkMark.svg"
+                    sourceSize: Qt.size(40, 40)
+                }
+
+                Text {
+                    anchors.verticalCenter: parent.verticalCenter
+                    text: "Matelink"
+                    color: "#F4F4F5"
+                    font.family: AmneziaStyle.fontFamily
+                    font.pixelSize: 17
+                    font.weight: Font.ExtraBold
+                }
+            }
+
+            Button {
                 id: loggingButton
 
-                property bool isLoggingEnabled: SettingsController.isLoggingEnabled
+                anchors.right: parent.right
+                anchors.verticalCenter: parent.verticalCenter
+                width: 44
+                height: 44
 
-                Layout.alignment: Qt.AlignHCenter
+                visible: SettingsController.isLoggingEnabled
 
-                visible: isLoggingEnabled ? true : false
-                largeText: true
-                text: qsTr("Logging enabled")
-
-                onClicked: {
-                    PageController.goToPage(PageEnum.PageSettingsLogging)
+                background: Rectangle {
+                    radius: 14
+                    color: loggingButton.down ? "#22222A" : "#18181D"
                 }
+
+                contentItem: Item {
+                    IconImage {
+                        anchors.centerIn: parent
+                        width: 20
+                        height: 20
+                        source: "qrc:/images/controls/bug.svg"
+                        sourceSize: Qt.size(20, 20)
+                        color: "#FDBA74"
+                    }
+                }
+
+                Accessible.name: qsTr("Logging enabled")
+
+                onClicked: PageController.goToPage(PageEnum.PageSettingsLogging)
             }
+        }
 
-            Item {
-                id: connectButtonArea
+        RowLayout {
+            Layout.alignment: Qt.AlignHCenter
+            Layout.topMargin: 12
+            spacing: 10
 
-                Layout.fillWidth: true
-                Layout.fillHeight: true
-                Layout.minimumHeight: 140
-                Layout.topMargin: 16
-                Layout.bottomMargin: 28
+            Rectangle {
+                Layout.preferredWidth: 19
+                Layout.preferredHeight: 19
+                visible: root.connected
+                radius: 9.5
+                color: "#294ADE80"
 
-                ConnectButton {
-                    id: connectButton
-
+                Rectangle {
                     anchors.centerIn: parent
-                    width: Math.min(implicitWidth, parent.width, parent.height)
-                    height: width
+                    width: 9
+                    height: 9
+                    radius: 4.5
+                    color: "#4ADE80"
                 }
             }
 
-            HomeInfoButton {
-                id: splitTunnelingButton
+            Text {
+                text: root.connected ? qsTr("You are connected")
+                                     : root.inProgress ? ConnectionController.connectionStateText : qsTr("You are not connected")
+                color: "#F4F4F5"
+                font.family: AmneziaStyle.fontFamily
+                font.pixelSize: 22
+                font.weight: Font.ExtraBold
+            }
+        }
 
-                Layout.alignment: Qt.AlignHCenter
-                Layout.maximumWidth: parent.width - 32
+        Text {
+            Layout.alignment: Qt.AlignHCenter
+            Layout.topMargin: 4
+            Layout.preferredHeight: 26
+            verticalAlignment: Text.AlignVCenter
 
-                property bool isSplitTunnelingEnabled: IpSplitTunnelingController.isSplitTunnelingEnabled || AppSplitTunnelingController.isSplitTunnelingEnabled ||
-                                                       ServersUiController.isDefaultServerDefaultContainerHasSplitTunneling
+            text: root.connected ? root.clockText()
+                                 : !root.inProgress ? qsTr("Tap the button to connect")
+                                                    : ConnectionController.isCancellable ? qsTr("Tap again to cancel") : qsTr("Please wait a moment")
+            color: root.connected ? "#FDBA74" : "#A1A1AA"
+            font.family: AmneziaStyle.fontFamily
+            font.pixelSize: root.connected ? 16 : 14
+            font.weight: root.connected ? Font.DemiBold : Font.Normal
+        }
 
-                text: isSplitTunnelingEnabled ? qsTr("Split tunneling enabled") : qsTr("Split tunneling disabled")
+        Item {
+            id: connectArea
 
-                leftImageSource: "qrc:/images/controls/split-tunneling.svg"
-                rightImageSource: "qrc:/images/controls/chevron-down.svg"
+            Layout.fillWidth: true
+            Layout.fillHeight: true
+            Layout.minimumHeight: 120
+            Layout.topMargin: 12
+            Layout.bottomMargin: 12
 
-                onClicked: {
-                    homeSplitTunnelingDrawer.open()
-                }
+            ConnectButton {
+                anchors.centerIn: parent
+                width: Math.min(implicitWidth, parent.width, parent.height)
+                height: width
+            }
+        }
 
-                HomeSplitTunnelingDrawer {
-                    id: homeSplitTunnelingDrawer
+        RowLayout {
+            Layout.fillWidth: true
+            spacing: 0
 
-                    parent: root
+            Repeater {
+                model: [
+                    { icon: "qrc:/images/controls/traffic-down.svg", label: qsTr("Download") },
+                    { icon: "qrc:/images/controls/traffic-up.svg", label: qsTr("Upload") }
+                ]
+
+                Item {
+                    Layout.fillWidth: true
+                    Layout.preferredWidth: 1
+                    Layout.preferredHeight: 48
+
+                    Rectangle {
+                        anchors.left: parent.left
+                        anchors.verticalCenter: parent.verticalCenter
+                        width: 1
+                        height: 32
+                        visible: index === 1
+                        color: "#26262E"
+                    }
+
+                    RowLayout {
+                        anchors.centerIn: parent
+                        spacing: 10
+
+                        IconImage {
+                            Layout.preferredWidth: 20
+                            Layout.preferredHeight: 20
+                            source: modelData.icon
+                            sourceSize: Qt.size(20, 20)
+                            color: root.connected ? "#FB923C" : "#6B6B75"
+                        }
+
+                        ColumnLayout {
+                            Layout.preferredWidth: 84
+                            spacing: 0
+
+                            Text {
+                                Layout.fillWidth: true
+                                horizontalAlignment: Text.AlignLeft
+                                text: modelData.label
+                                color: "#A1A1AA"
+                                font.family: AmneziaStyle.fontFamily
+                                font.pixelSize: 12
+                            }
+
+                            Text {
+                                Layout.fillWidth: true
+                                horizontalAlignment: Text.AlignLeft
+                                text: root.speedText(index === 0 ? ConnectionController.downloadMbps : ConnectionController.uploadMbps)
+                                color: "#F4F4F5"
+                                font.family: AmneziaStyle.fontFamily
+                                font.pixelSize: 15
+                                font.weight: Font.Bold
+                            }
+                        }
+                    }
                 }
             }
         }
+
+        Rectangle {
+            Layout.fillWidth: true
+            Layout.topMargin: 16
+            Layout.preferredHeight: 117
+
+            radius: 20
+            color: "#16161B"
+            border.color: "#23232B"
+
+            AbstractButton {
+                id: serverRow
+
+                anchors.top: parent.top
+                anchors.left: parent.left
+                anchors.right: parent.right
+                height: 66
+
+                leftPadding: 16
+                rightPadding: 16
+                opacity: down ? 0.6 : 1
+                Accessible.name: qsTr("Change server")
+
+                contentItem: RowLayout {
+                    spacing: 12
+
+                    ProtocolBadge {
+                        Layout.preferredWidth: 40
+                        Layout.preferredHeight: 40
+                        protocol: root.protocolName
+                    }
+
+                    ColumnLayout {
+                        Layout.fillWidth: true
+                        spacing: 0
+
+                        Text {
+                            Layout.fillWidth: true
+                            horizontalAlignment: Text.AlignLeft
+                            elide: Text.ElideRight
+                            text: root.serverName
+                            color: "#F4F4F5"
+                            font.family: AmneziaStyle.fontFamily
+                            font.pixelSize: 15
+                            font.weight: Font.Bold
+                        }
+
+                        Text {
+                            Layout.fillWidth: true
+                            horizontalAlignment: Text.AlignLeft
+                            elide: Text.ElideRight
+                            text: root.protocolName
+                            color: "#A1A1AA"
+                            font.family: AmneziaStyle.fontFamily
+                            font.pixelSize: 12
+                        }
+                    }
+
+                    Text {
+                        text: qsTr("Change server")
+                        color: "#FDBA74"
+                        font.family: AmneziaStyle.fontFamily
+                        font.pixelSize: 13
+                        font.weight: Font.DemiBold
+                    }
+
+                    IconImage {
+                        Layout.preferredWidth: 18
+                        Layout.preferredHeight: 18
+                        source: "qrc:/images/controls/chevron-right.svg"
+                        sourceSize: Qt.size(18, 18)
+                        rotation: root.rightToLeft ? 180 : 0
+                        color: "#8B8B94"
+                    }
+                }
+
+                onClicked: root.serversTabRequested()
+            }
+
+            Rectangle {
+                anchors.top: serverRow.bottom
+                anchors.left: parent.left
+                anchors.right: parent.right
+                anchors.leftMargin: 16
+                anchors.rightMargin: 16
+                height: 1
+                color: "#23232B"
+            }
+
+            AbstractButton {
+                anchors.bottom: parent.bottom
+                anchors.left: parent.left
+                anchors.right: parent.right
+                height: 50
+
+                leftPadding: 16
+                rightPadding: 16
+                opacity: down ? 0.6 : 1
+                Accessible.name: qsTr("Split tunneling")
+
+                contentItem: RowLayout {
+                    spacing: 12
+
+                    Item {
+                        Layout.preferredWidth: 40
+                        Layout.preferredHeight: 20
+
+                        IconImage {
+                            anchors.centerIn: parent
+                            width: 20
+                            height: 20
+                            source: "qrc:/images/controls/split-tunneling.svg"
+                            sourceSize: Qt.size(20, 20)
+                            color: root.splitTunneling ? "#FB923C" : "#A1A1AA"
+                        }
+                    }
+
+                    Text {
+                        Layout.fillWidth: true
+                        horizontalAlignment: Text.AlignLeft
+                        elide: Text.ElideRight
+                        text: qsTr("Split tunneling")
+                        color: "#F4F4F5"
+                        font.family: AmneziaStyle.fontFamily
+                        font.pixelSize: 14
+                        font.weight: Font.Medium
+                    }
+
+                    Text {
+                        text: root.splitTunneling ? qsTr("On") : qsTr("Off")
+                        color: root.splitTunneling ? "#FDBA74" : "#A1A1AA"
+                        font.family: AmneziaStyle.fontFamily
+                        font.pixelSize: 13
+                    }
+
+                    IconImage {
+                        Layout.preferredWidth: 18
+                        Layout.preferredHeight: 18
+                        source: "qrc:/images/controls/chevron-right.svg"
+                        sourceSize: Qt.size(18, 18)
+                        rotation: root.rightToLeft ? 180 : 0
+                        color: "#8B8B94"
+                    }
+                }
+
+                onClicked: homeSplitTunnelingDrawer.open()
+            }
+        }
+
+        Rectangle {
+            Layout.fillWidth: true
+            Layout.topMargin: 12
+            Layout.preferredHeight: usageColumn.implicitHeight + 26
+
+            visible: root.subscription.usedText !== undefined
+
+            radius: 20
+            color: "#16161B"
+            border.color: "#23232B"
+
+            ColumnLayout {
+                id: usageColumn
+
+                anchors.left: parent.left
+                anchors.right: parent.right
+                anchors.verticalCenter: parent.verticalCenter
+                anchors.leftMargin: 16
+                anchors.rightMargin: 16
+                spacing: 10
+
+                RowLayout {
+                    Layout.fillWidth: true
+                    spacing: 5
+
+                    Text {
+                        text: root.subscription.usedText ?? ""
+                        color: "#F4F4F5"
+                        font.family: AmneziaStyle.fontFamily
+                        font.pixelSize: 14
+                        font.weight: Font.Bold
+                    }
+
+                    Text {
+                        Layout.fillWidth: true
+                        horizontalAlignment: Text.AlignLeft
+                        elide: Text.ElideRight
+                        text: root.subscription.quotaText ? qsTr("of %1").arg(root.subscription.quotaText) : qsTr("of unlimited")
+                        color: "#A1A1AA"
+                        font.family: AmneziaStyle.fontFamily
+                        font.pixelSize: 13
+                    }
+
+                    Text {
+                        readonly property bool expired: root.subscription.status === "expired"
+                        readonly property int daysLeft: root.subscription.daysLeft ?? -1
+
+                        text: expired ? qsTr("Expired")
+                                      : daysLeft < 0 ? qsTr("No expiry date") : root.localDigits(qsTr("%n day(s) left", "", daysLeft))
+                        color: expired ? "#F87171" : "#A1A1AA"
+                        font.family: AmneziaStyle.fontFamily
+                        font.pixelSize: 13
+                    }
+                }
+
+                Rectangle {
+                    readonly property int percent: root.subscription.usagePercent ?? -1
+
+                    Layout.fillWidth: true
+                    Layout.preferredHeight: 6
+                    visible: percent >= 0
+                    radius: 3
+                    color: "#26262E"
+
+                    Rectangle {
+                        anchors.left: parent.left
+                        anchors.top: parent.top
+                        anchors.bottom: parent.bottom
+                        width: parent.width * Math.max(parent.percent, 2) / 100
+                        radius: 3
+                        color: "#FB923C"
+                    }
+                }
+            }
+        }
+    }
+
+    HomeSplitTunnelingDrawer {
+        id: homeSplitTunnelingDrawer
+
+        parent: root
     }
 }

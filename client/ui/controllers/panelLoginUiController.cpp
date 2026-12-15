@@ -11,6 +11,28 @@ namespace
     {
         return QGuiApplication::layoutDirection() == Qt::RightToLeft ? QLocale(QLocale::Persian) : QLocale(QLocale::English);
     }
+
+    QString sizeText(qint64 bytes)
+    {
+        return bytes < 0 ? QString() : displayLocale().formattedDataSize(bytes, 1, QLocale::DataSizeTraditionalFormat);
+    }
+
+    int usagePercentOf(const PanelAccount &account)
+    {
+        if (account.quotaBytes <= 0) {
+            return -1;
+        }
+        return static_cast<int>(qBound(qint64(0), account.usedBytes * 100 / account.quotaBytes, qint64(100)));
+    }
+
+    int daysLeftOf(const PanelAccount &account)
+    {
+        const QDateTime expiresAt = QDateTime::fromString(account.expiresAt, Qt::ISODate);
+        if (!expiresAt.isValid()) {
+            return -1;
+        }
+        return static_cast<int>(qMax<qint64>(0, QDate::currentDate().daysTo(expiresAt.toLocalTime().date())));
+    }
 }
 
 PanelLoginUiController::PanelLoginUiController(PanelSubscriptionController *panelSubscriptionController, QObject *parent)
@@ -26,6 +48,8 @@ PanelLoginUiController::PanelLoginUiController(PanelSubscriptionController *pane
         setBusy(false);
         emit errorOccurred(message);
     });
+    connect(m_panelSubscriptionController, &PanelSubscriptionController::savedAccountsChanged, this,
+            &PanelLoginUiController::savedSubscriptionsChanged);
 }
 
 bool PanelLoginUiController::isBusy() const
@@ -53,15 +77,32 @@ QString PanelLoginUiController::username() const
     return m_account.username;
 }
 
-QString PanelLoginUiController::usageText() const
+QString PanelLoginUiController::status() const
 {
-    const QLocale locale = displayLocale();
-    const QString used = locale.formattedDataSize(m_account.usedBytes, 1, QLocale::DataSizeTraditionalFormat);
+    return m_account.status;
+}
+
+QString PanelLoginUiController::usedText() const
+{
+    return sizeText(m_account.usedBytes);
+}
+
+QString PanelLoginUiController::quotaText() const
+{
+    return sizeText(m_account.quotaBytes);
+}
+
+QString PanelLoginUiController::remainingText() const
+{
     if (m_account.quotaBytes < 0) {
-        return tr("%1 used · unlimited").arg(used);
+        return QString();
     }
-    const QString quota = locale.formattedDataSize(m_account.quotaBytes, 1, QLocale::DataSizeTraditionalFormat);
-    return tr("%1 of %2 used").arg(used, quota);
+    return sizeText(qMax<qint64>(0, m_account.quotaBytes - m_account.usedBytes));
+}
+
+int PanelLoginUiController::usagePercent() const
+{
+    return usagePercentOf(m_account);
 }
 
 QString PanelLoginUiController::expiryText() const
@@ -78,9 +119,20 @@ QString PanelLoginUiController::expiryText() const
     return locale.toString(date, QStringLiteral("d MMMM yyyy"), calendar);
 }
 
-int PanelLoginUiController::configCount() const
+int PanelLoginUiController::daysLeft() const
 {
-    return static_cast<int>(m_account.configs.size());
+    return daysLeftOf(m_account);
+}
+
+QVariantList PanelLoginUiController::connections() const
+{
+    QVariantList list;
+    for (const QJsonValue &value : m_account.configs) {
+        const QJsonObject config = value.toObject();
+        list.append(QVariantMap { { QStringLiteral("name"), config.value(QStringLiteral("remark")).toString() },
+                                  { QStringLiteral("protocol"), config.value(QStringLiteral("protocol")).toString() } });
+    }
+    return list;
 }
 
 bool PanelLoginUiController::isPanelLink(const QString &text) const
@@ -88,6 +140,19 @@ bool PanelLoginUiController::isPanelLink(const QString &text) const
     QUrl baseUrl;
     QString token;
     return PanelSubscriptionController::parseLink(text, baseUrl, token);
+}
+
+QVariantMap PanelLoginUiController::savedSubscription(const QString &serverId) const
+{
+    const PanelAccount account = m_panelSubscriptionController->savedAccount(serverId);
+    if (account.token.isEmpty()) {
+        return {};
+    }
+    return { { QStringLiteral("status"), account.status },
+             { QStringLiteral("usedText"), sizeText(account.usedBytes) },
+             { QStringLiteral("quotaText"), sizeText(account.quotaBytes) },
+             { QStringLiteral("usagePercent"), usagePercentOf(account) },
+             { QStringLiteral("daysLeft"), daysLeftOf(account) } };
 }
 
 void PanelLoginUiController::fetch(const QString &link)

@@ -50,7 +50,11 @@
         <file>controls/more-vertical.svg</file>
         <file>controls/news.svg</file>
         <file>controls/unread-dot.svg</file>
+        <file>controls/menu.svg</file>
         <file>controls/plus.svg</file>
+        <file>controls/power.svg</file>
+        <file>controls/traffic-down.svg</file>
+        <file>controls/traffic-up.svg</file>
         <file>controls/qr-code.svg</file>
         <file>controls/qr-scan-frame.svg</file>
         <file>controls/radio-button-inner-circle-pressed.png</file>
