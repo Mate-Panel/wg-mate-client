@@ -185,7 +185,7 @@ dependencies {
     implementation(libs.kotlinx.coroutines)
     implementation(libs.kotlinx.serialization.protobuf)
     implementation(libs.bundles.androidx.camera)
-    implementation(libs.google.mlkit)
+    implementation(libs.zxing.core)
     implementation(libs.androidx.datastore)
     implementation(libs.androidx.biometric)
 }

@@ -4,43 +4,61 @@ import android.Manifest
 import android.annotation.SuppressLint
 import android.content.pm.PackageManager
 import android.os.Bundle
+import android.util.Size
 import android.view.MotionEvent.ACTION_DOWN
 import android.view.MotionEvent.ACTION_UP
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.result.contract.ActivityResultContracts.RequestPermission
 import androidx.camera.core.CameraSelector
-import androidx.camera.core.ExperimentalGetImage
 import androidx.camera.core.FocusMeteringAction
 import androidx.camera.core.FocusMeteringAction.FLAG_AE
 import androidx.camera.core.FocusMeteringAction.FLAG_AF
 import androidx.camera.core.ImageAnalysis
+import androidx.camera.core.ImageProxy
 import androidx.camera.core.Preview
+import androidx.camera.core.resolutionselector.ResolutionSelector
+import androidx.camera.core.resolutionselector.ResolutionStrategy
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.core.content.ContextCompat
-import com.google.mlkit.vision.barcode.BarcodeScannerOptions.Builder
-import com.google.mlkit.vision.barcode.BarcodeScanning
-import com.google.mlkit.vision.barcode.ZoomSuggestionOptions
-import com.google.mlkit.vision.barcode.common.Barcode
-import com.google.mlkit.vision.common.InputImage
+import com.google.zxing.BarcodeFormat
+import com.google.zxing.BinaryBitmap
+import com.google.zxing.DecodeHintType
+import com.google.zxing.MultiFormatReader
+import com.google.zxing.PlanarYUVLuminanceSource
+import com.google.zxing.ReaderException
+import com.google.zxing.common.HybridBinarizer
+import java.util.concurrent.Executors
 import org.amnezia.vpn.databinding.CameraPreviewBinding
 import org.amnezia.vpn.qt.QtAndroidController
-import org.amnezia.vpn.util.Log
-
-private const val TAG = "CameraActivity"
 
 class CameraActivity : ComponentActivity() {
 
     private lateinit var viewBinding: CameraPreviewBinding
     private lateinit var cameraProvider: ProcessCameraProvider
+    private val analysisExecutor = Executors.newSingleThreadExecutor()
+    private var isDenoisedFrame = false
+    private val qrReader = MultiFormatReader().apply {
+        setHints(
+            mapOf(
+                DecodeHintType.POSSIBLE_FORMATS to listOf(BarcodeFormat.QR_CODE),
+                DecodeHintType.TRY_HARDER to true,
+                DecodeHintType.ALSO_INVERTED to true
+            )
+        )
+    }
 
-    @ExperimentalGetImage
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         viewBinding = CameraPreviewBinding.inflate(layoutInflater)
         setContentView(viewBinding.root)
 
         checkPermissions(onSuccess = ::startCamera, onFail = ::finish)
+    }
+
+    override fun onDestroy() {
+        analysisExecutor.shutdown()
+        super.onDestroy()
     }
 
     private fun checkPermissions(onSuccess: () -> Unit, onFail: () -> Unit) {
@@ -61,7 +79,6 @@ class CameraActivity : ComponentActivity() {
         }
     }
 
-    @ExperimentalGetImage
     private fun startCamera() {
         val cameraProviderFuture = ProcessCameraProvider.getInstance(this)
 
@@ -86,7 +103,7 @@ class CameraActivity : ComponentActivity() {
                 ACTION_DOWN -> true
                 ACTION_UP -> {
                     val point = viewFinder
-                        .meteringPointFactory.createPoint(motionEvent.x, motionEvent.x)
+                        .meteringPointFactory.createPoint(motionEvent.x, motionEvent.y)
 
                     val action = FocusMeteringAction
                         .Builder(point, FLAG_AF or FLAG_AE).build()
@@ -100,52 +117,64 @@ class CameraActivity : ComponentActivity() {
         }
     }
 
-    @ExperimentalGetImage
     private fun bindImageAnalysis() {
-        val imageAnalysis = ImageAnalysis.Builder().build()
+        val imageAnalysis = ImageAnalysis.Builder()
+            .setResolutionSelector(
+                ResolutionSelector.Builder()
+                    .setResolutionStrategy(
+                        ResolutionStrategy(
+                            Size(1280, 720),
+                            ResolutionStrategy.FALLBACK_RULE_CLOSEST_HIGHER_THEN_LOWER
+                        )
+                    )
+                    .build()
+            )
+            .build()
 
-        val camera = cameraProvider.bindToLifecycle(this, CameraSelector.DEFAULT_BACK_CAMERA, imageAnalysis)
+        cameraProvider.bindToLifecycle(this, CameraSelector.DEFAULT_BACK_CAMERA, imageAnalysis)
 
-        val barcodeScanner = BarcodeScanning.getClient(
-            Builder()
-                .setBarcodeFormats(Barcode.FORMAT_QR_CODE)
-                .setZoomSuggestionOptions(
-                    ZoomSuggestionOptions.Builder { zoomLevel ->
-                        camera.cameraControl.setZoomRatio(zoomLevel)
-                        true
-                    }.apply {
-                        camera.cameraInfo.zoomState.value?.maxZoomRatio?.let { maxZoomRation ->
-                            setMaxSupportedZoomRatio(maxZoomRation)
-                        }
-                    }.build()
-                ).build()
-        )
+        val checkedCodes = hashSetOf<String>()
 
-        // optimization
-        val checkedBarcodes = hashSetOf<String>()
-
-        imageAnalysis.setAnalyzer(ContextCompat.getMainExecutor(this)) { imageProxy ->
-            imageProxy.image?.let { InputImage.fromMediaImage(it, imageProxy.imageInfo.rotationDegrees) }
-                ?.let { image ->
-                    barcodeScanner.process(image).addOnSuccessListener { barcodes ->
-                        barcodes.firstOrNull()?.let { barcode ->
-                            barcode.displayValue?.let { code ->
-                                if (code.isNotEmpty() && code !in checkedBarcodes) {
-                                    if (QtAndroidController.decodeQrCode(code)) {
-                                        barcodeScanner.close()
-                                        stopCamera()
-                                    }
-                                    checkedBarcodes.add(code)
-                                }
-                            }
-                        }
-                    }.addOnFailureListener {
-                        Log.e(TAG, "Processing QR code image failed: ${it.message}")
-                    }.addOnCompleteListener {
-                        imageProxy.close()
-                    }
+        imageAnalysis.setAnalyzer(analysisExecutor) { imageProxy ->
+            val code = imageProxy.use(::readQrCode)
+            if (!code.isNullOrEmpty() && checkedCodes.add(code)) {
+                mainExecutor.execute {
+                    if (!isDestroyed && QtAndroidController.decodeQrCode(code)) stopCamera()
                 }
+            }
         }
+    }
+
+    private fun readQrCode(image: ImageProxy): String? {
+        val plane = image.planes[0]
+        val luminance = ByteArray(plane.buffer.remaining()).also { plane.buffer.get(it) }
+        isDenoisedFrame = !isDenoisedFrame
+        val source = if (isDenoisedFrame) {
+            halvedSource(luminance, plane.rowStride, image.width / 2, image.height / 2)
+        } else {
+            PlanarYUVLuminanceSource(
+                luminance, plane.rowStride, image.height, 0, 0, image.width, image.height, false
+            )
+        }
+        return try {
+            qrReader.decodeWithState(BinaryBitmap(HybridBinarizer(source))).text
+        } catch (_: ReaderException) {
+            null
+        } finally {
+            qrReader.reset()
+        }
+    }
+
+    private fun halvedSource(luminance: ByteArray, rowStride: Int, width: Int, height: Int): PlanarYUVLuminanceSource {
+        fun brightness(index: Int) = luminance[index].toInt() and 0xFF
+
+        val averaged = ByteArray(width * height) { index ->
+            val offset = index / width * 2 * rowStride + index % width * 2
+            val sum = brightness(offset) + brightness(offset + 1) +
+                brightness(offset + rowStride) + brightness(offset + rowStride + 1)
+            (sum / 4).toByte()
+        }
+        return PlanarYUVLuminanceSource(averaged, width, height, 0, 0, width, height, false)
     }
 
     private fun stopCamera() {

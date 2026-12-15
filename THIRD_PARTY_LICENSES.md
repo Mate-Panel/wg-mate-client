@@ -46,6 +46,14 @@ Each component is distributed under its own license as linked below.
 
 ---
 
+## ZXing
+
+- Source: https://github.com/zxing/zxing
+- License: Apache License 2.0
+- License Text: https://github.com/zxing/zxing/blob/master/LICENSE
+
+---
+
 ## Qt Gamepad
 
 - Source: https://github.com/qt/qtgamepad

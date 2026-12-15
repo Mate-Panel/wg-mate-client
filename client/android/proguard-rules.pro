@@ -4,3 +4,5 @@
 -keep class org.amnezia.** { *; }
 -keep class net.openvpn.** { *; }
 -dontwarn org.qtproject.**
+-dontwarn com.google.errorprone.annotations.**
+-dontwarn javax.annotation.**
