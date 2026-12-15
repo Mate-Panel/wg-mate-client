@@ -4,9 +4,7 @@ import android.content.Context
 import android.net.ConnectivityManager
 import android.net.ConnectivityManager.NetworkCallback
 import android.net.Network
-import android.net.NetworkCapabilities
 import android.net.NetworkCapabilities.NET_CAPABILITY_INTERNET
-import android.net.NetworkCapabilities.NET_CAPABILITY_VALIDATED
 import android.net.NetworkRequest
 import android.os.Build
 import android.os.Handler
@@ -16,13 +14,15 @@ import kotlinx.coroutines.delay
 import org.amnezia.vpn.util.Log
 
 private const val TAG = "NetworkState"
+private const val LOST_DELAY_MSECS = 3000L
 
 class NetworkState(
     private val context: Context,
     private val onNetworkChange: () -> Unit
 ) {
     private var currentNetwork: Network? = null
-    private var validated: Boolean = false
+    private var isLost: Boolean = false
+    private val reportLost = Runnable { onNetworkChange() }
     private var isListenerBound = false
 
     private val handler: Handler by lazy(NONE) {
@@ -43,27 +43,11 @@ class NetworkState(
         object : NetworkCallback() {
             override fun onAvailable(network: Network) {
                 Log.v(TAG, "onAvailable: $network")
-            }
-
-            override fun onCapabilitiesChanged(network: Network, networkCapabilities: NetworkCapabilities) {
-                Log.v(TAG, "onCapabilitiesChanged: $network, $networkCapabilities")
-                checkNetworkState(network, networkCapabilities)
-            }
-
-            private fun checkNetworkState(network: Network, networkCapabilities: NetworkCapabilities) {
-                if (currentNetwork == null) {
-                    currentNetwork = network
-                    validated = networkCapabilities.hasCapability(NET_CAPABILITY_VALIDATED)
-                } else {
-                    if (currentNetwork != network) {
-                        currentNetwork = network
-                        validated = false
-                    }
-                    if (!validated) {
-                        validated = networkCapabilities.hasCapability(NET_CAPABILITY_VALIDATED)
-                        if (validated) onNetworkChange()
-                    }
-                }
+                handler.removeCallbacks(reportLost)
+                val changed = currentNetwork != null && (isLost || currentNetwork != network)
+                currentNetwork = network
+                isLost = false
+                if (changed) onNetworkChange()
             }
 
             override fun onBlockedStatusChanged(network: Network, blocked: Boolean) {
@@ -72,6 +56,9 @@ class NetworkState(
 
             override fun onLost(network: Network) {
                 Log.v(TAG, "onLost: $network")
+                if (network != currentNetwork) return
+                isLost = true
+                handler.postDelayed(reportLost, LOST_DELAY_MSECS)
             }
         }
     }
@@ -111,7 +98,8 @@ class NetworkState(
         Log.d(TAG, "Unbind network listener")
         connectivityManager.unregisterNetworkCallback(networkCallback)
         isListenerBound = false
+        handler.removeCallbacks(reportLost)
         currentNetwork = null
-        validated = false
+        isLost = false
     }
 }

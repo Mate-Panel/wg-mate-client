@@ -47,7 +47,7 @@ private:
     void testNext();
     void connectTo(const QString &serverId);
     void measure();
-    void finishServer(int latencyMsecs);
+    void finishServer(int latencyMsecs, int score = 0);
     void finish();
     void onConnected();
     void onTimeout();
@@ -62,6 +62,7 @@ private:
     QElapsedTimer m_elapsed;
     QStringList m_serverIds;
     QHash<QString, int> m_latencies;
+    QHash<QString, int> m_scores;
     QString m_originalServerId;
     QString m_targetId;
     Phase m_phase = Phase::Idle;

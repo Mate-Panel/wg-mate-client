@@ -33,6 +33,8 @@ open class Wireguard : Protocol() {
     private lateinit var scope: CoroutineScope
     private var statusJob: Job? = null
 
+    override val detectsDeadPeer: Boolean = false
+
     override val statistics: Statistics
         get() {
             if (tunnelHandle == -1) return Statistics.EMPTY_STATISTICS

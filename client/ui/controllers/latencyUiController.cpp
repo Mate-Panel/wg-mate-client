@@ -6,6 +6,11 @@
 
 using namespace amnezia;
 
+namespace
+{
+    constexpr int measureAttempts = 2;
+}
+
 LatencyUiController::LatencyUiController(ConnectionUiController *connectionController, SecureAppSettingsRepository *appSettingsRepository,
                                          QObject *parent)
     : QObject(parent), m_connectionController(connectionController), m_appSettingsRepository(appSettingsRepository)
@@ -42,7 +47,7 @@ void LatencyUiController::measure()
         return;
     }
     update(m_latency, true);
-    m_probe.measure([this](int latencyMsecs) { update(latencyMsecs, false); });
+    m_probe.measure(measureAttempts, [this](const ConnectionQuality &quality) { update(quality.latencyMsecs, false); });
 }
 
 void LatencyUiController::reset()

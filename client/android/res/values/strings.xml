@@ -12,6 +12,7 @@
     <string name="yes">Yes</string>
     <string name="no">No</string>
 
+    <string name="serverNotResponding">The server did not respond. Try another server or connection method.</string>
     <string name="vpnGranted">VPN permission granted</string>
     <string name="vpnSetupFailed">VPN setup error</string>
     <string name="vpnSetupFailedMessage">To connect to Matelink, please do the following:\n\n- Allow the app to set up a VPN connection\n- Disable Always-on VPN for any other VPN app in the VPN system settings</string>

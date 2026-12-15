@@ -18,6 +18,7 @@ import android.os.Message
 import android.os.Messenger
 import android.os.PowerManager
 import android.os.Process
+import android.os.SystemClock
 import androidx.annotation.MainThread
 import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
@@ -35,12 +36,14 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
 import org.amnezia.vpn.protocol.BadConfigException
 import org.amnezia.vpn.protocol.ProtocolState.CONNECTED
@@ -49,6 +52,7 @@ import org.amnezia.vpn.protocol.ProtocolState.DISCONNECTED
 import org.amnezia.vpn.protocol.ProtocolState.DISCONNECTING
 import org.amnezia.vpn.protocol.ProtocolState.RECONNECTING
 import org.amnezia.vpn.protocol.ProtocolState.UNKNOWN
+import org.amnezia.vpn.protocol.StallDetector
 import org.amnezia.vpn.protocol.Statistics
 import org.amnezia.vpn.protocol.VpnException
 import org.amnezia.vpn.protocol.VpnStartException
@@ -82,6 +86,10 @@ private const val PREFS_SERVER_INDEX = "LAST_SERVER_INDEX"
 private const val STATISTICS_SENDING_TIMEOUT = 1000L
 private const val TRAFFIC_STATS_UPDATE_TIMEOUT = 3000L
 private const val DISCONNECT_TIMEOUT = 5000L
+private const val CONNECT_TIMEOUT = 30_000L
+private const val STALL_CHECK_INTERVAL = 3000L
+private const val RECONNECT_RETRY_MIN_DELAY = 15_000L
+private const val RECONNECT_RETRY_MAX_DELAY = 120_000L
 private const val STOP_SERVICE_TIMEOUT = 5000L
 
 @SuppressLint("Registered")
@@ -235,12 +243,11 @@ open class AmneziaVpnService : VpnService() {
         trafficStats = TrafficStats()
         registerBroadcastReceivers()
         launchLanSharing()
+        launchConnectionGuard()
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        val isAlwaysOn = intent != null && intent.action == SERVICE_INTERFACE
-
-        if (isAlwaysOn) {
+        if (intent?.action == SERVICE_INTERFACE) {
             Log.d(TAG, "Start service via Always-on")
             val serviceClass = savedServiceClass()
             if (serviceClass != null && serviceClass != javaClass) {
@@ -384,6 +391,46 @@ open class AmneziaVpnService : VpnService() {
         unregisterScreenStateBroadcastReceivers()
         controlReceiver = null
         notificationStateReceiver = null
+    }
+
+    private fun launchConnectionGuard() {
+        mainScope.launch {
+            protocolState.collectLatest { state ->
+                when (state) {
+                    CONNECTING -> if (!isAlwaysOn) {
+                        delay(CONNECT_TIMEOUT)
+                        Log.w(TAG, "Server is not responding")
+                        clientMessengers.send { ServiceEvent.SERVER_NOT_RESPONDING.packToMessage() }
+                        disconnect()
+                    }
+
+                    CONNECTED -> if (vpnProto?.protocol?.detectsDeadPeer == false) {
+                        awaitStall()
+                        Log.w(TAG, "Connection is stalled")
+                        reconnect()
+                    }
+
+                    RECONNECTING -> if (vpnProto?.protocol?.detectsDeadPeer == false) {
+                        var retryDelay = RECONNECT_RETRY_MIN_DELAY
+                        while (true) {
+                            delay(retryDelay)
+                            restartProtocol()
+                            retryDelay = minOf(retryDelay * 2, RECONNECT_RETRY_MAX_DELAY)
+                        }
+                    }
+
+                    else -> {}
+                }
+            }
+        }
+    }
+
+    private suspend fun awaitStall() {
+        val detector = StallDetector()
+        do {
+            delay(STALL_CHECK_INTERVAL)
+            val statistics = withContext(Dispatchers.IO) { vpnProto?.protocol?.statistics } ?: return
+        } while (!detector.isStalled(statistics, SystemClock.uptimeMillis()))
     }
 
     private fun launchLanSharing() {
@@ -632,13 +679,18 @@ open class AmneziaVpnService : VpnService() {
 
     @MainThread
     private fun reconnect() {
-        if (!isConnected) return
+        if (!isConnected && protocolState.value != RECONNECTING) return
 
         Log.d(TAG, "Reconnect VPN")
 
         protocolState.value = RECONNECTING
+        restartProtocol()
+    }
 
+    private fun restartProtocol() {
+        val previousJob = connectionJob
         connectionJob = connectionScope.launch {
+            previousJob?.join()
             vpnProto?.protocol?.reconnectVpn(Builder(), ::protect)
         }
     }

@@ -12,6 +12,9 @@ namespace
     constexpr int connectTimeoutMsecs = 10000;
     constexpr int settleMsecs = 300;
     constexpr int maxPermissionWaits = 6;
+    constexpr int measureAttempts = 6;
+    constexpr int jitterWeight = 2;
+    constexpr int lossPenaltyMsecs = 300;
 }
 
 SmartConnectUiController::SmartConnectUiController(ConnectionUiController *connectionController, ServersUiController *serversController,
@@ -69,6 +72,7 @@ void SmartConnectUiController::start()
     m_wasConnected = m_connectionController->isConnected();
     m_serverIds.move(m_serverIds.indexOf(m_originalServerId), 0);
     m_latencies.clear();
+    m_scores.clear();
     m_permissionWaits = 0;
     m_index = -1;
     ++m_runId;
@@ -149,7 +153,8 @@ void SmartConnectUiController::onConnected()
     if (m_phase == Phase::Connecting) {
         m_timeout.stop();
         if (!LatencyUiController::probeUsesTunnel(m_appSettingsRepository)) {
-            finishServer(static_cast<int>(m_elapsed.elapsed()));
+            const int elapsedMsecs = static_cast<int>(m_elapsed.elapsed());
+            finishServer(elapsedMsecs, elapsedMsecs);
             return;
         }
         setPhase(Phase::Measuring);
@@ -171,20 +176,22 @@ void SmartConnectUiController::measure()
 {
     const int runId = m_runId;
     m_probe.abort();
-    m_probe.measure([this, runId](int latencyMsecs) {
+    m_probe.measure(measureAttempts, [this, runId](const ConnectionQuality &quality) {
         if (runId == m_runId && m_phase == Phase::Measuring) {
-            finishServer(latencyMsecs);
+            finishServer(quality.latencyMsecs,
+                         quality.latencyMsecs + jitterWeight * quality.jitterMsecs + lossPenaltyMsecs * quality.losses);
         }
     });
 }
 
-void SmartConnectUiController::finishServer(int latencyMsecs)
+void SmartConnectUiController::finishServer(int latencyMsecs, int score)
 {
     m_timeout.stop();
     if (latencyMsecs < 0) {
         m_latencies.remove(m_targetId);
     } else {
         m_latencies.insert(m_targetId, latencyMsecs);
+        m_scores.insert(m_targetId, score);
     }
     setPhase(Phase::Measuring);
 
@@ -200,7 +207,7 @@ void SmartConnectUiController::finish()
 {
     QString bestId;
     for (const QString &serverId : m_serverIds) {
-        if (m_latencies.contains(serverId) && (bestId.isEmpty() || m_latencies.value(serverId) < m_latencies.value(bestId))) {
+        if (m_latencies.contains(serverId) && (bestId.isEmpty() || m_scores.value(serverId) < m_scores.value(bestId))) {
             bestId = serverId;
         }
     }

@@ -1,23 +1,27 @@
 #include "latencyProbe.h"
 
+#include <algorithm>
+
 #include <QElapsedTimer>
 #include <QNetworkReply>
 #include <QNetworkRequest>
 
 namespace
 {
-    constexpr int timeoutMsecs = 4000;
-    constexpr int attempts = 3;
+    constexpr int warmUpTimeoutMsecs = 4000;
+    constexpr int requestTimeoutMsecs = 2000;
 }
 
 LatencyProbe::LatencyProbe(QObject *parent) : QObject(parent)
 {
 }
 
-void LatencyProbe::measure(const std::function<void(int)> &onDone)
+void LatencyProbe::measure(int attempts, const std::function<void(const ConnectionQuality &)> &onDone)
 {
     ++m_runId;
-    request(0, -1, onDone);
+    m_samples.clear();
+    m_losses = 0;
+    warmUp(attempts, onDone);
 }
 
 void LatencyProbe::abort()
@@ -26,7 +30,44 @@ void LatencyProbe::abort()
     m_network.clearConnectionCache();
 }
 
-void LatencyProbe::request(int attempt, int bestMsecs, const std::function<void(int)> &onDone)
+void LatencyProbe::warmUp(int attempts, const std::function<void(const ConnectionQuality &)> &onDone)
+{
+    send(warmUpTimeoutMsecs, [this, attempts, onDone](int elapsedMsecs) {
+        if (elapsedMsecs < 0) {
+            onDone({});
+        } else {
+            request(attempts, onDone);
+        }
+    });
+}
+
+void LatencyProbe::request(int attemptsLeft, const std::function<void(const ConnectionQuality &)> &onDone)
+{
+    send(requestTimeoutMsecs, [this, attemptsLeft, onDone](int elapsedMsecs) {
+        if (elapsedMsecs < 0) {
+            ++m_losses;
+        } else {
+            m_samples.append(elapsedMsecs);
+        }
+        if (attemptsLeft > 1) {
+            request(attemptsLeft - 1, onDone);
+            return;
+        }
+
+        ConnectionQuality quality;
+        quality.losses = m_losses;
+        if (!m_samples.isEmpty()) {
+            quality.latencyMsecs = *std::min_element(m_samples.cbegin(), m_samples.cend());
+            for (const int sample : std::as_const(m_samples)) {
+                quality.jitterMsecs += sample - quality.latencyMsecs;
+            }
+            quality.jitterMsecs /= m_samples.size();
+        }
+        onDone(quality);
+    });
+}
+
+void LatencyProbe::send(int timeoutMsecs, const std::function<void(int)> &onReply)
 {
     QNetworkRequest networkRequest(QUrl(QStringLiteral("https://cp.cloudflare.com/generate_204")));
     networkRequest.setTransferTimeout(timeoutMsecs);
@@ -36,21 +77,10 @@ void LatencyProbe::request(int attempt, int bestMsecs, const std::function<void(
     timer.start();
     const int runId = m_runId;
     QNetworkReply *reply = m_network.get(networkRequest);
-    connect(reply, &QNetworkReply::finished, this, [this, reply, timer, attempt, bestMsecs, onDone, runId]() {
+    connect(reply, &QNetworkReply::finished, this, [this, reply, timer, onReply, runId]() {
         reply->deleteLater();
-        if (runId != m_runId) {
-            return;
-        }
-        if (reply->error() != QNetworkReply::NoError) {
-            onDone(-1);
-            return;
-        }
-        const int elapsed = static_cast<int>(timer.elapsed());
-        const int best = attempt == 0 ? -1 : bestMsecs < 0 ? elapsed : qMin(bestMsecs, elapsed);
-        if (attempt + 1 < attempts) {
-            request(attempt + 1, best, onDone);
-        } else {
-            onDone(best);
+        if (runId == m_runId) {
+            onReply(reply->error() == QNetworkReply::NoError ? static_cast<int>(timer.elapsed()) : -1);
         }
     });
 }

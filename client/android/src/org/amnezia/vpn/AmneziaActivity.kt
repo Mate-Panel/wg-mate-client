@@ -139,6 +139,12 @@ class AmneziaActivity : QtActivity() {
                         // todo: add error reporting to Qt
                         QtAndroidController.onServiceError()
                     }
+
+                    ServiceEvent.SERVER_NOT_RESPONDING -> {
+                        Toast.makeText(
+                            this@AmneziaActivity, localized().getText(R.string.serverNotResponding), Toast.LENGTH_LONG
+                        ).show()
+                    }
                 }
             }
         }
