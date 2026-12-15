@@ -31,6 +31,10 @@
 #include <QFile>
 #include <QDir>
 
+#if defined Q_OS_MACX
+#include "platforms/macos/macosutils.h"
+#endif
+
 #if defined (Q_OS_WIN)
 #define REG_KEY "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Run"
 
@@ -61,40 +65,15 @@ QString Autostart::appPath() {
 #elif defined Q_OS_MACX
 
 bool Autostart::isAutostart() {
-    QProcess process;
-    process.start("osascript", {
-        "-e tell application \"System Events\" to get the path of every login item"
-    });
-    process.waitForFinished(3000);
-    const auto output = QString::fromLocal8Bit(process.readAllStandardOutput());
-    return output.contains(appPath());
+    return MacOSUtils::isLoginItemEnabled();
 }
 
 void Autostart::setAutostart(bool autostart) {
-    // Remove any existing login entry for this app first, in case there was one
-    // from a previous installation, that may be under a different launch path.
-    {
-        QProcess::execute("osascript", {
-            "-e tell application \"System Events\" to delete every login item whose name is \"" + appName() + "\""
-        });
-    }
-
-    // Now install the login item, if needed.
-    if ( autostart )
-    {
-        QProcess::execute("osascript", {
-            "-e tell application \"System Events\" to make login item at end with properties {path:\"" + appPath() + "\", hidden:true, name: \"" + appName() + "\"}"
-        });
-    }
+    MacOSUtils::enableLoginItem(autostart);
 }
 
 QString Autostart::appPath() {
-    QDir appDir = QDir(QCoreApplication::applicationDirPath());
-    appDir.cdUp();
-    appDir.cdUp();
-    QString absolutePath = appDir.absolutePath();
-
-    return absolutePath;
+    return QCoreApplication::applicationFilePath();
 }
 
 #elif defined (Q_OS_LINUX)

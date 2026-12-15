@@ -15,6 +15,7 @@ class MacOSUtils final {
   static QString computerName();
 
   static void enableLoginItem(bool startAtBoot);
+  static bool isLoginItemEnabled();
 
   static void setDockClickHandler();
   static void setStatusBarTextColor();

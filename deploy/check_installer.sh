@@ -27,8 +27,11 @@ du -sh "$app"
 
 sleep 5
 pgrep -x Matelink-service
+sleep 10
+pgrep -x Matelink
+test "$(ps -o user= -p "$(pgrep -x Matelink)")" = "$USER"
 open -a "$app"
-sleep 20
+sleep 10
 pgrep -x Matelink
 screencapture -x check/start.png
 open 'matelink://add?url=https%3A%2F%2Fpanel.example.com%2Fsub%2Fabcdefgh12345678'
@@ -36,9 +39,10 @@ sleep 5
 pgrep -x Matelink
 screencapture -x check/link.png
 save_logs
+trap - EXIT
 
 sudo bash data/macos/post_uninstall.sh
 sleep 3
-if pgrep -x Matelink-service; then exit 1; fi
+if pgrep -x "Matelink|Matelink-service"; then exit 1; fi
 test ! -e "$app"
 test ! -e /Library/LaunchDaemons/Matelink.plist

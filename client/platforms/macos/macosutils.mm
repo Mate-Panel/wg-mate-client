@@ -70,6 +70,13 @@ void MacOSUtils::enableLoginItem(bool startAtBoot) {
   }
 }
 
+bool MacOSUtils::isLoginItemEnabled() {
+  if (@available(macOS 13, *)) {
+    return [[SMAppService mainAppService] status] == SMAppServiceStatusEnabled;
+  }
+  return false;
+}
+
 namespace {
 
 bool dockClickHandler(id self, SEL cmd, ...) {
