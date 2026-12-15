@@ -29,7 +29,10 @@ automatically.
 - **Countries:** see the ping of each country and switch between them
 - **Your account:** live speed, data usage and expiry date
 - **Split tunneling:** by site on every system, by app on Android and Windows
-- **Kill switch:** on Windows and macOS
+- **Kill switch:** built in on Windows and macOS, with a guide to the system setting on
+  Android
+- **Hotspot sharing:** let a laptop or TV use the VPN of your Android phone
+- **Updates:** download and install new versions inside the Android app
 - **Custom DNS**
 - **Languages:** Persian and English
 
