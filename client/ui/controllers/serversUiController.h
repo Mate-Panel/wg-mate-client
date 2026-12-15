@@ -69,6 +69,7 @@ public slots:
 
     QString serverName(const QString &serverId) const;
     QString serverTitle(const QString &serverId) const;
+    QString serverFlag(const QString &serverId) const;
     QString serverProtocolName(const QString &serverId) const;
     QString serverHostName(const QString &serverId) const;
     int serverDefaultContainer(const QString &serverId) const;

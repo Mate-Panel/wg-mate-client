@@ -55,7 +55,7 @@ public:
     QJsonArray getAppList();
     QPixmap getAppIcon(const QString &package, QSize *size, const QSize &requestedSize);
     bool isNotificationPermissionGranted();
-    void requestNotificationPermission();
+    void setNotificationEnabled(bool enabled);
     bool requestAuthentication();
     void sendTouch(float x, float y);
 

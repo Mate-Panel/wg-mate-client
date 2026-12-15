@@ -266,10 +266,6 @@
         <translation>اعلان وضعیت اتصال</translation>
     </message>
     <message>
-        <source>Allow screenshots</source>
-        <translation>اجازه‌ی اسکرین‌شات</translation>
-    </message>
-    <message>
         <source>Auto start</source>
         <translation>شروع خودکار</translation>
     </message>

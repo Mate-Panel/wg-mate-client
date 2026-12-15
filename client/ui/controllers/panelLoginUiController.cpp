@@ -6,6 +6,8 @@
 #include <QLocale>
 #include <QSet>
 
+#include "core/utils/flagEmoji.h"
+
 namespace
 {
     QLocale displayLocale()
@@ -143,7 +145,7 @@ QVariantList PanelLoginUiController::connections() const
     QVariantList list;
     for (const QJsonValue &value : m_account.configs) {
         const QJsonObject config = value.toObject();
-        list.append(QVariantMap { { QStringLiteral("name"), config.value(QStringLiteral("remark")).toString() },
+        list.append(QVariantMap { { QStringLiteral("name"), flagEmoji::withoutFlags(config.value(QStringLiteral("remark")).toString()) },
                                   { QStringLiteral("protocol"), config.value(QStringLiteral("protocol")).toString() } });
     }
     return list;

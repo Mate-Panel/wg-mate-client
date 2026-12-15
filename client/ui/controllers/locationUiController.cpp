@@ -5,6 +5,7 @@
 #include <QLocale>
 
 #include "core/controllers/serversController.h"
+#include "core/utils/flagEmoji.h"
 
 namespace
 {
@@ -83,13 +84,19 @@ QVariantMap LocationUiController::current() const
     return describe(effectiveId, m_state.value(QStringLiteral("effectiveName")).toString(), QString());
 }
 
-QVariantMap LocationUiController::describe(const QString &id, const QString &name, const QString &code) const
+QVariantMap LocationUiController::describe(const QString &id, const QString &name, const QString &locationCode) const
 {
+    const QString code = locationCode.isEmpty() ? flagEmoji::countryCode(name) : locationCode.toUpper();
     const QString country = countryName(code);
+    const QString remark = flagEmoji::withoutFlags(name);
+    const QString englishCountry = QLocale::territoryToString(QLocale::codeToTerritory(code));
+    const bool onlyCountry = !country.isEmpty()
+            && (remark.isEmpty() || remark == country || remark.compare(englishCountry, Qt::CaseInsensitive) == 0
+                || remark.compare(englishCountry + QStringLiteral(" pool"), Qt::CaseInsensitive) == 0);
     const int ping = m_pings.value(id, 0);
     return { { QStringLiteral("id"), id },
-             { QStringLiteral("title"), country.isEmpty() ? name : country },
-             { QStringLiteral("note"), country.isEmpty() || country == name ? QString() : name },
+             { QStringLiteral("title"), onlyCountry ? country : remark },
+             { QStringLiteral("note"), onlyCountry ? QString() : country },
              { QStringLiteral("code"), code.toLower() },
              { QStringLiteral("ping"), qMax(0, ping) },
              { QStringLiteral("reachable"), ping != unreachablePing } };

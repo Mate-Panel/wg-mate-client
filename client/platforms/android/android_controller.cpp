@@ -332,9 +332,9 @@ bool AndroidController::isNotificationPermissionGranted()
     return callActivityMethod<jboolean>("isNotificationPermissionGranted", "()Z");
 }
 
-void AndroidController::requestNotificationPermission()
+void AndroidController::setNotificationEnabled(bool enabled)
 {
-    callActivityMethod("requestNotificationPermission", "()V");
+    callActivityMethod("setNotificationEnabled", "(Z)V", enabled);
 }
 
 bool AndroidController::requestAuthentication()

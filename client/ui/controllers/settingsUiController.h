@@ -78,7 +78,7 @@ public slots:
     void toggleStrictKillSwitch(bool enable);
 
     bool isNotificationPermissionGranted();
-    void requestNotificationPermission();
+    void setNotificationEnabled(bool enabled);
 
     QString getInstallationUuid();
 

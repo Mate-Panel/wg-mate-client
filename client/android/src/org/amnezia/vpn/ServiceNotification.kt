@@ -18,6 +18,7 @@ import org.amnezia.vpn.protocol.ProtocolState
 import org.amnezia.vpn.protocol.ProtocolState.CONNECTED
 import org.amnezia.vpn.protocol.ProtocolState.DISCONNECTED
 import org.amnezia.vpn.util.Log
+import org.amnezia.vpn.util.Prefs
 import org.amnezia.vpn.util.net.TrafficStats.TrafficData
 
 private const val TAG = "ServiceNotification"
@@ -25,12 +26,15 @@ private const val TAG = "ServiceNotification"
 private const val OLD_NOTIFICATION_CHANNEL_ID: String = "org.amnezia.vpn.notification"
 private const val NOTIFICATION_CHANNEL_ID: String = "org.amnezia.vpn.notifications"
 const val NOTIFICATION_ID = 1337
+const val PREFS_NOTIFICATION_HIDDEN = "NOTIFICATION_HIDDEN"
 
 private const val GET_ACTIVITY_REQUEST_CODE = 0
 private const val CONNECT_REQUEST_CODE = 1
 private const val DISCONNECT_REQUEST_CODE = 2
 
 class ServiceNotification(private val context: Context) {
+
+    var isHidden = Prefs.load<Boolean>(PREFS_NOTIFICATION_HIDDEN)
 
     private val upDownSymbols = when (Build.BRAND) {
         "Infinix" -> '˅' to '˄'
@@ -44,7 +48,6 @@ class ServiceNotification(private val context: Context) {
         .setOngoing(true)
         .setPriority(NotificationCompat.PRIORITY_DEFAULT)
         .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
-        .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE)
         .setCategory(NotificationCompat.CATEGORY_SERVICE)
         .setContentIntent(
             PendingIntent.getActivity(
@@ -66,7 +69,10 @@ class ServiceNotification(private val context: Context) {
 
         return notificationBuilder
             .setSmallIcon(R.drawable.ic_matelink)
-            .setContentTitle((serverName ?: "AmneziaVPN") + (protocol?.let { " $it" } ?: ""))
+            .setForegroundServiceBehavior(
+                if (isHidden) NotificationCompat.FOREGROUND_SERVICE_DEFERRED else NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE
+            )
+            .setContentTitle((serverName ?: context.applicationInfo.loadLabel(context.packageManager).toString()) + (protocol?.let { " $it" } ?: ""))
             .setContentText(context.getString(state))
             .setSubText(speedString)
             .setWhen(System.currentTimeMillis())
@@ -85,17 +91,11 @@ class ServiceNotification(private val context: Context) {
             .setSubText(getSpeedString(speed))
             .build()
 
-    fun isNotificationEnabled(): Boolean {
-        if (!context.isNotificationPermissionGranted()) return false
-        if (!notificationManager.areNotificationsEnabled()) return false
-        return notificationManager.getNotificationChannel(NOTIFICATION_CHANNEL_ID)?.let {
-            it.importance != NotificationManager.IMPORTANCE_NONE
-        } ?: true
-    }
+    fun isNotificationEnabled(): Boolean = !isHidden && context.isNotificationEnabled()
 
     @SuppressLint("MissingPermission")
     fun updateNotification(serverName: String?, protocol: String?, state: ProtocolState) {
-        if (context.isNotificationPermissionGranted()) {
+        if (!isHidden && context.isNotificationPermissionGranted()) {
             Log.v(TAG, "Update notification: $serverName, $state")
             notificationManager.notify(NOTIFICATION_ID, buildNotification(serverName, protocol, state))
         }
@@ -103,7 +103,7 @@ class ServiceNotification(private val context: Context) {
 
     @SuppressLint("MissingPermission")
     fun updateSpeed(speed: TrafficData) {
-        if (context.isNotificationPermissionGranted()) {
+        if (!isHidden && context.isNotificationPermissionGranted()) {
             notificationManager.notify(NOTIFICATION_ID, buildNotification(speed))
         }
     }
@@ -158,13 +158,19 @@ class ServiceNotification(private val context: Context) {
                         .setSound(null, null)
                         .setVibrationEnabled(false)
                         .setLightsEnabled(false)
-                        .setName("AmneziaVPN")
+                        .setName(context.applicationInfo.loadLabel(context.packageManager))
                         .setDescription(context.resources.getString(R.string.notificationChannelDescription))
                         .build()
                 )
             }
         }
     }
+}
+
+fun Context.isNotificationEnabled(): Boolean {
+    val manager = NotificationManagerCompat.from(this)
+    return isNotificationPermissionGranted() && manager.areNotificationsEnabled() &&
+        manager.getNotificationChannel(NOTIFICATION_CHANNEL_ID)?.importance != NotificationManager.IMPORTANCE_NONE
 }
 
 fun Context.isNotificationPermissionGranted(): Boolean =

@@ -42,7 +42,7 @@ signals:
     void errorOccurred(const QString &message);
 
 private:
-    QVariantMap describe(const QString &id, const QString &name, const QString &code) const;
+    QVariantMap describe(const QString &id, const QString &name, const QString &locationCode) const;
     void applyState(const QJsonObject &state);
     void refreshPings();
     void setPending(bool pending, const QString &locationId = QString());

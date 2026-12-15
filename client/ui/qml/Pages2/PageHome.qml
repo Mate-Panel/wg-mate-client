@@ -23,6 +23,7 @@ PageType {
                                            || ServersUiController.isDefaultServerDefaultContainerHasSplitTunneling
     readonly property string protocolName: ServersUiController.defaultServerDefaultContainerName
     readonly property string serverName: ServersUiController.serverTitle(ServersUiController.defaultServerId)
+    readonly property string serverFlag: ServersUiController.serverFlag(ServersUiController.defaultServerId)
     readonly property bool rightToLeft: AmneziaStyle.isRightToLeft
     readonly property var location: LocationController.current
     readonly property string locationNote: {
@@ -330,16 +331,16 @@ PageType {
                     ProtocolBadge {
                         Layout.preferredWidth: 40
                         Layout.preferredHeight: 40
-                        visible: !LocationController.available
+                        visible: !LocationController.available && root.serverFlag === ""
                         protocol: root.protocolName
                     }
 
                     FlagIcon {
                         Layout.preferredWidth: 40
                         Layout.preferredHeight: 40
-                        visible: LocationController.available
-                        code: root.location.code
-                        automatic: LocationController.currentId === "" && root.location.code === ""
+                        visible: LocationController.available || root.serverFlag !== ""
+                        code: LocationController.available ? root.location.code : root.serverFlag
+                        automatic: LocationController.available && LocationController.currentId === "" && root.location.code === ""
                     }
 
                     ColumnLayout {

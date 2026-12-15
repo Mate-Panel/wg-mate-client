@@ -27,6 +27,7 @@ PageType {
         return {
             id: serverId,
             title: ServersUiController.serverTitle(serverId),
+            flag: ServersUiController.serverFlag(serverId),
             protocol: ServersUiController.serverProtocolName(serverId)
         }
     }
@@ -357,7 +358,15 @@ PageType {
                                     ProtocolBadge {
                                         Layout.preferredWidth: 40
                                         Layout.preferredHeight: 40
+                                        visible: modelData.flag === ""
                                         protocol: modelData.protocol
+                                    }
+
+                                    FlagIcon {
+                                        Layout.preferredWidth: 40
+                                        Layout.preferredHeight: 40
+                                        visible: modelData.flag !== ""
+                                        code: modelData.flag
                                     }
 
                                     ColumnLayout {

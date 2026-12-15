@@ -598,7 +598,7 @@ class AmneziaActivity : QtActivity() {
     private fun checkNotificationPermission(onChecked: () -> Unit) {
         Log.d(TAG, "Check notification permission")
         if (
-            !isNotificationPermissionGranted() &&
+            !applicationContext.isNotificationPermissionGranted() &&
             !Prefs.load<Boolean>(PREFS_NOTIFICATION_PERMISSION_ASKED)
         ) {
             showNotificationPermissionDialog(onChecked)
@@ -1065,10 +1065,29 @@ class AmneziaActivity : QtActivity() {
     }
 
     @Suppress("unused")
-    fun isNotificationPermissionGranted(): Boolean = applicationContext.isNotificationPermissionGranted()
+    fun isNotificationPermissionGranted(): Boolean =
+        !Prefs.load<Boolean>(PREFS_NOTIFICATION_HIDDEN) && applicationContext.isNotificationEnabled()
 
     @Suppress("unused")
-    fun requestNotificationPermission() {
+    fun setNotificationEnabled(enabled: Boolean) {
+        Log.v(TAG, "Set notification enabled: $enabled")
+        mainScope.launch {
+            Prefs.save(PREFS_NOTIFICATION_HIDDEN, !enabled)
+            vpnServiceMessenger.send {
+                Action.SET_NOTIFICATION_HIDDEN.packToMessage {
+                    putBoolean(MSG_NOTIFICATION_HIDDEN, !enabled)
+                }
+            }
+            if (enabled && !applicationContext.isNotificationEnabled()) requestNotificationPermission()
+            QtAndroidController.onNotificationStateChanged()
+        }
+    }
+
+    private fun requestNotificationPermission() {
+        if (applicationContext.isNotificationPermissionGranted()) {
+            openNotificationSettings()
+            return
+        }
         val shouldShowPreRequest = shouldShowRequestPermissionRationale(Manifest.permission.POST_NOTIFICATIONS)
         requestPermission(
             Manifest.permission.POST_NOTIFICATIONS,
@@ -1102,12 +1121,14 @@ class AmneziaActivity : QtActivity() {
             .setTitle(R.string.notificationSettingsDialogTitle)
             .setMessage(R.string.notificationSettingsDialogMessage)
             .setNegativeButton(R.string.cancel) { _, _ -> }
-            .setPositiveButton(R.string.openNotificationSettings) { _, _ ->
-                startActivity(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).apply {
-                    putExtra(Settings.EXTRA_APP_PACKAGE, packageName)
-                })
-            }
+            .setPositiveButton(R.string.openNotificationSettings) { _, _ -> openNotificationSettings() }
             .show()
+    }
+
+    private fun openNotificationSettings() {
+        startActivity(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).apply {
+            putExtra(Settings.EXTRA_APP_PACKAGE, packageName)
+        })
     }
 
     @Suppress("unused")

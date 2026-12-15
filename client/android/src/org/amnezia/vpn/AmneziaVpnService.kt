@@ -68,6 +68,7 @@ const val ACTION_CONNECT = "org.amnezia.vpn.action.connect"
 const val MSG_VPN_CONFIG = "VPN_CONFIG"
 const val MSG_ERROR = "ERROR"
 const val MSG_SAVE_LOGS = "SAVE_LOGS"
+const val MSG_NOTIFICATION_HIDDEN = "NOTIFICATION_HIDDEN"
 const val MSG_CLIENT_NAME = "CLIENT_NAME"
 const val MSG_CONNECTED_AT = "CONNECTED_AT"
 
@@ -184,6 +185,10 @@ open class AmneziaVpnService : VpnService() {
                     Action.SET_SAVE_LOGS -> {
                         Log.saveLogs = msg.data.getBoolean(MSG_SAVE_LOGS)
                     }
+
+                    Action.SET_NOTIFICATION_HIDDEN -> {
+                        setNotificationHidden(msg.data.getBoolean(MSG_NOTIFICATION_HIDDEN))
+                    }
                 }
             }
         }
@@ -233,11 +238,8 @@ open class AmneziaVpnService : VpnService() {
             Log.d(TAG, "Start service")
             connect(intent?.getStringExtra(MSG_VPN_CONFIG))
         }
-        ServiceCompat.startForeground(
-            this, NOTIFICATION_ID,
-            serviceNotification.buildNotification(serverName, vpnProto?.label, protocolState.value),
-            foregroundServiceTypeCompat
-        )
+        showForegroundNotification()
+        if (isConnected) hideForegroundNotification()
         return START_REDELIVER_INTENT
     }
 
@@ -384,6 +386,7 @@ open class AmneziaVpnService : VpnService() {
 
                 when (protocolState) {
                     CONNECTED -> {
+                        hideForegroundNotification()
                         networkState.bindNetworkListener()
                         if (connectedAt == 0L) connectedAt = System.currentTimeMillis()
                         launchSendingStatistics()
@@ -440,6 +443,32 @@ open class AmneziaVpnService : VpnService() {
     private fun stopSendingStatistics() {
         statisticsSendingJob?.cancel()
         statisticsSendingJob = null
+    }
+
+    private fun showForegroundNotification() {
+        ServiceCompat.startForeground(
+            this, NOTIFICATION_ID,
+            serviceNotification.buildNotification(serverName, vpnProto?.label, protocolState.value),
+            foregroundServiceTypeCompat
+        )
+    }
+
+    private fun hideForegroundNotification() {
+        if (serviceNotification.isHidden) ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
+    }
+
+    @MainThread
+    private fun setNotificationHidden(hidden: Boolean) {
+        if (serviceNotification.isHidden == hidden) return
+        serviceNotification.isHidden = hidden
+        if (isUnknown || isDisconnected) return
+        if (hidden) {
+            disableNotification()
+            if (isConnected) hideForegroundNotification()
+        } else {
+            showForegroundNotification()
+            enableNotification()
+        }
     }
 
     @MainThread

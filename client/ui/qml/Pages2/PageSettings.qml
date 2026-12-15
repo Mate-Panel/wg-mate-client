@@ -146,28 +146,10 @@ PageType {
                     visible: Qt.platform.os === "android"
                     iconSource: "qrc:/images/controls/bell.svg"
                     text: qsTr("Connection notification")
-                    value: root.stateText(SettingsController.isNotificationPermissionGranted)
-                    showArrow: !SettingsController.isNotificationPermissionGranted
-                    interactive: showArrow
-
-                    onClicked: {
-                        if (interactive) {
-                            SettingsController.requestNotificationPermission()
-                        }
-                    }
-                }
-
-                SettingsRow {
-                    visible: GC.isMobile()
-                    iconSource: "qrc:/images/controls/screenshot.svg"
-                    text: qsTr("Allow screenshots")
                     isSwitch: true
-                    switchedOn: SettingsController.isScreenshotsEnabled()
+                    switchedOn: SettingsController.isNotificationPermissionGranted
 
-                    onClicked: {
-                        switchedOn = !switchedOn
-                        SettingsController.toggleScreenshotsEnabled(switchedOn)
-                    }
+                    onClicked: SettingsController.setNotificationEnabled(!switchedOn)
                 }
 
                 SettingsRow {

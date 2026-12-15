@@ -1,6 +1,7 @@
 #include "serversUiController.h"
 
 #include "core/utils/containerEnum.h"
+#include "core/utils/flagEmoji.h"
 #include "core/utils/containers/containerUtils.h"
 #include "core/utils/protocolEnum.h"
 #include "core/models/protocolConfig.h"
@@ -180,7 +181,13 @@ QString ServersUiController::serverTitle(const QString &serverId) const
 {
     const QString name = serverName(serverId);
     const QString suffix = QStringLiteral(" · ") + serverProtocolName(serverId);
-    return name.endsWith(suffix) ? name.chopped(suffix.size()) : name;
+    const QString title = flagEmoji::withoutFlags(name.endsWith(suffix) ? name.chopped(suffix.size()) : name);
+    return title.isEmpty() ? serverProtocolName(serverId) : title;
+}
+
+QString ServersUiController::serverFlag(const QString &serverId) const
+{
+    return flagEmoji::countryCode(serverName(serverId)).toLower();
 }
 
 QString ServersUiController::getDefaultServerDescriptionCollapsed() const
