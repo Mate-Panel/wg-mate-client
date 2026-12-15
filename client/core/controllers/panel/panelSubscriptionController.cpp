@@ -182,11 +182,23 @@ void PanelSubscriptionController::requestAccount(const QUrl &baseUrl, const QStr
 
 void PanelSubscriptionController::getJson(const QUrl &url, const std::function<void(int, const QJsonObject &)> &onDone)
 {
+    requestJson("GET", url, {}, onDone);
+}
+
+void PanelSubscriptionController::requestJson(const QByteArray &method, const QUrl &url, const QJsonObject &body,
+                                              const std::function<void(int, const QJsonObject &)> &onDone)
+{
     QNetworkRequest request(url);
     request.setTransferTimeout(requestTimeoutMsecs);
     request.setHeader(QNetworkRequest::UserAgentHeader, QStringLiteral("Matelink/%1").arg(QStringLiteral(APP_VERSION)));
 
-    QNetworkReply *reply = m_network.get(request);
+    QByteArray payload;
+    if (!body.isEmpty()) {
+        request.setHeader(QNetworkRequest::ContentTypeHeader, QStringLiteral("application/json"));
+        payload = QJsonDocument(body).toJson(QJsonDocument::Compact);
+    }
+
+    QNetworkReply *reply = m_network.sendCustomRequest(request, method, payload);
     connect(reply, &QNetworkReply::finished, this, [reply, onDone]() {
         reply->deleteLater();
         const int status = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
@@ -307,6 +319,49 @@ void PanelSubscriptionController::finishRefresh(bool success)
 bool PanelSubscriptionController::isRefreshing() const
 {
     return m_pendingRefreshes > 0;
+}
+
+PanelServerRef PanelSubscriptionController::serverRef(const QString &serverId) const
+{
+    for (const QJsonValue &value : m_appSettingsRepository->panelSubscriptions()) {
+        const QJsonObject record = value.toObject();
+        const QJsonObject servers = record.value(QStringLiteral("servers")).toObject();
+        for (auto it = servers.begin(); it != servers.end(); ++it) {
+            if (it.value().toString() == serverId) {
+                return { apiBase(QUrl(record.value(QStringLiteral("baseUrl")).toString()), record.value(QStringLiteral("token")).toString()),
+                         it.key().section(QLatin1Char('|'), 0, 0) };
+            }
+        }
+    }
+    return {};
+}
+
+QJsonObject PanelSubscriptionController::savedLocationState(const PanelServerRef &server) const
+{
+    for (const QJsonValue &value : m_appSettingsRepository->panelSubscriptions()) {
+        const QJsonObject record = value.toObject();
+        if (apiBase(QUrl(record.value(QStringLiteral("baseUrl")).toString()), record.value(QStringLiteral("token")).toString()) == server.apiUrl) {
+            return record.value(QStringLiteral("locations")).toObject().value(server.nodeId).toObject();
+        }
+    }
+    return {};
+}
+
+void PanelSubscriptionController::saveLocationState(const PanelServerRef &server, const QJsonObject &state)
+{
+    QJsonArray records = m_appSettingsRepository->panelSubscriptions();
+    for (int i = 0; i < records.size(); ++i) {
+        QJsonObject record = records.at(i).toObject();
+        if (apiBase(QUrl(record.value(QStringLiteral("baseUrl")).toString()), record.value(QStringLiteral("token")).toString()) != server.apiUrl) {
+            continue;
+        }
+        QJsonObject locations = record.value(QStringLiteral("locations")).toObject();
+        locations.insert(server.nodeId, state);
+        record.insert(QStringLiteral("locations"), locations);
+        records.replace(i, record);
+        m_appSettingsRepository->setPanelSubscriptions(records);
+        return;
+    }
 }
 
 QJsonArray PanelSubscriptionController::savedRecords() const

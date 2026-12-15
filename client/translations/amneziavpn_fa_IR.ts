@@ -751,7 +751,53 @@
     </message>
 </context>
 <context>
+    <name>LocationUiController</name>
+    <message>
+        <source>Could not reach the panel. Check your internet connection.</source>
+        <translation>پنل در دسترس نیست. اتصال اینترنت را بررسی کنید.</translation>
+    </message>
+    <message>
+        <source>This country can&apos;t be selected right now.</source>
+        <translation>الان نمی‌شود این کشور را انتخاب کرد.</translation>
+    </message>
+</context>
+<context>
+    <name>LocationRow</name>
+    <message>
+        <source>Unavailable</source>
+        <translation>در دسترس نیست</translation>
+    </message>
+</context>
+<context>
     <name>PageServers</name>
+    <message>
+        <source>Connection method</source>
+        <translation>روش اتصال</translation>
+    </message>
+    <message>
+        <source>Country</source>
+        <translation>کشور</translation>
+    </message>
+    <message>
+        <source>Changes without disconnecting</source>
+        <translation>بدون قطع شدن VPN عوض می‌شود</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>خودکار</translation>
+    </message>
+    <message>
+        <source>Recommended choice</source>
+        <translation>انتخاب پیشنهادی</translation>
+    </message>
+    <message>
+        <source>Country changed. It takes a few seconds</source>
+        <translation>کشور عوض شد. چند ثانیه طول می‌کشد</translation>
+    </message>
+    <message>
+        <source>Country changed</source>
+        <translation>کشور عوض شد</translation>
+    </message>
     <message>
         <source>Servers</source>
         <translation>سرورها</translation>
@@ -1622,6 +1668,14 @@ Already installed containers were found on the server. All installed containers 
 </context>
 <context>
     <name>PageHome</name>
+    <message>
+        <source>Automatic</source>
+        <translation>خودکار</translation>
+    </message>
+    <message>
+        <source>Change country</source>
+        <translation>تغییر کشور</translation>
+    </message>
     <message>
         <source>You are connected</source>
         <translation>متصل هستید</translation>

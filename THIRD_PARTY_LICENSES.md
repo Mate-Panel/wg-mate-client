@@ -155,3 +155,11 @@ Each component is distributed under its own license as linked below.
 - Source: https://github.com/rastikerdar/vazirmatn
 - License: SIL Open Font License 1.1
 - License Text: client/fonts/vazirmatn_OFL.txt
+
+---
+
+## circle-flags
+
+- Source: https://github.com/HatScripts/circle-flags
+- License: MIT License
+- License Text: client/images/flags/LICENSE.md

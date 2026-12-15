@@ -177,6 +177,9 @@ void CoreController::initControllers()
     m_panelLoginUiController = new PanelLoginUiController(m_panelSubscriptionController, this);
     setQmlContextProperty("PanelLoginController", m_panelLoginUiController);
 
+    m_locationUiController = new LocationUiController(m_panelSubscriptionController, m_serversController, this);
+    setQmlContextProperty("LocationController", m_locationUiController);
+
     m_exportUiController = new ExportUiController(m_exportController, this);
     setQmlContextProperty("ExportController", m_exportUiController);
 

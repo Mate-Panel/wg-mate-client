@@ -16,6 +16,8 @@
         <file>Components/IntroAnimation.qml</file>
         <file>Components/TopBarButton.qml</file>
         <file>Components/ListEntryRow.qml</file>
+        <file>Components/FlagIcon.qml</file>
+        <file>Components/LocationRow.qml</file>
         <file>Components/LogoutSheet.qml</file>
         <file>Components/CountriesEmptyState.qml</file>
         <file>Components/SortCountriesDrawer.qml</file>

@@ -234,6 +234,8 @@ void CoreSignalHandlers::initServersModelUpdateHandler()
             m_coreController->m_serversUiController, &ServersUiController::updateModel);
     connect(m_coreController->m_serversRepository, &SecureServersRepository::defaultServerChanged,
             m_coreController->m_serversUiController, &ServersUiController::onDefaultServerChanged);
+    connect(m_coreController->m_serversUiController, &ServersUiController::defaultServerIdChanged, m_coreController->m_locationUiController,
+            &LocationUiController::load);
 
     connect(m_coreController->m_settingsUiController, &SettingsUiController::restoreBackupFinished, this, [this]() {
         m_coreController->m_serversUiController->updateModel();

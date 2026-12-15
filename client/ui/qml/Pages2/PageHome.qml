@@ -24,6 +24,17 @@ PageType {
     readonly property string protocolName: ServersUiController.defaultServerDefaultContainerName
     readonly property string serverName: ServersUiController.serverTitle(ServersUiController.defaultServerId)
     readonly property bool rightToLeft: AmneziaStyle.isRightToLeft
+    readonly property var location: LocationController.current
+    readonly property string locationNote: {
+        const parts = [root.protocolName]
+        if (LocationController.currentId === "") {
+            parts.unshift(qsTr("Automatic"))
+        }
+        if (root.location.ping > 0) {
+            parts.push(root.localDigits(String(root.location.ping)) + " ms")
+        }
+        return parts.join(" · ")
+    }
 
     property double now: Date.now()
     property var subscription: ({})
@@ -311,7 +322,7 @@ PageType {
                 leftPadding: 16
                 rightPadding: 16
                 opacity: down ? 0.6 : 1
-                Accessible.name: qsTr("Change server")
+                Accessible.name: changeLabel.text
 
                 contentItem: RowLayout {
                     spacing: 12
@@ -319,7 +330,16 @@ PageType {
                     ProtocolBadge {
                         Layout.preferredWidth: 40
                         Layout.preferredHeight: 40
+                        visible: !LocationController.available
                         protocol: root.protocolName
+                    }
+
+                    FlagIcon {
+                        Layout.preferredWidth: 40
+                        Layout.preferredHeight: 40
+                        visible: LocationController.available
+                        code: root.location.code
+                        automatic: LocationController.currentId === "" && root.location.code === ""
                     }
 
                     ColumnLayout {
@@ -330,7 +350,7 @@ PageType {
                             Layout.fillWidth: true
                             horizontalAlignment: Text.AlignLeft
                             elide: Text.ElideRight
-                            text: root.serverName
+                            text: LocationController.available ? (root.location.title || qsTr("Automatic")) : root.serverName
                             color: "#F4F4F5"
                             font.family: AmneziaStyle.fontFamily
                             font.pixelSize: 15
@@ -341,7 +361,7 @@ PageType {
                             Layout.fillWidth: true
                             horizontalAlignment: Text.AlignLeft
                             elide: Text.ElideRight
-                            text: root.protocolName
+                            text: LocationController.available ? root.locationNote : root.protocolName
                             color: "#A1A1AA"
                             font.family: AmneziaStyle.fontFamily
                             font.pixelSize: 12
@@ -349,7 +369,9 @@ PageType {
                     }
 
                     Text {
-                        text: qsTr("Change server")
+                        id: changeLabel
+
+                        text: LocationController.available ? qsTr("Change country") : qsTr("Change server")
                         color: "#FDBA74"
                         font.family: AmneziaStyle.fontFamily
                         font.pixelSize: 13

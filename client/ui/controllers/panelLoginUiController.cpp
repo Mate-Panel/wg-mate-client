@@ -4,6 +4,7 @@
 #include <QDateTime>
 #include <QGuiApplication>
 #include <QLocale>
+#include <QSet>
 
 namespace
 {
@@ -175,10 +176,16 @@ QVariantList PanelLoginUiController::savedSubscriptions() const
     for (const QJsonValue &value : m_panelSubscriptionController->savedRecords()) {
         const QJsonObject record = value.toObject();
         const QDateTime syncedAt = QDateTime::fromString(record.value(QStringLiteral("syncedAt")).toString(), Qt::ISODate);
+        const QVariantMap servers = record.value(QStringLiteral("servers")).toObject().toVariantMap();
+        QSet<QString> nodeIds;
+        for (const QString &key : servers.keys()) {
+            nodeIds.insert(key.section(QLatin1Char('|'), 0, 0));
+        }
         list.append(QVariantMap {
                 { QStringLiteral("brandName"), record.value(QStringLiteral("brandName")).toString() },
                 { QStringLiteral("syncedAt"), static_cast<double>(syncedAt.toMSecsSinceEpoch()) },
-                { QStringLiteral("serverIds"), record.value(QStringLiteral("servers")).toObject().toVariantMap().values() } });
+                { QStringLiteral("nodeCount"), nodeIds.size() },
+                { QStringLiteral("serverIds"), servers.values() } });
     }
     return list;
 }

@@ -28,6 +28,12 @@ struct PanelAccount
     QJsonArray configs;
 };
 
+struct PanelServerRef
+{
+    QString apiUrl;
+    QString nodeId;
+};
+
 class PanelSubscriptionController : public QObject
 {
     Q_OBJECT
@@ -45,6 +51,11 @@ public:
     bool isRefreshing() const;
     PanelAccount savedAccount(const QString &serverId) const;
     QJsonArray savedRecords() const;
+    PanelServerRef serverRef(const QString &serverId) const;
+    QJsonObject savedLocationState(const PanelServerRef &server) const;
+    void saveLocationState(const PanelServerRef &server, const QJsonObject &state);
+    void requestJson(const QByteArray &method, const QUrl &url, const QJsonObject &body,
+                     const std::function<void(int, const QJsonObject &)> &onDone);
 
 signals:
     void accountFetched(const PanelAccount &account);
