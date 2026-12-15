@@ -52,7 +52,8 @@ PageType {
 
     function speedNumber(mbps) {
         const kilo = mbps < 1
-        return Number(kilo ? mbps * 1000 : mbps).toLocaleString(Qt.locale(root.rightToLeft ? "fa_IR" : "en_US"), "f", kilo ? 0 : 1)
+        const value = kilo ? Math.round(mbps * 100) * 10 : mbps
+        return Number(value).toLocaleString(Qt.locale(root.rightToLeft ? "fa_IR" : "en_US"), "f", kilo || value >= 100 ? 0 : 1)
     }
 
     function loadSubscription() {
@@ -273,13 +274,22 @@ PageType {
                             RowLayout {
                                 id: speedRow
 
-                                readonly property double mbps: index === 0 ? ConnectionController.downloadMbps : ConnectionController.uploadMbps
+                                property real mbps: index === 0 ? ConnectionController.downloadMbps : ConnectionController.uploadMbps
+
+                                Behavior on mbps {
+                                    NumberAnimation { duration: 950; easing.type: Easing.InOutSine }
+                                }
 
                                 Layout.fillWidth: true
                                 spacing: 4
 
-                                RollingNumber {
+                                Text {
                                     text: root.connected ? root.speedNumber(speedRow.mbps) : "—"
+                                    color: "#F4F4F5"
+                                    font.family: AmneziaStyle.fontFamily
+                                    font.pixelSize: 15
+                                    font.weight: Font.Bold
+                                    font.features: { "tnum": 1 }
                                 }
 
                                 Text {

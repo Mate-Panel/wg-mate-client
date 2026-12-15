@@ -12,7 +12,6 @@
         <file>Components/SettingsRow.qml</file>
         <file>Components/SettingsGroup.qml</file>
         <file>Components/PageTopBar.qml</file>
-        <file>Components/RollingNumber.qml</file>
         <file>Components/IntroAnimation.qml</file>
         <file>Components/TopBarButton.qml</file>
         <file>Components/ListEntryRow.qml</file>
