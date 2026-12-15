@@ -13,6 +13,7 @@
 #include <QTimer>
 #include <QTranslator>
 #include <QEvent>
+#include <QFileOpenEvent>
 #include <QDir>
 #include <QSettings>
 #include <QtQuick/QQuickWindow>  
@@ -312,6 +313,18 @@ bool AmneziaApplication::eventFilter(QObject *watched, QEvent *event)
     // call base QObject::eventFilter
     return QObject::eventFilter(watched, event);
 }
+
+#ifdef Q_OS_MACOS
+bool AmneziaApplication::event(QEvent *event)
+{
+    if (event->type() == QEvent::FileOpen && m_coreController) {
+        m_coreController->openPanelLink(static_cast<QFileOpenEvent *>(event)->url().toString(QUrl::FullyEncoded));
+        emit m_coreController->pageController()->raiseMainWindow();
+        return true;
+    }
+    return AMNEZIA_BASE_CLASS::event(event);
+}
+#endif
 
 void AmneziaApplication::forceQuit()
 {

@@ -66,18 +66,18 @@ if(APPLE AND NOT IOS)
     if(CMAKE_BUILD_TYPE STREQUAL "Debug")
         set(AMN_PF_RULE_IDENTITY "user { root }")
     else()
-        set(AMN_PF_RULE_IDENTITY "group { amnvpn }")
+        set(AMN_PF_RULE_IDENTITY "group { matelink }")
     endif()
 
     configure_file(
-        "${CMAKE_CURRENT_SOURCE_DIR}/deploy/data/pf-templates/amn.400.allowPIA.conf.in"
-        "${CMAKE_CURRENT_BINARY_DIR}/amn.400.allowPIA.conf"
+        "${CMAKE_CURRENT_SOURCE_DIR}/deploy/data/pf-templates/matelink.400.allowPIA.conf.in"
+        "${CMAKE_CURRENT_BINARY_DIR}/matelink.400.allowPIA.conf"
         @ONLY
     )
 
     file(COPY_FILE
-        "${CMAKE_CURRENT_BINARY_DIR}/amn.400.allowPIA.conf"
-        "${CMAKE_CURRENT_SOURCE_DIR}/deploy/data/macos/pf/amn.400.allowPIA.conf"
+        "${CMAKE_CURRENT_BINARY_DIR}/matelink.400.allowPIA.conf"
+        "${CMAKE_CURRENT_SOURCE_DIR}/deploy/data/macos/pf/matelink.400.allowPIA.conf"
         ONLY_IF_DIFFERENT
     )
 endif()

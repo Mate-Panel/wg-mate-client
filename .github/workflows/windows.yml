@@ -65,11 +65,13 @@ jobs:
           path: ~/.conan2/p
           key: conan-windows-${{ hashFiles('conanfile.py', 'recipes/**') }}
 
-      - name: Build
+      - name: Build libraries
         shell: cmd
-        env:
-          QT_INSTALL_DIR: ${{ runner.temp }}
-        run: deploy\build.bat --installer wix
+        run: >-
+          cmake -S . -B deploy/build
+          -DCMAKE_BUILD_TYPE=Release
+          "-DCMAKE_PREFIX_PATH=%QT_ROOT_DIR%"
+          "-DCMAKE_VS_GLOBALS=UseMultiToolTask=true;EnforceProcessCountAcrossBuilds=true"
 
       - name: Save prebuilt libraries
         if: always() && steps.conan-cache.outputs.cache-hit != 'true'
@@ -77,6 +79,13 @@ jobs:
         with:
           path: ~/.conan2/p
           key: conan-windows-${{ hashFiles('conanfile.py', 'recipes/**') }}
+
+      - name: Build app
+        run: cmake --build deploy/build --config Release -- /m
+
+      - name: Build installer
+        working-directory: deploy/build
+        run: cpack -G WIX
 
       - name: Upload installer
         uses: actions/upload-artifact@v4

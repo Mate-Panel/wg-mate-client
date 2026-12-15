@@ -34,15 +34,19 @@ if(APPLE)
 
     file(GLOB_RECURSE execs "${bundle}/Contents/MacOS/*")
     set(client_exec ${execs})
-    list(FILTER client_exec INCLUDE REGEX [[AmneziaVPN$]])
+    list(FILTER client_exec INCLUDE REGEX [[/Matelink$]])
     set(service_exec ${execs})
-    list(FILTER service_exec INCLUDE REGEX [[AmneziaVPN-service$]])
+    list(FILTER service_exec INCLUDE REGEX [[/Matelink-service$]])
     set(other_execs ${execs})
-    list(FILTER other_execs EXCLUDE REGEX [[AmneziaVPN$|AmneziaVPN-service$]])
+    list(FILTER other_execs EXCLUDE REGEX [[/Matelink$|/Matelink-service$]])
 
     list(APPEND files "${frameworks}" "${dylibs}" "${other_execs}" "${service_exec}" "${client_exec}" "${bundle}")
 
-    if (files AND CODESIGN_SIGNATURE)
+    if(NOT CODESIGN_SIGNATURE)
+        set(CODESIGN_SIGNATURE "-")
+    endif()
+
+    if(files)
         include(${CMAKE_CURRENT_LIST_DIR}/util/codesign.cmake)
         codesign_sign_files("${files}" "${CODESIGN_SIGNATURE}" "${CODESIGN_KEYCHAIN}")
     endif()

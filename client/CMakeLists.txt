@@ -219,7 +219,7 @@ list(APPEND SOURCES ${CMAKE_CURRENT_LIST_DIR}/main.cpp)
 target_link_libraries(${PROJECT} PRIVATE ${LIBS})
 target_compile_definitions(${PROJECT} PRIVATE "MZ_$<UPPER_CASE:${MZ_PLATFORM_NAME}>")
 
-if(WIN32)
+if(WIN32 OR (APPLE AND NOT IOS AND NOT MACOS_NE))
     set_target_properties(${PROJECT} PROPERTIES OUTPUT_NAME ${CLIENT_APPLICATION_NAME})
 endif()
 
@@ -247,7 +247,7 @@ install(TARGETS ${PROJECT}
 )
 
 if(APPLE)
-    set(RUNTIME_DEPS_DIR ${CMAKE_INSTALL_BINDIR}/AmneziaVPN.app/Contents/Frameworks)
+    set(RUNTIME_DEPS_DIR ${CMAKE_INSTALL_BINDIR}/${CLIENT_APPLICATION_NAME}.app/Contents/Frameworks)
 else()
     set(RUNTIME_DEPS_DIR ${CMAKE_INSTALL_BINDIR})
 endif()

@@ -17,8 +17,8 @@
 #  include <sys/types.h>
 #  include <unistd.h>
 
-constexpr const char* TMP_PATH = "/tmp/amneziavpn.socket";
-constexpr const char* VAR_PATH = "/var/run/amneziavpn/daemon.socket";
+constexpr const char* TMP_PATH = "/tmp/matelink.socket";
+constexpr const char* VAR_PATH = "/var/run/matelink/daemon.socket";
 #endif
 
 namespace {
@@ -76,19 +76,19 @@ QString DaemonLocalServer::daemonPath() const {
     return TMP_PATH;
   }
 
-  if (dir.exists("amneziavpn")) {
-    logger.debug() << "/var/run/amneziavpn seems to be usable";
+  if (dir.exists("matelink")) {
+    logger.debug() << "/var/run/matelink seems to be usable";
     return VAR_PATH;
   }
 
-  if (!dir.mkdir("amneziavpn")) {
-    logger.warning() << "Failed to create /var/run/amneziavpn";
+  if (!dir.mkdir("matelink")) {
+    logger.warning() << "Failed to create /var/run/matelink";
     return TMP_PATH;
   }
 
-  if (chmod("/var/run/amneziavpn", S_IRWXU | S_IRWXG | S_IRWXO) < 0) {
+  if (chmod("/var/run/matelink", S_IRWXU | S_IRWXG | S_IRWXO) < 0) {
     logger.warning()
-        << "Failed to set the right permissions to /var/run/amneziavpn";
+        << "Failed to set the right permissions to /var/run/matelink";
     return TMP_PATH;
   }
 

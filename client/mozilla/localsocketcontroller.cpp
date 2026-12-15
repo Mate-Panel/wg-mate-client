@@ -106,9 +106,9 @@ void LocalSocketController::initializeInternal() {
 #ifdef MZ_WINDOWS
   QString path = "\\\\.\\pipe\\matelink";
 #else
-  QString path = "/var/run/amneziavpn/daemon.socket";
+  QString path = "/var/run/matelink/daemon.socket";
   if (!QFileInfo::exists(path)) {
-    path = "/tmp/amneziavpn.socket";
+    path = "/tmp/matelink.socket";
   }
 #endif
 

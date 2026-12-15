@@ -4,7 +4,7 @@ set(CPACK_PACKAGE_VERSION           ${APP_FULL_VERSION})
 if(WIN32)
     set(CPACK_PACKAGE_FILE_NAME "Matelink-${AMNEZIAVPN_VERSION}-windows-x64")
 elseif(APPLE AND NOT IOS AND NOT MACOS_NE)
-    set(CPACK_PACKAGE_FILE_NAME "AmneziaVPN_${AMNEZIAVPN_VERSION}_macos_x64")
+    set(CPACK_PACKAGE_FILE_NAME "Matelink-${AMNEZIAVPN_VERSION}-macos-universal")
 elseif(LINUX AND NOT ANDROID)
     set(CPACK_PACKAGE_FILE_NAME "AmneziaVPN_${AMNEZIAVPN_VERSION}_linux_x64")
 endif()
@@ -22,6 +22,7 @@ configure_file(${CMAKE_SOURCE_DIR}/LICENSE ${CMAKE_BINARY_DIR}/LICENSE.txt COPYO
 set(CPACK_RESOURCE_FILE_LICENSE     ${CMAKE_BINARY_DIR}/LICENSE.txt)
 
 list(PREPEND CPACK_COMPONENTS_ALL AmneziaVPN)
+set(CPACK_COMPONENT_AMNEZIAVPN_DISPLAY_NAME Matelink)
 
 if(APPLE)
     set(CPACK_GENERATOR productbuild)
@@ -53,7 +54,7 @@ list(APPEND CPACK_WIX_PATCH_FILE    "${_AMNEZIA_WIX_PATCH_SERVICE_CMAKE}" "${_AM
 list(APPEND CPACK_WIX_EXTENSIONS    "WixToolset.Util.wixext")
 
 # === CPack productbuild generator settings ===
-set(CPACK_PRODUCTBUILD_IDENTIFIER       org.amneziavpn)
+set(CPACK_PRODUCTBUILD_IDENTIFIER       com.matelink)
 set(CPACK_PREFLIGHT_AMNEZIAVPN_SCRIPT   ${CMAKE_SOURCE_DIR}/deploy/data/macos/post_uninstall.sh)
 set(CPACK_POSTFLIGHT_AMNEZIAVPN_SCRIPT  ${CMAKE_SOURCE_DIR}/deploy/data/macos/post_install.sh)
 set(CPACK_POSTFLIGHT_UNINSTALL_SCRIPT   ${CMAKE_SOURCE_DIR}/deploy/data/macos/post_uninstall.sh)
@@ -86,8 +87,8 @@ if(WIN32)
 endif()
 
 if (APPLE AND NOT IOS AND NOT MACOS_NE)
-    install(FILES ${CMAKE_SOURCE_DIR}/deploy/data/macos/AmneziaVPN.plist
-        DESTINATION "AmneziaVPN.app/Contents/Resources"
+    install(FILES ${CMAKE_SOURCE_DIR}/deploy/data/macos/Matelink.plist
+        DESTINATION "Matelink.app/Contents/Resources"
         COMPONENT AmneziaVPN
     )
 endif()
@@ -103,7 +104,7 @@ cpack_ifw_configure_component(AmneziaVPN
 
 include(CPack)
 cpack_add_component(Uninstall
-    DISPLAY_NAME "Uninstall AmneziaVPN"
+    DISPLAY_NAME "Uninstall Matelink"
     REQUIRES_ADMIN_RIGHTS
     DISABLED
 )
