@@ -12,6 +12,7 @@
 #include "core/repositories/secureAppSettingsRepository.h"
 #include "core/repositories/secureServersRepository.h"
 #include "core/utils/constants/configKeys.h"
+#include "core/utils/flagEmoji.h"
 #include "core/utils/serverConfigUtils.h"
 #include "version.h"
 
@@ -220,7 +221,7 @@ void PanelSubscriptionController::requestAccount(const QUrl &baseUrl, const QStr
             getJson(settingsUrl, [=](int settingsStatus, const QJsonObject &settingsJson) mutable {
                 if (settingsStatus == 200) {
                     const QJsonObject settings = settingsJson.value(QStringLiteral("data")).toObject();
-                    account.brandName = settings.value(QStringLiteral("brandName")).toString().trimmed();
+                    account.brandName = flagEmoji::plainLetters(settings.value(QStringLiteral("brandName")).toString()).trimmed();
                     account.supportUrl = settings.value(QStringLiteral("supportUrl")).toString().trimmed();
                 }
                 if (account.brandName.isEmpty()) {
@@ -427,7 +428,7 @@ PanelAccount PanelSubscriptionController::accountFromRecord(const QJsonObject &r
 {
     PanelAccount account;
     account.token = record.value(QStringLiteral("token")).toString();
-    account.brandName = record.value(QStringLiteral("brandName")).toString();
+    account.brandName = flagEmoji::plainLetters(record.value(QStringLiteral("brandName")).toString());
     account.username = record.value(QStringLiteral("username")).toString();
     account.status = record.value(QStringLiteral("status")).toString();
     account.usedBytes = static_cast<qint64>(record.value(QStringLiteral("usedBytes")).toDouble());

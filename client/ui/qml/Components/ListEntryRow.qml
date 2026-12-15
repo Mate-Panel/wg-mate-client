@@ -52,7 +52,7 @@ Item {
 
             Text {
                 anchors.centerIn: parent
-                text: root.title.charAt(0).toUpperCase()
+                text: AmneziaStyle.initial(root.title)
                 color: "#FDBA74"
                 font.family: AmneziaStyle.fontFamily
                 font.pixelSize: 15

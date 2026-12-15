@@ -125,7 +125,7 @@ Drawer {
 
                     Text {
                         anchors.centerIn: parent
-                        text: root.username.charAt(0).toUpperCase()
+                        text: AmneziaStyle.initial(root.username)
                         color: "#FDBA74"
                         font.family: AmneziaStyle.fontFamily
                         font.pixelSize: 16

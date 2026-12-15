@@ -348,7 +348,7 @@ PageType {
 
                             Text {
                                 anchors.centerIn: parent
-                                text: group.groupData.name.charAt(0).toUpperCase()
+                                text: AmneziaStyle.initial(group.groupData.name)
                                 color: "#FDBA74"
                                 font.family: AmneziaStyle.fontFamily
                                 font.pixelSize: 17

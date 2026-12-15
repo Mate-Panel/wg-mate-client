@@ -10,6 +10,11 @@ QtObject {
         return isRightToLeft && /(chevron|arrow)-(left|right)\.svg$/.test(String(source))
     }
 
+    function initial(text) {
+        const match = text.match(/[0-9A-Za-z\u00C0-\u024F\u0400-\u04FF\u0600-\u06FF]/)
+        return match ? match[0].toUpperCase() : text === "" ? "" : String.fromCodePoint(text.codePointAt(0))
+    }
+
     property QtObject color: QtObject {
         readonly property color transparent: 'transparent'
 
