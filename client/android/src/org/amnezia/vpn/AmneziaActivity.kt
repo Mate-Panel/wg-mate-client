@@ -24,6 +24,7 @@ import android.os.Looper
 import android.os.Message
 import android.os.Messenger
 import android.os.ParcelFileDescriptor
+import android.os.PowerManager
 import android.os.Process
 import android.os.SystemClock
 import android.provider.OpenableColumns
@@ -61,6 +62,7 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
+import org.amnezia.vpn.protocol.ProtocolState
 import org.amnezia.vpn.protocol.getStatistics
 import org.amnezia.vpn.protocol.getStatus
 import org.amnezia.vpn.qt.QtAndroidController
@@ -79,6 +81,7 @@ private const val OPEN_FILE_ACTION_CODE = 3
 private const val CHECK_NOTIFICATION_PERMISSION_ACTION_CODE = 4
 
 private const val PREFS_NOTIFICATION_PERMISSION_ASKED = "NOTIFICATION_PERMISSION_ASKED"
+private const val PREFS_BACKGROUND_RUN_ASKED = "BACKGROUND_RUN_ASKED"
 private const val OPEN_FILE_AFTER_RESUME_DELAY_MS = 400L
 private const val KEY_PENDING_OPEN_FILE_URI = "pending_open_file_uri"
 private const val FILE_PROVIDER_AUTHORITY = BuildConfig.APPLICATION_ID + ".qtprovider"
@@ -116,6 +119,7 @@ class AmneziaActivity : QtActivity() {
                         msg.data?.getStatus()?.let { (state) ->
                             Log.d(TAG, "Handle protocol state: $state")
                             QtAndroidController.onVpnStateChanged(state.ordinal)
+                            if (state == ProtocolState.CONNECTED) requestBackgroundRun()
                         }
                     }
 
@@ -587,6 +591,18 @@ class AmneziaActivity : QtActivity() {
                 startActivity(Intent(Settings.ACTION_VPN_SETTINGS))
             }
             .show()
+    }
+
+    @SuppressLint("BatteryLife")
+    private fun requestBackgroundRun() {
+        if (!isActivityResumed || Prefs.load<Boolean>(PREFS_BACKGROUND_RUN_ASKED)) return
+        Prefs.save(PREFS_BACKGROUND_RUN_ASKED, true)
+        if (getSystemService(PowerManager::class.java).isIgnoringBatteryOptimizations(packageName)) return
+        try {
+            startActivity(Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:$packageName")))
+        } catch (e: ActivityNotFoundException) {
+            Log.w(TAG, "Background run settings not found: $e")
+        }
     }
 
     private fun checkNotificationPermission(onChecked: () -> Unit) {

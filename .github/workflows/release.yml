@@ -70,7 +70,7 @@ jobs:
 
   publish:
     if: needs.prepare.outputs.version != ''
-    needs: [prepare, android, windows, macos]
+    needs: [prepare, android, windows]
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -82,17 +82,44 @@ jobs:
       - name: Download files
         uses: actions/download-artifact@v4
         with:
-          pattern: Matelink-*
+          pattern: Matelink-{android,windows}*
           path: files
           merge-multiple: true
 
       - name: Add files to release
         run: |
           cd files
-          test "$(ls | wc -l)" -eq 7
-          sha256sum * > SHA256SUMS.txt
+          test "$(ls | wc -l)" -eq 6
+          sha256sum * > ../new.txt
+          gh release download "$TAG" --pattern SHA256SUMS.txt --output ../old.txt || touch ../old.txt
+          { grep -vFf <(ls) ../old.txt || true; cat ../new.txt; } | sort -k 2 > SHA256SUMS.txt
           gh release upload "$TAG" * --clobber
 
       - name: Show release to users
         if: needs.prepare.outputs.prerelease == 'false'
         run: gh release edit "$TAG" --prerelease=false --latest
+
+  publish-macos:
+    needs: [prepare, macos, publish]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ inputs.tag || github.event.release.tag_name }}
+    steps:
+      - name: Download files
+        uses: actions/download-artifact@v4
+        with:
+          name: Matelink-macos-universal
+          path: files
+
+      - name: Add files to release
+        run: |
+          cd files
+          test "$(ls | wc -l)" -eq 1
+          sha256sum * > ../new.txt
+          gh release download "$TAG" --pattern SHA256SUMS.txt --output ../old.txt
+          { grep -vFf <(ls) ../old.txt || true; cat ../new.txt; } | sort -k 2 > SHA256SUMS.txt
+          gh release upload "$TAG" * --clobber

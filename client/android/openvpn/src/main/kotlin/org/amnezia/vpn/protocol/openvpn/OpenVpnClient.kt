@@ -376,9 +376,12 @@ class OpenVpnClient(
                 }
             }
         }
-        if (event.error || event.fatal) {
+        if (event.fatal) {
             state.value = DISCONNECTED
-            onError("OpenVpn ${if (event.error) "ERROR" else "FATAL"}: $name: $info")
+            onError("OpenVpn FATAL: $name: $info")
+        } else if (event.error) {
+            Log.w(TAG, "Connection is lost, retrying: $name: $info")
+            state.compareAndSet(CONNECTED, RECONNECTING)
         }
     }
 

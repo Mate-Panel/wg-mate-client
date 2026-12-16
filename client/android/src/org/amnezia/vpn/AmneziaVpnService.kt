@@ -109,6 +109,9 @@ open class AmneziaVpnService : VpnService() {
     private val isDisconnected
         get() = protocolState.value == DISCONNECTED
 
+    private val isStartedBySystem
+        get() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && isAlwaysOn
+
     private val isUnknown
         get() = protocolState.value == UNKNOWN
 
@@ -130,6 +133,12 @@ open class AmneziaVpnService : VpnService() {
         get() = clientMessengers.any { it.value.name == ACTIVITY_MESSENGER_NAME }
 
     private val connectionExceptionHandler = CoroutineExceptionHandler { _, e ->
+        if (protocolState.value == RECONNECTING && (e is VpnStartException || e is VpnException) &&
+            prepare(applicationContext) == null
+        ) {
+            Log.w(TAG, "Failed to reconnect, retrying: ${e.message}")
+            return@CoroutineExceptionHandler
+        }
         connectionJob?.cancel()
         connectionJob = null
         disconnectionJob?.cancel()
@@ -397,7 +406,7 @@ open class AmneziaVpnService : VpnService() {
         mainScope.launch {
             protocolState.collectLatest { state ->
                 when (state) {
-                    CONNECTING -> if (!isAlwaysOn) {
+                    CONNECTING -> if (!isStartedBySystem) {
                         delay(CONNECT_TIMEOUT)
                         Log.w(TAG, "Server is not responding")
                         clientMessengers.send { ServiceEvent.SERVER_NOT_RESPONDING.packToMessage() }

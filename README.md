@@ -43,7 +43,7 @@ Get the file for your device from the
 
 | System | Requires | File |
 |---|---|---|
-| Android | Android 11 or later | `android-universal.apk` for every phone, or a smaller file for yours: `android-arm64-v8a.apk` for most phones, `android-armeabi-v7a.apk` for 32-bit phones |
+| Android | Android 9 or later | `android-universal.apk` for every phone, or a smaller file for yours: `android-arm64-v8a.apk` for most phones, `android-armeabi-v7a.apk` for 32-bit phones |
 | Windows | 64-bit Windows 10 or 11 | `windows-x64.msi` |
 | macOS | macOS 13 or later, Intel or Apple silicon | `macos-universal.pkg` |
 

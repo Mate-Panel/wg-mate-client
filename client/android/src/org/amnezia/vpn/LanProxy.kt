@@ -4,6 +4,7 @@ import android.content.Context
 import android.net.ConnectivityManager
 import android.net.Network
 import android.net.NetworkCapabilities
+import android.os.Build
 import android.os.Process
 import java.io.BufferedInputStream
 import java.io.ByteArrayOutputStream
@@ -184,7 +185,7 @@ class LanProxy(context: Context) {
         val capabilities = connectivityManager.getNetworkCapabilities(it)
         capabilities != null
             && capabilities.hasTransport(NetworkCapabilities.TRANSPORT_VPN)
-            && capabilities.ownerUid == Process.myUid()
+            && (Build.VERSION.SDK_INT < Build.VERSION_CODES.R || capabilities.ownerUid == Process.myUid())
     }
 
     private fun Socket.isFromLan(): Boolean =

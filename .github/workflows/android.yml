@@ -104,7 +104,7 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: ~/.conan2/p
-          key: conan-android-${{ hashFiles('conanfile.py', 'recipes/**') }}
+          key: conan-android-28-${{ hashFiles('conanfile.py', 'recipes/**') }}
 
       - name: Build
         env:
@@ -114,7 +114,7 @@ jobs:
           QT_ANDROID_KEYSTORE_STORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           QT_ANDROID_KEYSTORE_KEY_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           QT_INSTALL_DIR: ${{ runner.temp }}
-          APP_ANDROID_MIN_SDK: 30
+          APP_ANDROID_MIN_SDK: 28
         run: |
           export ANDROID_SDK_ROOT="$ANDROID_HOME" ANDROID_NDK_ROOT="$ANDROID_HOME/ndk/$NDK_VERSION"
           trap 'rm -f "$QT_ANDROID_KEYSTORE_PATH"' EXIT
@@ -126,7 +126,7 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: ~/.conan2/p
-          key: conan-android-${{ hashFiles('conanfile.py', 'recipes/**') }}
+          key: conan-android-28-${{ hashFiles('conanfile.py', 'recipes/**') }}
 
       - name: Check APK files
         run: |

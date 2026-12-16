@@ -6,6 +6,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import org.amnezia.awg.GoBackend
 import org.amnezia.vpn.protocol.Protocol
@@ -199,6 +200,7 @@ open class Wireguard : Protocol() {
             while (true) {
                 val lastHandshake = getLastHandshake()
                 Log.v(TAG, "lastHandshake=$lastHandshake")
+                if (!isActive) break
                 if (lastHandshake == 0L) {
                     delay(1000)
                     continue
@@ -240,6 +242,7 @@ open class Wireguard : Protocol() {
     override fun stopVpn() {
         if (tunnelHandle == -1) {
             Log.w(TAG, "Tunnel already down")
+            state.value = DISCONNECTED
             return
         }
         turnOffVpn()
