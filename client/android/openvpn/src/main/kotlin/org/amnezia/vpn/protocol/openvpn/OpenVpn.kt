@@ -25,7 +25,7 @@ open class OpenVpn : Protocol() {
     override val statistics: Statistics
         get() {
             openVpnClient?.let { client ->
-                val stats = client.transport_stats()
+                val stats = client.tun_stats()
                 return Statistics.build {
                     setRxBytes(stats.bytesIn)
                     setTxBytes(stats.bytesOut)

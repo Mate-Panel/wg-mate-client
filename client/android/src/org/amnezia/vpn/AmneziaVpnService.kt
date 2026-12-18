@@ -413,7 +413,7 @@ open class AmneziaVpnService : VpnService() {
                         disconnect()
                     }
 
-                    CONNECTED -> if (vpnProto?.protocol?.detectsDeadPeer == false) {
+                    CONNECTED -> {
                         awaitStall()
                         Log.w(TAG, "Connection is stalled")
                         reconnect()
