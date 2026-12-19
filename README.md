@@ -8,7 +8,7 @@ The VPN client for WG-Mate panels, on Android, Windows and macOS
 
 **English** · [فارسی](README.fa.md)
 
-[**Download**](https://github.com/Mate-Panel/wg-mate-client/releases/latest)
+**Download:** [Android](https://github.com/Mate-Panel/wg-mate-client/releases/download/v0.2.4/Matelink-0.2.4-android-universal.apk) · [Windows](https://github.com/Mate-Panel/wg-mate-client/releases/download/v0.2.4/Matelink-0.2.4-windows-x64.msi) · [macOS](https://github.com/Mate-Panel/wg-mate-client/releases/download/v0.2.4/Matelink-0.2.4-macos-universal.pkg)
 
 </div>
 
@@ -16,51 +16,56 @@ Paste your subscription link or scan its QR code, and your servers are added
 automatically.
 
 <p align="center">
-  <img src="docs/images/en-home.png" width="30%" alt="Home page while connected, with live speed, country, ping and data usage">
-  <img src="docs/images/en-servers.png" width="30%" alt="Servers page with connection methods and a list of countries with their ping">
+  <img src="docs/images/en-home.png" width="30%" alt="Home page while connected, with live speed, server, ping, remaining data and time">
+  <img src="docs/images/en-servers.png" width="30%" alt="Servers page with the best server button, a server list and the connection method">
   <img src="docs/images/en-account.png" width="30%" alt="Account page with data usage and expiry date">
+</p>
+
+<p align="center">
+  <img src="docs/images/en-desktop.png" width="92%" alt="Desktop window with a side menu, the connect button and the connection details">
 </p>
 
 ## Features
 
 - **Three protocols:** WireGuard, AmneziaWG and OpenVPN
+- **Automatic method:** if one protocol does not connect, the next one is tried
 - **Easy sign-in:** with a WG-Mate subscription link or its QR code
 - **Best server:** one tap tests your servers and connects to the fastest one
 - **Countries:** see the ping of each country and switch between them
-- **Your account:** live speed, data usage and expiry date
+- **Your account:** remaining data and time on the home page, kept up to date
+  while the app is open
+- **Clear messages:** the app says when your data or time has run out
 - **Split tunneling:** by site on every system, by app on Android and Windows
 - **Kill switch:** built in on Windows and macOS, with a guide to the system setting on
   Android
+- **DNS choices:** ready-made options or your own address
 - **Hotspot sharing:** let a laptop or TV use the VPN of your Android phone
+- **Desktop window:** resizable, with a wide layout and a side menu
 - **Updates:** download and install new versions inside the Android app
-- **Custom DNS**
 - **Languages:** Persian and English
 
 ## Download
 
-Get the file for your device from the
-[latest release](https://github.com/Mate-Panel/wg-mate-client/releases/latest).
+The current version is **0.2.4 Beta**.
 
-| System | Requires | File |
+| System | Requires | Download |
 |---|---|---|
-| Android | Android 9 or later | `android-universal.apk` for every phone, or a smaller file for yours: `android-arm64-v8a.apk` for most phones, `android-armeabi-v7a.apk` for 32-bit phones |
-| Windows | 64-bit Windows 10 or 11 | `windows-x64.msi` |
-| macOS | macOS 13 or later, Intel or Apple silicon | `macos-universal.pkg` |
+| Android, every phone | Android 9 or later | [android-universal.apk](https://github.com/Mate-Panel/wg-mate-client/releases/download/v0.2.4/Matelink-0.2.4-android-universal.apk) |
+| Android, most phones (smaller file) | Android 9 or later | [android-arm64-v8a.apk](https://github.com/Mate-Panel/wg-mate-client/releases/download/v0.2.4/Matelink-0.2.4-android-arm64-v8a.apk) |
+| Android, 32-bit phones | Android 9 or later | [android-armeabi-v7a.apk](https://github.com/Mate-Panel/wg-mate-client/releases/download/v0.2.4/Matelink-0.2.4-android-armeabi-v7a.apk) |
+| Windows | 64-bit Windows 10 or 11 | [windows-x64.msi](https://github.com/Mate-Panel/wg-mate-client/releases/download/v0.2.4/Matelink-0.2.4-windows-x64.msi) |
+| macOS | macOS 13 or later, Intel or Apple silicon | [macos-universal.pkg](https://github.com/Mate-Panel/wg-mate-client/releases/download/v0.2.4/Matelink-0.2.4-macos-universal.pkg) |
 
-The `x86_64` and `x86` APK files are for emulators and Intel-based devices.
+For emulators and Intel-based Android devices, use
+[x86_64](https://github.com/Mate-Panel/wg-mate-client/releases/download/v0.2.4/Matelink-0.2.4-android-x86_64.apk) or [x86](https://github.com/Mate-Panel/wg-mate-client/releases/download/v0.2.4/Matelink-0.2.4-android-x86.apk). Older versions and
+checksums are on the [releases page](https://github.com/Mate-Panel/wg-mate-client/releases).
 
-The Windows and macOS versions are new and are not code-signed yet, so the
-system shows a warning the first time:
+The Windows and macOS versions are not code-signed yet, so the system shows a
+warning the first time:
 
 - **Windows:** choose **More info**, then **Run anyway**.
 - **macOS:** open **System Settings → Privacy & Security**, then choose
   **Open Anyway**.
-
-<p align="center">
-  <img src="docs/images/windows.png" width="36%" alt="Sign-in page on Windows">
-  &nbsp;&nbsp;
-  <img src="docs/images/macos.png" width="36%" alt="Sign-in page on macOS">
-</p>
 
 ## Getting started
 
@@ -70,9 +75,9 @@ system shows a warning the first time:
 
 ## Privacy
 
-When you sign in, the app sends your device model or system name, system
-version, app version and a device ID to the panel that issued your
-subscription. The app also asks GitHub once a day whether a new version is
+When you sign in and each time the app refreshes your subscription, it sends
+your device model or system name, system version, app version and a device ID to
+the panel that issued your subscription. The app also asks GitHub once a day whether a new version is
 available.
 
 ## Build
