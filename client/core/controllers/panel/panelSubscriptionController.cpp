@@ -406,7 +406,7 @@ void PanelSubscriptionController::refreshUsage(const std::function<void(bool)> &
     for (const QJsonValue &value : records) {
         const QUrl baseUrl(value.toObject().value(QStringLiteral("baseUrl")).toString());
         const QString token = value.toObject().value(QStringLiteral("token")).toString();
-        getJson(QUrl(apiBase(baseUrl, token)), [=, this](int status, const QJsonObject &userJson) {
+        getJson(QUrl(apiBase(baseUrl, token)), [=](int status, const QJsonObject &userJson) {
             if (status == 200 && userJson.value(QStringLiteral("data")).isObject()) {
                 saveUsage(baseUrl, token, userJson.value(QStringLiteral("data")).toObject());
             } else {
