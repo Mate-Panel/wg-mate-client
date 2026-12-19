@@ -145,10 +145,6 @@
         <translation>حساب کاربری</translation>
     </message>
     <message>
-        <source>Download version %1</source>
-        <translation>دانلود نسخه‌ی %1</translation>
-    </message>
-    <message>
         <source>Out of data</source>
         <translation>حجم تمام شده</translation>
     </message>
@@ -200,13 +196,13 @@
         <source>Version %1</source>
         <translation>نسخه‌ی %1</translation>
     </message>
+    <message>
+        <source>App update</source>
+        <translation>به‌روزرسانی برنامه</translation>
+    </message>
 </context>
 <context>
     <name>SideMenu</name>
-    <message>
-        <source>Download version %1</source>
-        <translation>دانلود نسخه‌ی %1</translation>
-    </message>
     <message>
         <source>Account</source>
         <translation>حساب کاربری</translation>
@@ -234,6 +230,10 @@
     <message>
         <source>About us</source>
         <translation>درباره‌ی ما</translation>
+    </message>
+    <message>
+        <source>App update</source>
+        <translation>به‌روزرسانی برنامه</translation>
     </message>
 </context>
 <context>
@@ -264,14 +264,6 @@
 </context>
 <context>
     <name>PageSettings</name>
-    <message>
-        <source>App update</source>
-        <translation>به‌روزرسانی برنامه</translation>
-    </message>
-    <message>
-        <source>New version</source>
-        <translation>نسخه‌ی جدید</translation>
-    </message>
     <message>
         <source>Settings</source>
         <translation>تنظیمات</translation>

@@ -159,14 +159,6 @@ PageType {
 
                     onClicked: PageController.goToPage(PageEnum.PageSettingsLogging)
                 }
-
-                SettingsRow {
-                    iconSource: "qrc:/images/controls/refresh-cw.svg"
-                    text: qsTr("App update")
-                    value: UpdateNoticeController.version === "" ? "" : qsTr("New version")
-
-                    onClicked: PageController.goToPage(PageEnum.PageSettingsUpdate)
-                }
             }
 
             SettingsGroup {

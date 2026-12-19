@@ -181,6 +181,15 @@ Drawer {
 
         SettingsRow {
             showSeparator: false
+            iconSource: "qrc:/images/controls/refresh-cw.svg"
+            text: qsTr("App update")
+            value: UpdateNoticeController.version
+
+            onClicked: root.openPage(PageEnum.PageSettingsUpdate)
+        }
+
+        SettingsRow {
+            showSeparator: false
             iconSource: "qrc:/images/controls/info.svg"
             text: qsTr("About us")
 
@@ -219,16 +228,6 @@ Drawer {
 
         Item {
             Layout.fillHeight: true
-        }
-
-        SettingsRow {
-            Layout.bottomMargin: 8
-            showSeparator: false
-            visible: UpdateNoticeController.version !== ""
-            iconSource: "qrc:/images/controls/download.svg"
-            text: qsTr("Download version %1").arg(UpdateNoticeController.version)
-
-            onClicked: root.openPage(PageEnum.PageSettingsUpdate)
         }
 
         RowLayout {
