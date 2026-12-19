@@ -339,11 +339,6 @@ void AndroidController::openVpnSettings()
     callActivityMethod("openVpnSettings", "()V");
 }
 
-void AndroidController::installPackage(const QString &path)
-{
-    callActivityMethod("installPackage", "(Ljava/lang/String;)V", QJniObject::fromString(path).object<jstring>());
-}
-
 bool AndroidController::isLanSharingEnabled()
 {
     return callActivityMethod<jboolean>("isLanSharingEnabled", "()Z");

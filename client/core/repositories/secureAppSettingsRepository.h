@@ -67,8 +67,6 @@ public:
     bool isStrictKillSwitchEnabled() const;
     void setStrictKillSwitchEnabled(bool enabled);
     
-    bool isTestUpdatesEnabled() const;
-    void setTestUpdatesEnabled(bool enabled);
 
     bool isAutoProtocol() const;
     void setAutoProtocol(bool enabled);

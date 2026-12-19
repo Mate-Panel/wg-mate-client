@@ -41,7 +41,6 @@ automatically.
 - **DNS choices:** ready-made options or your own address
 - **Hotspot sharing:** let a laptop or TV use the VPN of your Android phone
 - **Desktop window:** resizable, with a wide layout and a side menu
-- **Updates:** download and install new versions inside the Android app
 - **Languages:** Persian and English
 
 ## Download
@@ -77,8 +76,7 @@ warning the first time:
 
 When you sign in and each time the app refreshes your subscription, it sends
 your device model or system name, system version, app version and a device ID to
-the panel that issued your subscription. The app also asks GitHub once a day whether a new version is
-available.
+the panel that issued your subscription.
 
 ## Build
 

@@ -280,16 +280,6 @@ void SecureAppSettingsRepository::setStrictKillSwitchEnabled(bool enabled)
     setValue("Conf/strictKillSwitchEnabled", enabled);
 }
 
-bool SecureAppSettingsRepository::isTestUpdatesEnabled() const
-{
-    return value("Conf/testUpdates", false).toBool();
-}
-
-void SecureAppSettingsRepository::setTestUpdatesEnabled(bool enabled)
-{
-    setValue("Conf/testUpdates", enabled);
-}
-
 bool SecureAppSettingsRepository::isAutoProtocol() const
 {
     return value("Conf/autoProtocol", true).toBool();

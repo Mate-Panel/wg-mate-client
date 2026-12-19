@@ -119,7 +119,7 @@ jobs:
           export ANDROID_SDK_ROOT="$ANDROID_HOME" ANDROID_NDK_ROOT="$ANDROID_HOME/ndk/$NDK_VERSION"
           trap 'rm -f "$QT_ANDROID_KEYSTORE_PATH"' EXIT
           base64 --decode <<< "$KEYSTORE_BASE64" > "$QT_ANDROID_KEYSTORE_PATH"
-          deploy/build.sh -t android --sign
+          deploy/build.sh -t android --sign --aab
 
       - name: Save prebuilt libraries
         if: always() && steps.conan-cache.outputs.cache-hit != 'true'
@@ -146,6 +146,23 @@ jobs:
             grep -q "versionName='$version'" badging.txt
             grep -qx "native-code: $codes" badging.txt
           done
+
+      - name: Check Google Play bundle
+        run: |
+          version=$(sed -n 's/^CMAKE_PROJECT_VERSION:STATIC=//p' deploy/build/CMakeCache.txt)
+          bundle=$(find deploy/build/client/android-build/build/outputs/bundle -name '*.aab' -print -quit)
+          cp "$bundle" "Matelink-$version-google-play.aab"
+          jarsigner -verify "Matelink-$version-google-play.aab" | grep -q '^jar verified'
+          for abi in arm64-v8a armeabi-v7a x86_64 x86; do
+            unzip -l "Matelink-$version-google-play.aab" | grep -q "base/lib/$abi/"
+          done
+
+      - name: Upload Google Play bundle
+        uses: actions/upload-artifact@v7
+        with:
+          name: google-play
+          path: Matelink-*-google-play.aab
+          if-no-files-found: error
 
       - name: Upload APK files
         uses: actions/upload-artifact@v7

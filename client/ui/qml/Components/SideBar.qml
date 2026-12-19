@@ -38,13 +38,12 @@ Rectangle {
         property int page: -1
         property string iconSource
         property string flagCode
-        property string badge
         property bool destructive: false
         readonly property bool current: navRow.page >= 0 && root.currentPagePath === PageController.getPagePath(navRow.page)
         readonly property color contentColor: navRow.destructive ? "#F87171" : navRow.current ? "#FDBA74" : "#A1A1AA"
 
         Layout.fillWidth: true
-        implicitHeight: 42
+        implicitHeight: 46
         leftPadding: 14
         rightPadding: 14
         hoverEnabled: true
@@ -80,15 +79,6 @@ Rectangle {
                 font.family: AmneziaStyle.fontFamily
                 font.pixelSize: 14
                 font.weight: navRow.current ? Font.Bold : Font.Medium
-            }
-
-            Text {
-                visible: navRow.badge !== ""
-                text: navRow.badge
-                color: "#FB923C"
-                font.family: AmneziaStyle.fontFamily
-                font.pixelSize: 12
-                font.weight: Font.Bold
             }
 
             FlagIcon {
@@ -216,13 +206,6 @@ Rectangle {
                 page: PageEnum.PageSettings
                 iconSource: "qrc:/images/controls/settings-2.svg"
                 text: qsTr("Settings")
-            }
-
-            NavRow {
-                page: PageEnum.PageSettingsUpdate
-                iconSource: "qrc:/images/controls/refresh-cw.svg"
-                text: qsTr("App update")
-                badge: UpdateNoticeController.version
             }
 
             NavRow {

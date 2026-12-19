@@ -149,7 +149,7 @@ PageType {
 
         currentPagePath: {
             const opened = tabBarStackView.depth > 1 && tabBarStackView.currentItem ? tabBarStackView.get(1, StackView.DontLoad) : null
-            const sections = [PageEnum.PageSettings, PageEnum.PageSettingsAbout, PageEnum.PageSettingsUpdate, PageEnum.PageSettingsAccount]
+            const sections = [PageEnum.PageSettings, PageEnum.PageSettingsAbout, PageEnum.PageSettingsAccount]
             if (opened && sections.some(page => PageController.getPagePath(page) === opened.objectName)) {
                 return opened.objectName
             }
@@ -257,17 +257,6 @@ PageType {
     }
 
     Connections {
-        target: UpdateNoticeController
-
-        function onVersionChanged() {
-            if (UpdateNoticeController.version === "") {
-                return
-            }
-            PageController.showNotificationMessage(qsTr("Version %1 is available. Open the menu to download it.").arg(UpdateNoticeController.version))
-        }
-    }
-
-    Connections {
         target: ProtocolController
 
         function onNothingConnected() {
@@ -325,14 +314,6 @@ PageType {
                 sourceSize: Qt.size(20, 20)
                 mirror: AmneziaStyle.isRightToLeft
                 color: "#F4F4F5"
-            }
-
-            DotBadgeType {
-                anchors.right: parent.right
-                anchors.top: parent.top
-                anchors.margins: 8
-                visible: UpdateNoticeController.version !== ""
-                color: "#FB923C"
             }
         }
 

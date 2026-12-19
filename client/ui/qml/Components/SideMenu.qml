@@ -181,15 +181,6 @@ Drawer {
 
         SettingsRow {
             showSeparator: false
-            iconSource: "qrc:/images/controls/refresh-cw.svg"
-            text: qsTr("App update")
-            value: UpdateNoticeController.version
-
-            onClicked: root.openPage(PageEnum.PageSettingsUpdate)
-        }
-
-        SettingsRow {
-            showSeparator: false
             iconSource: "qrc:/images/controls/info.svg"
             text: qsTr("About us")
 

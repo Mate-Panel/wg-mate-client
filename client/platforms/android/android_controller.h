@@ -57,7 +57,6 @@ public:
     bool isNotificationPermissionGranted();
     void setNotificationEnabled(bool enabled);
     void openVpnSettings();
-    void installPackage(const QString &path);
     bool isLanSharingEnabled();
     void setLanSharingEnabled(bool enabled);
     QStringList getLanAddresses();
