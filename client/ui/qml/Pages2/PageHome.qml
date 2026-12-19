@@ -109,8 +109,20 @@ PageType {
             Layout.fillWidth: true
             Layout.preferredHeight: 52
 
+            Text {
+                anchors.left: parent.left
+                anchors.verticalCenter: parent.verticalCenter
+                visible: root.wide
+                text: qsTr("Connection")
+                color: "#F4F4F5"
+                font.family: AmneziaStyle.fontFamily
+                font.pixelSize: 24
+                font.weight: Font.ExtraBold
+            }
+
             Row {
                 anchors.centerIn: parent
+                visible: !root.wide
                 spacing: -5
                 LayoutMirroring.enabled: false
 
@@ -164,407 +176,493 @@ PageType {
             }
         }
 
-        RowLayout {
-            Layout.alignment: Qt.AlignHCenter
-            Layout.topMargin: 12
-            spacing: 10
+        GridLayout {
+            Layout.fillWidth: true
+            Layout.fillHeight: true
+            Layout.topMargin: root.wide ? 12 : 0
 
-            Rectangle {
-                Layout.preferredWidth: 19
-                Layout.preferredHeight: 19
-                visible: root.connected
-                radius: 9.5
-                color: "#294ADE80"
+            columns: root.wide ? 2 : 1
+            columnSpacing: 20
+            rowSpacing: 0
+
+            Item {
+                Layout.fillWidth: true
+                Layout.fillHeight: true
+                Layout.preferredWidth: 11
+
+                implicitHeight: hero.implicitHeight
 
                 Rectangle {
-                    anchors.centerIn: parent
-                    width: 9
-                    height: 9
-                    radius: 4.5
-                    color: "#4ADE80"
+                    anchors.fill: parent
+                    visible: root.wide
+                    radius: 24
+                    color: "#131318"
+                    border.color: "#23232B"
+                }
+
+                ColumnLayout {
+                    id: hero
+
+                    anchors.fill: parent
+                    spacing: 0
+
+                    RowLayout {
+                        Layout.alignment: Qt.AlignHCenter
+                        Layout.topMargin: root.wide ? 28 : 12
+                        spacing: 10
+
+                        Rectangle {
+                            Layout.preferredWidth: 19
+                            Layout.preferredHeight: 19
+                            visible: root.connected
+                            radius: 9.5
+                            color: "#294ADE80"
+
+                            Rectangle {
+                                anchors.centerIn: parent
+                                width: 9
+                                height: 9
+                                radius: 4.5
+                                color: "#4ADE80"
+                            }
+                        }
+
+                        Text {
+                            text: root.connected ? qsTr("You are connected")
+                                                 : root.inProgress ? root.progressTitle : qsTr("You are not connected")
+                            color: "#F4F4F5"
+                            font.family: AmneziaStyle.fontFamily
+                            font.pixelSize: 22
+                            font.weight: Font.ExtraBold
+                        }
+                    }
+
+                    Text {
+                        Layout.alignment: Qt.AlignHCenter
+                        Layout.topMargin: 4
+                        Layout.preferredHeight: 26
+                        verticalAlignment: Text.AlignVCenter
+
+                        text: root.connected ? root.clockText()
+                                             : !root.inProgress ? qsTr("Tap the button to connect")
+                                                                : root.progressNote
+                        color: root.connected ? "#FDBA74" : "#A1A1AA"
+                        font.family: AmneziaStyle.fontFamily
+                        font.pixelSize: root.connected ? 16 : 14
+                        font.weight: root.connected ? Font.DemiBold : Font.Normal
+                    }
+
+                    Item {
+                        Layout.fillWidth: true
+                        Layout.fillHeight: true
+                        Layout.minimumHeight: 120
+                        Layout.topMargin: 12
+                        Layout.bottomMargin: 12
+
+                        ConnectButton {
+                            anchors.centerIn: parent
+                            width: Math.min(root.wide ? 230 : implicitWidth, parent.width / 1.4, parent.height / 1.4)
+                            height: width
+                        }
+                    }
                 }
             }
 
-            Text {
-                text: root.connected ? qsTr("You are connected")
-                                     : root.inProgress ? root.progressTitle : qsTr("You are not connected")
-                color: "#F4F4F5"
-                font.family: AmneziaStyle.fontFamily
-                font.pixelSize: 22
-                font.weight: Font.ExtraBold
-            }
-        }
+            GridLayout {
+                Layout.fillWidth: true
+                Layout.fillHeight: root.wide
+                Layout.preferredWidth: 10
 
-        Text {
-            Layout.alignment: Qt.AlignHCenter
-            Layout.topMargin: 4
-            Layout.preferredHeight: 26
-            verticalAlignment: Text.AlignVCenter
+                columns: 1
+                rowSpacing: 0
 
-            text: root.connected ? root.clockText()
-                                 : !root.inProgress ? qsTr("Tap the button to connect")
-                                                    : root.progressNote
-            color: root.connected ? "#FDBA74" : "#A1A1AA"
-            font.family: AmneziaStyle.fontFamily
-            font.pixelSize: root.connected ? 16 : 14
-            font.weight: root.connected ? Font.DemiBold : Font.Normal
-        }
-
-        Item {
-            Layout.fillWidth: true
-            Layout.fillHeight: true
-            Layout.minimumHeight: 120
-            Layout.topMargin: 12
-            Layout.bottomMargin: 12
-
-            ConnectButton {
-                anchors.centerIn: parent
-                width: Math.min(implicitWidth, parent.width / 1.4, parent.height / 1.4)
-                height: width
-            }
-        }
-
-        RowLayout {
-            Layout.fillWidth: true
-            spacing: 0
-
-            Repeater {
-                model: [
-                    { icon: "qrc:/images/controls/traffic-down.svg", label: qsTr("Download") },
-                    { icon: "qrc:/images/controls/traffic-up.svg", label: qsTr("Upload") }
-                ]
-
-                Item {
+                RowLayout {
                     Layout.fillWidth: true
-                    Layout.preferredWidth: 1
-                    Layout.preferredHeight: 48
+                    Layout.row: root.wide ? 1 : 0
+                    Layout.topMargin: root.wide ? 12 : 0
+                    spacing: root.wide ? 12 : 0
 
-                    Rectangle {
-                        anchors.left: parent.left
-                        anchors.verticalCenter: parent.verticalCenter
-                        width: 1
-                        height: 32
-                        visible: index === 1
-                        color: "#26262E"
-                    }
+                    Repeater {
+                        model: [
+                            { icon: "qrc:/images/controls/traffic-down.svg", label: qsTr("Download") },
+                            { icon: "qrc:/images/controls/traffic-up.svg", label: qsTr("Upload") }
+                        ]
 
-                    RowLayout {
-                        anchors.centerIn: parent
-                        spacing: 10
+                        Item {
+                            Layout.fillWidth: true
+                            Layout.preferredWidth: 1
+                            Layout.preferredHeight: root.wide ? 88 : 48
 
-                        IconImage {
-                            Layout.preferredWidth: 20
-                            Layout.preferredHeight: 20
-                            source: modelData.icon
-                            sourceSize: Qt.size(20, 20)
-                            color: root.connected ? "#FB923C" : "#6B6B75"
-                        }
+                            Rectangle {
+                                anchors.fill: parent
+                                visible: root.wide
+                                radius: 20
+                                color: "#16161B"
+                                border.color: "#23232B"
+                            }
 
-                        ColumnLayout {
-                            Layout.preferredWidth: 84
-                            spacing: 0
-
-                            Text {
-                                Layout.fillWidth: true
-                                horizontalAlignment: Text.AlignLeft
-                                text: modelData.label
-                                color: "#A1A1AA"
-                                font.family: AmneziaStyle.fontFamily
-                                font.pixelSize: 12
+                            Rectangle {
+                                anchors.left: parent.left
+                                anchors.verticalCenter: parent.verticalCenter
+                                width: 1
+                                height: 32
+                                visible: index === 1 && !root.wide
+                                color: "#26262E"
                             }
 
                             RowLayout {
-                                id: speedRow
+                                anchors.centerIn: parent
+                                spacing: 10
 
-                                property real mbps: index === 0 ? ConnectionController.downloadMbps : ConnectionController.uploadMbps
-
-                                Behavior on mbps {
-                                    NumberAnimation { duration: 500; easing.type: Easing.InOutSine }
+                                IconImage {
+                                    Layout.preferredWidth: 20
+                                    Layout.preferredHeight: 20
+                                    source: modelData.icon
+                                    sourceSize: Qt.size(20, 20)
+                                    color: root.connected ? "#FB923C" : "#6B6B75"
                                 }
 
+                                ColumnLayout {
+                                    Layout.preferredWidth: 84
+                                    spacing: 0
+
+                                    Text {
+                                        Layout.fillWidth: true
+                                        horizontalAlignment: Text.AlignLeft
+                                        text: modelData.label
+                                        color: "#A1A1AA"
+                                        font.family: AmneziaStyle.fontFamily
+                                        font.pixelSize: 12
+                                    }
+
+                                    RowLayout {
+                                        id: speedRow
+
+                                        property real mbps: index === 0 ? ConnectionController.downloadMbps : ConnectionController.uploadMbps
+
+                                        Behavior on mbps {
+                                            NumberAnimation { duration: 500; easing.type: Easing.InOutSine }
+                                        }
+
+                                        Layout.fillWidth: true
+                                        spacing: 4
+
+                                        Text {
+                                            text: root.connected ? root.speedNumber(speedRow.mbps) : "—"
+                                            color: "#F4F4F5"
+                                            font.family: AmneziaStyle.fontFamily
+                                            font.pixelSize: 15
+                                            font.weight: Font.Bold
+                                            font.features: { "tnum": 1 }
+                                        }
+
+                                        Text {
+                                            Layout.fillWidth: true
+                                            visible: root.connected
+                                            horizontalAlignment: Text.AlignLeft
+                                            text: speedRow.mbps < 1 ? "Kbps" : "Mbps"
+                                            color: "#A1A1AA"
+                                            font.family: AmneziaStyle.fontFamily
+                                            font.pixelSize: 12
+                                        }
+
+                                        Item {
+                                            Layout.fillWidth: true
+                                            visible: !root.connected
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+
+                Rectangle {
+                    Layout.fillWidth: true
+                    Layout.row: root.wide ? 0 : 1
+                    Layout.topMargin: root.wide ? 0 : 16
+                    Layout.preferredHeight: 117
+
+                    radius: 20
+                    color: "#16161B"
+                    border.color: "#23232B"
+
+                    AbstractButton {
+                        id: serverRow
+
+                        anchors.top: parent.top
+                        anchors.left: parent.left
+                        anchors.right: parent.right
+                        height: 66
+
+                        leftPadding: 16
+                        rightPadding: 16
+                        opacity: down ? 0.6 : 1
+                        Accessible.name: changeLabel.text
+
+                        contentItem: RowLayout {
+                            spacing: 12
+
+                            ProtocolBadge {
+                                Layout.preferredWidth: 40
+                                Layout.preferredHeight: 40
+                                visible: !LocationController.available && root.serverFlag === ""
+                                protocol: root.protocolName
+                            }
+
+                            FlagIcon {
+                                Layout.preferredWidth: 40
+                                Layout.preferredHeight: 40
+                                visible: LocationController.available || root.serverFlag !== ""
+                                code: LocationController.available ? root.location.code : root.serverFlag
+                                automatic: LocationController.available && LocationController.currentId === "" && root.location.code === ""
+                            }
+
+                            ColumnLayout {
                                 Layout.fillWidth: true
-                                spacing: 4
+                                spacing: 0
 
                                 Text {
-                                    text: root.connected ? root.speedNumber(speedRow.mbps) : "—"
+                                    Layout.fillWidth: true
+                                    horizontalAlignment: Text.AlignLeft
+                                    elide: Text.ElideRight
+                                    text: LocationController.available ? (root.location.title || qsTr("Automatic")) : root.serverName
                                     color: "#F4F4F5"
                                     font.family: AmneziaStyle.fontFamily
                                     font.pixelSize: 15
                                     font.weight: Font.Bold
-                                    font.features: { "tnum": 1 }
                                 }
 
                                 Text {
                                     Layout.fillWidth: true
-                                    visible: root.connected
                                     horizontalAlignment: Text.AlignLeft
-                                    text: speedRow.mbps < 1 ? "Kbps" : "Mbps"
+                                    elide: Text.ElideRight
+                                    text: LocationController.available ? root.locationNote : root.protocolName
                                     color: "#A1A1AA"
                                     font.family: AmneziaStyle.fontFamily
                                     font.pixelSize: 12
                                 }
+                            }
 
-                                Item {
-                                    Layout.fillWidth: true
-                                    visible: !root.connected
+                            Text {
+                                id: changeLabel
+
+                                text: LocationController.available ? qsTr("Change country") : qsTr("Change server")
+                                color: "#FDBA74"
+                                font.family: AmneziaStyle.fontFamily
+                                font.pixelSize: 13
+                                font.weight: Font.DemiBold
+                            }
+
+                            IconImage {
+                                Layout.preferredWidth: 18
+                                Layout.preferredHeight: 18
+                                source: "qrc:/images/controls/chevron-right.svg"
+                                sourceSize: Qt.size(18, 18)
+                                rotation: root.rightToLeft ? 180 : 0
+                                color: "#8B8B94"
+                            }
+                        }
+
+                        onClicked: root.serversTabRequested()
+                    }
+
+                    Rectangle {
+                        anchors.top: serverRow.bottom
+                        anchors.left: parent.left
+                        anchors.right: parent.right
+                        anchors.leftMargin: 16
+                        anchors.rightMargin: 16
+                        height: 1
+                        color: "#23232B"
+                    }
+
+                    AbstractButton {
+                        anchors.bottom: parent.bottom
+                        anchors.left: parent.left
+                        anchors.right: parent.right
+                        height: 50
+
+                        leftPadding: 16
+                        rightPadding: 16
+                        opacity: down ? 0.6 : 1
+                        Accessible.name: qsTr("Ping")
+
+                        contentItem: RowLayout {
+                            spacing: 12
+
+                            Item {
+                                Layout.preferredWidth: 40
+                                Layout.preferredHeight: 20
+
+                                IconImage {
+                                    anchors.centerIn: parent
+                                    width: 20
+                                    height: 20
+                                    source: "qrc:/images/controls/gauge.svg"
+                                    sourceSize: Qt.size(20, 20)
+                                    color: root.connected ? "#FB923C" : "#A1A1AA"
                                 }
+                            }
+
+                            Text {
+                                Layout.fillWidth: true
+                                horizontalAlignment: Text.AlignLeft
+                                elide: Text.ElideRight
+                                text: qsTr("Ping")
+                                color: "#F4F4F5"
+                                font.family: AmneziaStyle.fontFamily
+                                font.pixelSize: 14
+                                font.weight: Font.Medium
+                            }
+
+                            Text {
+                                text: LatencyController.measuring ? qsTr("Measuring…") : root.latency > 0 ? root.localDigits(String(root.latency)) + " ms"
+                                      : root.latency < 0 ? qsTr("No response") : root.connected && LatencyController.available ? qsTr("Tap to check") : "—"
+                                color: LatencyController.measuring || root.latency === 0 ? "#A1A1AA" : root.latency > 0 && root.latency < 150 ? "#4ADE80"
+                                       : root.latency > 0 && root.latency < 300 ? "#FDBA74" : "#F87171"
+                                font.family: AmneziaStyle.fontFamily
+                                font.pixelSize: 14
+                                font.weight: Font.Bold
+                                font.features: { "tnum": 1 }
+                            }
+                        }
+
+                        onClicked: LatencyController.measure()
+                    }
+                }
+
+                RowLayout {
+                    id: subscriptionTiles
+
+                    readonly property int usagePercent: root.subscription.usagePercent ?? -1
+                    readonly property int daysLeft: root.subscription.daysLeft ?? -1
+
+                    Layout.fillWidth: true
+                    Layout.fillHeight: false
+                    Layout.topMargin: 12
+
+                    Layout.row: 2
+
+                    visible: !root.wide && root.subscription.usedText !== undefined && !root.subscriptionEnded
+                    spacing: 10
+
+                    SubscriptionTile {
+                        text: qsTr("Data left")
+                        value: root.subscription.remainingText || qsTr("Unlimited")
+                        note: root.subscription.quotaText ? qsTr("of %1").arg(root.subscription.quotaText) : qsTr("%1 used").arg(root.subscription.usedText)
+                        percentLeft: subscriptionTiles.usagePercent < 0 ? -1 : 100 - subscriptionTiles.usagePercent
+                        low: subscriptionTiles.usagePercent > 80
+                        critical: subscriptionTiles.usagePercent > 95
+
+                        onClicked: PageController.goToPage(PageEnum.PageSettingsAccount)
+                    }
+
+                    SubscriptionTile {
+                        text: qsTr("Time left")
+                        value: subscriptionTiles.daysLeft < 0 ? qsTr("Unlimited") : subscriptionTiles.daysLeft === 0 ? qsTr("Last day")
+                               : subscriptionTiles.daysLeft === 1 ? root.localDigits(qsTr("1 day")) : root.localDigits(qsTr("%1 days").arg(subscriptionTiles.daysLeft))
+                        note: root.subscription.expiryText ? qsTr("until %1").arg(root.subscription.expiryText)
+                              : root.subscription.holdDays > 0 ? qsTr("From the first connection") : qsTr("No expiry date")
+                        low: subscriptionTiles.daysLeft >= 0 && subscriptionTiles.daysLeft <= 5
+                        critical: subscriptionTiles.daysLeft <= 1
+
+                        onClicked: PageController.goToPage(PageEnum.PageSettingsAccount)
+                    }
+                }
+
+                AbstractButton {
+                    id: endedCard
+
+                    Layout.fillWidth: true
+                    Layout.row: 3
+                    Layout.topMargin: 12
+
+                    visible: root.subscriptionEnded
+                    padding: 16
+                    opacity: down ? 0.6 : 1
+                    Accessible.name: endedTitle.text
+
+                    background: Rectangle {
+                        radius: 20
+                        color: "#1FF87171"
+                        border.color: "#80F87171"
+                    }
+
+                    contentItem: RowLayout {
+                        spacing: 14
+
+                        IconImage {
+                            Layout.preferredWidth: 24
+                            Layout.preferredHeight: 24
+                            source: "qrc:/images/controls/x-circle.svg"
+                            sourceSize: Qt.size(24, 24)
+                            color: "#F87171"
+                        }
+
+                        ColumnLayout {
+                            Layout.fillWidth: true
+                            spacing: 1
+
+                            Text {
+                                id: endedTitle
+
+                                Layout.fillWidth: true
+                                horizontalAlignment: Text.AlignLeft
+                                wrapMode: Text.WordWrap
+                                text: root.subscription.status === "dataEnded" ? qsTr("Your subscription is out of data")
+                                      : root.subscription.status === "expired" ? qsTr("Your subscription time is up") : qsTr("Your subscription is disabled")
+                                color: "#F4F4F5"
+                                font.family: AmneziaStyle.fontFamily
+                                font.pixelSize: 15
+                                font.weight: Font.Bold
+                            }
+
+                            Text {
+                                Layout.fillWidth: true
+                                horizontalAlignment: Text.AlignLeft
+                                wrapMode: Text.WordWrap
+                                text: root.subscription.status === "disabled" ? qsTr("Message your seller to find out why") : qsTr("Message your seller to renew it")
+                                color: "#FCA5A5"
+                                font.family: AmneziaStyle.fontFamily
+                                font.pixelSize: 12
                             }
                         }
                     }
+
+                    onClicked: PageController.goToPage(PageEnum.PageSettingsAccount)
                 }
-            }
-        }
 
-        Rectangle {
-            Layout.fillWidth: true
-            Layout.topMargin: 16
-            Layout.preferredHeight: 117
+                SettingsGroup {
+                    Layout.row: 4
+                    Layout.topMargin: 20
 
-            radius: 20
-            color: "#16161B"
-            border.color: "#23232B"
+                    visible: root.wide
+                    title: qsTr("Connection details")
 
-            AbstractButton {
-                id: serverRow
+                    SettingsRow {
+                        iconSource: "qrc:/images/controls/shield-check.svg"
+                        text: qsTr("Connection method")
+                        value: root.protocolName
 
-                anchors.top: parent.top
-                anchors.left: parent.left
-                anchors.right: parent.right
-                height: 66
-
-                leftPadding: 16
-                rightPadding: 16
-                opacity: down ? 0.6 : 1
-                Accessible.name: changeLabel.text
-
-                contentItem: RowLayout {
-                    spacing: 12
-
-                    ProtocolBadge {
-                        Layout.preferredWidth: 40
-                        Layout.preferredHeight: 40
-                        visible: !LocationController.available && root.serverFlag === ""
-                        protocol: root.protocolName
+                        onClicked: root.serversTabRequested()
                     }
 
-                    FlagIcon {
-                        Layout.preferredWidth: 40
-                        Layout.preferredHeight: 40
-                        visible: LocationController.available || root.serverFlag !== ""
-                        code: LocationController.available ? root.location.code : root.serverFlag
-                        automatic: LocationController.available && LocationController.currentId === "" && root.location.code === ""
-                    }
+                    SettingsRow {
+                        iconSource: "qrc:/images/controls/server.svg"
+                        text: qsTr("DNS server")
+                        value: SettingsController.primaryDns === "" ? qsTr("Default") : SettingsController.primaryDns
 
-                    ColumnLayout {
-                        Layout.fillWidth: true
-                        spacing: 0
-
-                        Text {
-                            Layout.fillWidth: true
-                            horizontalAlignment: Text.AlignLeft
-                            elide: Text.ElideRight
-                            text: LocationController.available ? (root.location.title || qsTr("Automatic")) : root.serverName
-                            color: "#F4F4F5"
-                            font.family: AmneziaStyle.fontFamily
-                            font.pixelSize: 15
-                            font.weight: Font.Bold
-                        }
-
-                        Text {
-                            Layout.fillWidth: true
-                            horizontalAlignment: Text.AlignLeft
-                            elide: Text.ElideRight
-                            text: LocationController.available ? root.locationNote : root.protocolName
-                            color: "#A1A1AA"
-                            font.family: AmneziaStyle.fontFamily
-                            font.pixelSize: 12
-                        }
-                    }
-
-                    Text {
-                        id: changeLabel
-
-                        text: LocationController.available ? qsTr("Change country") : qsTr("Change server")
-                        color: "#FDBA74"
-                        font.family: AmneziaStyle.fontFamily
-                        font.pixelSize: 13
-                        font.weight: Font.DemiBold
-                    }
-
-                    IconImage {
-                        Layout.preferredWidth: 18
-                        Layout.preferredHeight: 18
-                        source: "qrc:/images/controls/chevron-right.svg"
-                        sourceSize: Qt.size(18, 18)
-                        rotation: root.rightToLeft ? 180 : 0
-                        color: "#8B8B94"
+                        onClicked: PageController.goToPage(PageEnum.PageSettingsDns)
                     }
                 }
 
-                onClicked: root.serversTabRequested()
-            }
-
-            Rectangle {
-                anchors.top: serverRow.bottom
-                anchors.left: parent.left
-                anchors.right: parent.right
-                anchors.leftMargin: 16
-                anchors.rightMargin: 16
-                height: 1
-                color: "#23232B"
-            }
-
-            AbstractButton {
-                anchors.bottom: parent.bottom
-                anchors.left: parent.left
-                anchors.right: parent.right
-                height: 50
-
-                leftPadding: 16
-                rightPadding: 16
-                opacity: down ? 0.6 : 1
-                Accessible.name: qsTr("Ping")
-
-                contentItem: RowLayout {
-                    spacing: 12
-
-                    Item {
-                        Layout.preferredWidth: 40
-                        Layout.preferredHeight: 20
-
-                        IconImage {
-                            anchors.centerIn: parent
-                            width: 20
-                            height: 20
-                            source: "qrc:/images/controls/gauge.svg"
-                            sourceSize: Qt.size(20, 20)
-                            color: root.connected ? "#FB923C" : "#A1A1AA"
-                        }
-                    }
-
-                    Text {
-                        Layout.fillWidth: true
-                        horizontalAlignment: Text.AlignLeft
-                        elide: Text.ElideRight
-                        text: qsTr("Ping")
-                        color: "#F4F4F5"
-                        font.family: AmneziaStyle.fontFamily
-                        font.pixelSize: 14
-                        font.weight: Font.Medium
-                    }
-
-                    Text {
-                        text: LatencyController.measuring ? qsTr("Measuring…") : root.latency > 0 ? root.localDigits(String(root.latency)) + " ms"
-                              : root.latency < 0 ? qsTr("No response") : root.connected && LatencyController.available ? qsTr("Tap to check") : "—"
-                        color: LatencyController.measuring || root.latency === 0 ? "#A1A1AA" : root.latency > 0 && root.latency < 150 ? "#4ADE80"
-                               : root.latency > 0 && root.latency < 300 ? "#FDBA74" : "#F87171"
-                        font.family: AmneziaStyle.fontFamily
-                        font.pixelSize: 14
-                        font.weight: Font.Bold
-                        font.features: { "tnum": 1 }
-                    }
-                }
-
-                onClicked: LatencyController.measure()
-            }
-        }
-
-        RowLayout {
-            id: subscriptionTiles
-
-            readonly property int usagePercent: root.subscription.usagePercent ?? -1
-            readonly property int daysLeft: root.subscription.daysLeft ?? -1
-
-            Layout.fillWidth: true
-            Layout.fillHeight: false
-            Layout.topMargin: 12
-
-            visible: root.subscription.usedText !== undefined && !root.subscriptionEnded
-            spacing: 10
-
-            SubscriptionTile {
-                text: qsTr("Data left")
-                value: root.subscription.remainingText || qsTr("Unlimited")
-                note: root.subscription.quotaText ? qsTr("of %1").arg(root.subscription.quotaText) : qsTr("%1 used").arg(root.subscription.usedText)
-                percentLeft: subscriptionTiles.usagePercent < 0 ? -1 : 100 - subscriptionTiles.usagePercent
-                low: subscriptionTiles.usagePercent > 80
-                critical: subscriptionTiles.usagePercent > 95
-
-                onClicked: PageController.goToPage(PageEnum.PageSettingsAccount)
-            }
-
-            SubscriptionTile {
-                text: qsTr("Time left")
-                value: subscriptionTiles.daysLeft < 0 ? qsTr("Unlimited") : subscriptionTiles.daysLeft === 0 ? qsTr("Last day")
-                       : subscriptionTiles.daysLeft === 1 ? root.localDigits(qsTr("1 day")) : root.localDigits(qsTr("%1 days").arg(subscriptionTiles.daysLeft))
-                note: root.subscription.expiryText ? qsTr("until %1").arg(root.subscription.expiryText)
-                      : root.subscription.holdDays > 0 ? qsTr("From the first connection") : qsTr("No expiry date")
-                low: subscriptionTiles.daysLeft >= 0 && subscriptionTiles.daysLeft <= 5
-                critical: subscriptionTiles.daysLeft <= 1
-
-                onClicked: PageController.goToPage(PageEnum.PageSettingsAccount)
-            }
-        }
-
-        AbstractButton {
-            id: endedCard
-
-            Layout.fillWidth: true
-            Layout.topMargin: 12
-
-            visible: root.subscriptionEnded
-            padding: 16
-            opacity: down ? 0.6 : 1
-            Accessible.name: endedTitle.text
-
-            background: Rectangle {
-                radius: 20
-                color: "#1FF87171"
-                border.color: "#80F87171"
-            }
-
-            contentItem: RowLayout {
-                spacing: 14
-
-                IconImage {
-                    Layout.preferredWidth: 24
-                    Layout.preferredHeight: 24
-                    source: "qrc:/images/controls/x-circle.svg"
-                    sourceSize: Qt.size(24, 24)
-                    color: "#F87171"
-                }
-
-                ColumnLayout {
-                    Layout.fillWidth: true
-                    spacing: 1
-
-                    Text {
-                        id: endedTitle
-
-                        Layout.fillWidth: true
-                        horizontalAlignment: Text.AlignLeft
-                        wrapMode: Text.WordWrap
-                        text: root.subscription.status === "dataEnded" ? qsTr("Your subscription is out of data")
-                              : root.subscription.status === "expired" ? qsTr("Your subscription time is up") : qsTr("Your subscription is disabled")
-                        color: "#F4F4F5"
-                        font.family: AmneziaStyle.fontFamily
-                        font.pixelSize: 15
-                        font.weight: Font.Bold
-                    }
-
-                    Text {
-                        Layout.fillWidth: true
-                        horizontalAlignment: Text.AlignLeft
-                        wrapMode: Text.WordWrap
-                        text: root.subscription.status === "disabled" ? qsTr("Message your seller to find out why") : qsTr("Message your seller to renew it")
-                        color: "#FCA5A5"
-                        font.family: AmneziaStyle.fontFamily
-                        font.pixelSize: 12
-                    }
+                Item {
+                    Layout.row: 5
+                    Layout.fillHeight: true
+                    visible: root.wide
                 }
             }
-
-            onClicked: PageController.goToPage(PageEnum.PageSettingsAccount)
         }
     }
 }

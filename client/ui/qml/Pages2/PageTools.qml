@@ -30,7 +30,7 @@ PageType {
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.topMargin: PageController.safeAreaTopMargin + 8
-        anchors.leftMargin: 78
+        anchors.leftMargin: root.wide ? 20 : 78
         anchors.rightMargin: 20
         height: 52
 

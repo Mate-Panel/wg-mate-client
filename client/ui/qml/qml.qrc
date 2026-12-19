@@ -17,7 +17,10 @@
         <file>Components/GamepadLoader.qml</file>
         <file>Components/InstalledAppsDrawer.qml</file>
         <file>Components/QuestionDrawer.qml</file>
+        <file>Components/SideBar.qml</file>
         <file>Components/SideMenu.qml</file>
+        <file>Components/LanguageSwitch.qml</file>
+        <file>Components/WindowSize.qml</file>
         <file>Components/AddSitePanel.qml</file>
         <file>Config/GlobalConfig.qml</file>
         <file>Config/Dialogs.qml</file>

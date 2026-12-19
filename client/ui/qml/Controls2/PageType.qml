@@ -13,6 +13,7 @@ Item {
     property bool focusOnActivation: true
     property Item initialFocusItem: root
     property bool isTabBarHidden: false
+    readonly property bool wide: GC.isDesktop() && width > 620
 
     Rectangle {
         anchors.fill: parent

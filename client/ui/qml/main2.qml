@@ -43,9 +43,7 @@ Window  {
     width: GC.screenWidth
     height: GC.screenHeight
     minimumWidth: GC.isDesktop() ? 360 : 0
-    minimumHeight: GC.isDesktop() ? 640 : 0
-    maximumWidth: 600
-    maximumHeight: 800
+    minimumHeight: GC.isDesktop() ? 560 : 0
 
     flags: Qt.platform.os === "ios" ? (Qt.Window | Qt.ExpandedClientAreaHint) : Qt.Window
 
@@ -77,7 +75,11 @@ Window  {
         target: PageController
 
         function onRaiseMainWindow() {
-            root.show()
+            if (windowSizeLoader.item) {
+                windowSizeLoader.item.show()
+            } else {
+                root.show()
+            }
             root.raise()
             root.requestActivate()
         }
@@ -186,6 +188,15 @@ Window  {
             }
         }
         questionDrawer.open()
+    }
+
+    Loader {
+        id: windowSizeLoader
+
+        active: GC.isDesktop()
+        sourceComponent: WindowSize {
+            window: root
+        }
     }
 
     Loader {

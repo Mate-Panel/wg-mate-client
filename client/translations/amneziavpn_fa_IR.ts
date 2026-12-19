@@ -119,6 +119,89 @@
     </message>
 </context>
 <context>
+    <name>SideBar</name>
+    <message>
+        <source>Home</source>
+        <translation>خانه</translation>
+    </message>
+    <message>
+        <source>Servers</source>
+        <translation>سرورها</translation>
+    </message>
+    <message>
+        <source>Tools</source>
+        <translation>ابزارها</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>تنظیمات</translation>
+    </message>
+    <message>
+        <source>About us</source>
+        <translation>درباره‌ی ما</translation>
+    </message>
+    <message>
+        <source>Account</source>
+        <translation>حساب کاربری</translation>
+    </message>
+    <message>
+        <source>Download version %1</source>
+        <translation>دانلود نسخه‌ی %1</translation>
+    </message>
+    <message>
+        <source>Out of data</source>
+        <translation>حجم تمام شده</translation>
+    </message>
+    <message>
+        <source>Time is up</source>
+        <translation>زمان تمام شده</translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <translation>غیرفعال شده</translation>
+    </message>
+    <message>
+        <source>%1 left</source>
+        <translation>%1 مانده</translation>
+    </message>
+    <message>
+        <source>Unlimited data</source>
+        <translation>حجم نامحدود</translation>
+    </message>
+    <message>
+        <source>No expiry date</source>
+        <translation>بدون تاریخ انقضا</translation>
+    </message>
+    <message>
+        <source>Last day</source>
+        <translation>روز آخر</translation>
+    </message>
+    <message>
+        <source>1 day left</source>
+        <translation>1 روز مانده</translation>
+    </message>
+    <message>
+        <source>%1 days left</source>
+        <translation>%1 روز مانده</translation>
+    </message>
+    <message>
+        <source>View account</source>
+        <translation>مشاهده‌ی حساب</translation>
+    </message>
+    <message>
+        <source>Close application</source>
+        <translation>بستن برنامه</translation>
+    </message>
+    <message>
+        <source>Sign out</source>
+        <translation>خروج از حساب</translation>
+    </message>
+    <message>
+        <source>Version %1</source>
+        <translation>نسخه‌ی %1</translation>
+    </message>
+</context>
+<context>
     <name>SideMenu</name>
     <message>
         <source>Download version %1</source>
@@ -546,7 +629,7 @@
     </message>
     <message>
         <source>Server DNS (default)</source>
-        <translation>DNS سرور (پیش‌فرض)</translation>
+        <translation>پیش‌فرض سرور</translation>
     </message>
     <message>
         <source>Uses the DNS set by the server</source>
@@ -1259,6 +1342,26 @@
     <message>
         <source>From the first connection</source>
         <translation>از اولین اتصال</translation>
+    </message>
+    <message>
+        <source>Connection</source>
+        <translation>اتصال</translation>
+    </message>
+    <message>
+        <source>Connection details</source>
+        <translation>جزئیات اتصال</translation>
+    </message>
+    <message>
+        <source>Connection method</source>
+        <translation>روش اتصال</translation>
+    </message>
+    <message>
+        <source>DNS server</source>
+        <translation>سرور DNS</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>پیش‌فرض</translation>
     </message>
 </context>
 <context>

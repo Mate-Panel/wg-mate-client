@@ -155,7 +155,8 @@ Popup {
             Item {
                 id: sheet
 
-                width: parent.width
+                x: (parent.width - width) / 2
+                width: Math.min(parent.width, 560)
                 height: root.bottomY
 
                 Rectangle {

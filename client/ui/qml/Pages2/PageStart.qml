@@ -19,6 +19,21 @@ PageType {
     property bool isTabBarDisabled: false
     property bool isTabBarShown: true
     readonly property real tabBarHeight: tabBar.visible ? tabBar.height : 0
+    readonly property bool wideWindow: GC.isDesktop() && width >= 900
+
+    function openSection(page) {
+        const tabIndex = [PageEnum.PageHome, PageEnum.PageServers, PageEnum.PageTools].indexOf(page)
+        if (tabIndex >= 0) {
+            tabBar.setCurrentIndex(tabIndex)
+            tabBarStackView.goToTabBarPage(page)
+            if (page === PageEnum.PageHome) {
+                ServersUiController.setProcessedServerId(ServersUiController.defaultServerId)
+            }
+            return
+        }
+        tabBarStackView.pop(null, StackView.Immediate)
+        PageController.goToPage(page)
+    }
 
     Connections {
         target: PageController
@@ -47,14 +62,14 @@ PageType {
                 PageController.hideWindow()
                 return
             }
-            tabBarStackView.pop()
+            tabBarStackView.pop(root.wideWindow ? StackView.Immediate : StackView.PopTransition)
         }
 
         function onGoToPage(page, slide, pageProperties) {
             var pagePath = PageController.getPagePath(page)
             var properties = Object.assign({ "objectName" : pagePath }, pageProperties)
 
-            if (slide) {
+            if (slide && !root.wideWindow) {
                 tabBarStackView.push(pagePath, properties, StackView.PushTransition)
             } else {
                 tabBarStackView.push(pagePath, properties, StackView.Immediate)
@@ -111,13 +126,50 @@ PageType {
         }
     }
 
-    StackViewType {
-        id: tabBarStackView
+    Rectangle {
+        id: pane
 
         anchors.top: parent.top
         anchors.right: parent.right
-        anchors.left: parent.left
+        anchors.left: sideBar.visible ? sideBar.right : parent.left
         anchors.bottom: tabBar.top
+
+        color: "#0E0E11"
+    }
+
+    SideBar {
+        id: sideBar
+
+        anchors.top: parent.top
+        anchors.left: parent.left
+        anchors.bottom: parent.bottom
+
+        visible: root.wideWindow && root.isTabBarShown
+        enabled: !root.isControlsDisabled && !root.isTabBarDisabled
+
+        currentPagePath: {
+            const opened = tabBarStackView.depth > 1 && tabBarStackView.currentItem ? tabBarStackView.get(1, StackView.DontLoad) : null
+            const sections = [PageEnum.PageSettings, PageEnum.PageSettingsAbout, PageEnum.PageSettingsUpdate, PageEnum.PageSettingsAccount]
+            if (opened && sections.some(page => PageController.getPagePath(page) === opened.objectName)) {
+                return opened.objectName
+            }
+            return tabBarStackView.currentItem ? tabBarStackView.get(0, StackView.DontLoad)?.objectName ?? "" : ""
+        }
+
+        onPageRequested: page => root.openSection(page)
+        onLogoutRequested: logoutSheet.open()
+    }
+
+    StackViewType {
+        id: tabBarStackView
+
+        readonly property bool homeShown: currentItem !== null && currentItem.objectName === PageController.getPagePath(PageEnum.PageHome)
+        readonly property real widestContent: !GC.isDesktop() ? pane.width : !root.wideWindow ? 600 : !root.isTabBarShown ? 480 : homeShown ? 1100 : 760
+
+        anchors.top: pane.top
+        anchors.bottom: pane.bottom
+        anchors.horizontalCenter: pane.horizontalCenter
+        width: Math.min(pane.width, widestContent)
 
         enabled: !root.isControlsDisabled
 
@@ -149,7 +201,7 @@ PageType {
         anchors.left: parent.left
         anchors.bottom: parent.bottom
 
-        visible: root.isTabBarShown
+        visible: root.isTabBarShown && !root.wideWindow
                  && tabBarStackView.depth <= 1
                  && !(tabBarStackView.currentItem && tabBarStackView.currentItem.isTabBarHidden === true)
 
