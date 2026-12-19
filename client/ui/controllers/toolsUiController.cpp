@@ -46,19 +46,3 @@ void ToolsUiController::refresh()
 #endif
     emit changed();
 }
-
-bool ToolsUiController::canAddTile() const
-{
-#ifdef Q_OS_ANDROID
-    return AndroidController::instance()->canAddTile();
-#else
-    return false;
-#endif
-}
-
-void ToolsUiController::addTile() const
-{
-#ifdef Q_OS_ANDROID
-    AndroidController::instance()->addTile();
-#endif
-}

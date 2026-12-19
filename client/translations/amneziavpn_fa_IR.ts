@@ -145,7 +145,7 @@
     </message>
     <message>
         <source>The VPN disconnects, and your subscription and all servers are removed from this device. You need your subscription link to sign in again.</source>
-        <translation>VPN قطع می‌شود و اشتراک و همه‌ی سرورها از این گوشی حذف می‌شوند. برای استفاده‌ی دوباره، لینک اشتراک را لازم دارید.</translation>
+        <translation>اتصال VPN قطع می‌شود و اشتراک و همه‌ی سرورها از این گوشی حذف می‌شوند. برای استفاده‌ی دوباره، لینک اشتراک را لازم دارید.</translation>
     </message>
     <message>
         <source>Sign out and remove servers</source>
@@ -526,11 +526,31 @@
     </message>
     <message>
         <source>DNS finds the address of a website. If some sites don&apos;t open with the VPN, try another one.</source>
-        <translation>DNS آدرس سایت‌ها را پیدا می‌کند. اگر بعضی سایت‌ها با VPN باز نمی‌شوند، یکی دیگر را امتحان کنید.</translation>
+        <translation>کار DNS پیدا کردن آدرس سایت‌هاست. اگر بعضی سایت‌ها با VPN باز نمی‌شوند، یکی دیگر را امتحان کنید.</translation>
     </message>
     <message>
-        <source>Cloudflare (default)</source>
-        <translation>Cloudflare (پیش‌فرض)</translation>
+        <source>Server DNS (default)</source>
+        <translation>همان DNS سرور (پیش‌فرض)</translation>
+    </message>
+    <message>
+        <source>Uses the DNS set by the server</source>
+        <translation>بدون تغییر، همان که سرور تعیین کرده</translation>
+    </message>
+    <message>
+        <source>Maximum security (blocks malware)</source>
+        <translation>حداکثر امنیت (مسدودسازی بدافزارها)</translation>
+    </message>
+    <message>
+        <source>Kids (blocks adult content)</source>
+        <translation>حالت کودک (بدون محتوای غیراخلاقی)</translation>
+    </message>
+    <message>
+        <source>Developer (bypasses sanctions)</source>
+        <translation>توسعه‌دهنده (دور زدن تحریم‌ها)</translation>
+    </message>
+    <message>
+        <source>Blocks ads and trackers</source>
+        <translation>مسدودسازی تبلیغات و ردیاب‌ها</translation>
     </message>
     <message>
         <source>Custom</source>
@@ -542,11 +562,11 @@
     </message>
     <message>
         <source>Primary DNS</source>
-        <translation>DNS اول</translation>
+        <translation>آدرس DNS اول</translation>
     </message>
     <message>
         <source>Secondary DNS</source>
-        <translation>DNS دوم (اختیاری)</translation>
+        <translation>آدرس DNS دوم (اختیاری)</translation>
     </message>
     <message>
         <source>Save</source>
@@ -1057,12 +1077,12 @@
     <message>
         <location filename="../ui/utils/notificationHandler.cpp" line="58"/>
         <source>VPN Connected</source>
-        <translation>VPN وصل شد</translation>
+        <translation>اتصال VPN برقرار شد</translation>
     </message>
     <message>
         <location filename="../ui/utils/notificationHandler.cpp" line="65"/>
         <source>VPN Disconnected</source>
-        <translation>VPN قطع شد</translation>
+        <translation>اتصال VPN قطع شد</translation>
     </message>
     <message>
         <location filename="../ui/utils/notificationHandler.cpp" line="89"/>
@@ -1581,20 +1601,16 @@
 <context>
     <name>PageTools</name>
     <message>
+        <source>Default</source>
+        <translation>پیش‌فرض</translation>
+    </message>
+    <message>
         <source>Share over hotspot</source>
         <translation>اشتراک‌گذاری با هات‌اسپات</translation>
     </message>
     <message>
         <source>Use this VPN on other devices</source>
         <translation>استفاده در دستگاه‌های دیگر</translation>
-    </message>
-    <message>
-        <source>Quick settings button</source>
-        <translation>دکمه‌ی تنظیمات سریع</translation>
-    </message>
-    <message>
-        <source>Connect from the notification shade</source>
-        <translation>اتصال از نوار اعلان‌ها</translation>
     </message>
     <message>
         <source>Tools</source>
@@ -1772,7 +1788,7 @@
     <message>
         <location filename="../core/utils/errorStrings.cpp" line="99"/>
         <source>OpenSSL failed</source>
-        <translation>OpenSSL با خطا مواجه شد</translation>
+        <translation>خطایی در OpenSSL رخ داد</translation>
     </message>
     <message>
         <location filename="../core/utils/errorStrings.cpp" line="102"/>

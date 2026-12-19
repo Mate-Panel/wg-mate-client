@@ -50,6 +50,16 @@ ProtocolConfig OpenVpnConfigurator::processConfigWithLocalSettings(const Connect
 
     QString config = withoutUnsafeDirectives(protocolConfig.nativeConfig());
 
+    if (settings.dns.isCustom) {
+        static const QRegularExpression dnsOptions("(^|\\n)\\s*dhcp-option\\s+DNS[^\\n]*");
+        config.remove(dnsOptions);
+        config.append("\ndhcp-option DNS " + settings.dns.primaryDns);
+        if (settings.dns.secondaryDns != settings.dns.primaryDns) {
+            config.append("\ndhcp-option DNS " + settings.dns.secondaryDns);
+        }
+        config.append("\npull-filter ignore \"dhcp-option DNS\"\n");
+    }
+
     QRegularExpression regex("redirect-gateway.*");
     config.replace(regex, "");
 

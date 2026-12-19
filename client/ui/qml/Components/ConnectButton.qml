@@ -41,9 +41,9 @@ Button {
             anchors.fill: parent
             radius: width / 2
             color: AmneziaStyle.color.transparent
-            border.width: root.inProgress ? 3 : 2
-            border.color: root.inProgress ? "#26262E" : "#7C4A22"
-            opacity: root.connected || root.inProgress ? 1 : 0
+            border.width: 3
+            border.color: "#26262E"
+            opacity: root.inProgress ? 1 : 0
 
             Behavior on opacity {
                 NumberAnimation { duration: 250 }
@@ -80,6 +80,46 @@ Button {
             }
         }
 
+        Item {
+            anchors.centerIn: parent
+            width: root.width * 1.4
+            height: width
+            opacity: root.connected ? 1 : 0
+
+            Behavior on opacity {
+                NumberAnimation { duration: 400 }
+            }
+
+            Repeater {
+                model: 3
+
+                Rectangle {
+                    id: wave
+
+                    anchors.fill: parent
+                    radius: width / 2
+                    color: AmneziaStyle.color.transparent
+                    border.width: 2.5
+                    border.color: "#FB923C"
+                    opacity: 0
+
+                    SequentialAnimation {
+                        running: root.animating
+                        onStopped: wave.opacity = 0
+
+                        PauseAnimation { duration: index * 1200 }
+
+                        ParallelAnimation {
+                            loops: Animation.Infinite
+
+                            NumberAnimation { target: wave; property: "scale"; from: 0.58; to: 1; duration: 3600 }
+                            NumberAnimation { target: wave; property: "opacity"; from: 0.5; to: 0; duration: 3600 }
+                        }
+                    }
+                }
+            }
+        }
+
         FocusRingType {
             radius: root.width / 2
             accent: true
@@ -97,58 +137,6 @@ Button {
 
             Behavior on color {
                 ColorAnimation { duration: 250 }
-            }
-        }
-
-        Item {
-            anchors.centerIn: parent
-            width: root.coreSize
-            height: root.coreSize
-            opacity: root.connected ? 1 : 0
-
-            Behavior on opacity {
-                NumberAnimation { duration: 250 }
-            }
-
-            Repeater {
-                model: 3
-
-                Rectangle {
-                    id: wave
-
-                    anchors.fill: parent
-                    radius: width / 2
-                    color: "#FFEDD5"
-                    opacity: 0
-
-                    SequentialAnimation {
-                        running: root.animating
-
-                        PauseAnimation { duration: index * 1200 }
-
-                        ParallelAnimation {
-                            loops: 3
-
-                            NumberAnimation {
-                                target: wave
-                                property: "scale"
-                                from: 0.3
-                                to: 1
-                                duration: 3600
-                                easing.type: Easing.OutSine
-                            }
-
-                            NumberAnimation {
-                                target: wave
-                                property: "opacity"
-                                from: 0.38
-                                to: 0
-                                duration: 3600
-                                easing.type: Easing.InOutSine
-                            }
-                        }
-                    }
-                }
             }
         }
 

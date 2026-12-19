@@ -61,8 +61,6 @@ public:
     bool isLanSharingEnabled();
     void setLanSharingEnabled(bool enabled);
     QStringList getLanAddresses();
-    bool canAddTile();
-    void addTile();
     void setAppLanguage(const QString &tag);
     bool requestAuthentication();
     void sendTouch(float x, float y);

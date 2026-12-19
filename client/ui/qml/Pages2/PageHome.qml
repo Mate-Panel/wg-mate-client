@@ -217,7 +217,7 @@ PageType {
 
             ConnectButton {
                 anchors.centerIn: parent
-                width: Math.min(implicitWidth, parent.width, parent.height)
+                width: Math.min(implicitWidth, parent.width / 1.4, parent.height / 1.4)
                 height: width
             }
         }

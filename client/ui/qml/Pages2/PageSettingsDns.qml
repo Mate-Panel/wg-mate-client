@@ -14,9 +14,14 @@ PageType {
     id: root
 
     readonly property var presets: [
-        { name: qsTr("Cloudflare (default)"), primary: "1.1.1.1", secondary: "1.0.0.1" },
-        { name: "Google", primary: "8.8.8.8", secondary: "8.8.4.4" },
-        { name: "Quad9", primary: "9.9.9.9", secondary: "149.112.112.112" }
+        { name: qsTr("Server DNS (default)"), icon: "server", primary: "", secondary: "" },
+        { name: qsTr("Maximum security (blocks malware)"), icon: "shield-check", primary: "1.1.1.2", secondary: "1.0.0.2" },
+        { name: qsTr("Kids (blocks adult content)"), icon: "users", primary: "1.1.1.3", secondary: "1.0.0.3" },
+        { name: qsTr("Developer (bypasses sanctions)"), icon: "code", primary: "178.22.122.100", secondary: "" },
+        { name: qsTr("Blocks ads and trackers"), icon: "eye-off", primary: "94.140.14.14", secondary: "94.140.15.15" },
+        { name: "Cloudflare", icon: "globe-2", primary: "1.1.1.1", secondary: "1.0.0.1" },
+        { name: "Google", icon: "globe-2", primary: "8.8.8.8", secondary: "8.8.4.4" },
+        { name: "Quad9", icon: "globe-2", primary: "9.9.9.9", secondary: "149.112.112.112" }
     ]
 
     property int selectedIndex: {
@@ -86,9 +91,11 @@ PageType {
                     model: root.presets
 
                     SettingsRow {
+                        iconSource: "qrc:/images/controls/" + modelData.icon + ".svg"
                         text: modelData.name
-                        note: modelData.primary + " , " + modelData.secondary
-                        isRadio: true
+                        note: modelData.primary === "" ? qsTr("Uses the DNS set by the server")
+                                                       : [modelData.primary, modelData.secondary].filter(Boolean).join(" · ")
+                        isCheck: true
                         switchedOn: root.selectedIndex === index
 
                         onClicked: {
@@ -99,9 +106,10 @@ PageType {
                 }
 
                 SettingsRow {
+                    iconSource: "qrc:/images/controls/settings-2.svg"
                     text: qsTr("Custom")
                     note: qsTr("Enter the address yourself")
-                    isRadio: true
+                    isCheck: true
                     switchedOn: root.selectedIndex === root.presets.length
 
                     onClicked: root.selectedIndex = root.presets.length
@@ -149,7 +157,7 @@ PageType {
                             return
                         }
                         primaryDns.errorText = ""
-                        if (!secondaryDns.textField.acceptableInput || secondaryDns.textField.text === "") {
+                        if (!secondaryDns.textField.acceptableInput && secondaryDns.textField.text !== "") {
                             secondaryDns.errorText = qsTr("Enter a valid address")
                             return
                         }

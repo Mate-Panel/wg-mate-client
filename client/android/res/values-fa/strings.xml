@@ -13,7 +13,7 @@
     <string name="no">خیر</string>
     <string name="serverNotResponding">سرور جواب نداد. سرور یا روش اتصال دیگری را امتحان کنید.</string>
     <string name="vpnGranted">اجازه‌ی VPN داده شد</string>
-    <string name="vpnSetupFailed">VPN راه‌اندازی نشد</string>
+    <string name="vpnSetupFailed">راه‌اندازی VPN انجام نشد</string>
     <string name="vpnSetupFailedMessage">برای اتصال با Matelink این کارها را انجام دهید:\n\n- به برنامه اجازه دهید اتصال VPN بسازد\n- در تنظیمات VPN گوشی، گزینه‌ی «VPN همیشه روشن» را برای برنامه‌های دیگر خاموش کنید</string>
     <string name="openVpnSettings">تنظیمات VPN</string>
     <string name="notificationChannelDescription">وضعیت اتصال Matelink</string>

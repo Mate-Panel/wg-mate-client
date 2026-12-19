@@ -1,9 +1,11 @@
 package org.amnezia.vpn.protocol.openvpn
 
 import android.net.VpnService.Builder
+import kotlin.concurrent.thread
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import net.openvpn.ovpn3.ClientAPI_Config
 import org.amnezia.vpn.protocol.BadConfigException
@@ -17,10 +19,13 @@ import org.amnezia.vpn.util.net.getLocalNetworks
 import org.amnezia.vpn.util.net.parseInetAddress
 import org.json.JSONObject
 
+private const val STOP_RETRY_DELAY = 100L
+
 open class OpenVpn : Protocol() {
 
     private var openVpnClient: OpenVpnClient? = null
     private lateinit var scope: CoroutineScope
+    private var connectThread: Thread? = null
 
     override val statistics: Statistics
         get() {
@@ -74,7 +79,7 @@ open class OpenVpn : Protocol() {
                 configBuilder.configSplitTunneling(config)
                 configBuilder.configAppSplitTunneling(config)
 
-                scope.launch {
+                connectThread = thread(name = "OpenVpnConnect") {
                     val status = client.connect()
                     if (status.error) {
                         state.value = DISCONNECTED
@@ -89,8 +94,15 @@ open class OpenVpn : Protocol() {
     }
 
     override fun stopVpn() {
-        openVpnClient?.stop()
+        val client = openVpnClient ?: return
+        val thread = connectThread
         openVpnClient = null
+        scope.launch {
+            while (thread?.isAlive == true) {
+                client.stop()
+                delay(STOP_RETRY_DELAY)
+            }
+        }
     }
 
     override fun reconnectVpn(vpnBuilder: Builder, protect: (Int) -> Boolean) {

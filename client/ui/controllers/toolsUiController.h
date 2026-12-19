@@ -22,8 +22,6 @@ public:
 
 public slots:
     void refresh();
-    bool canAddTile() const;
-    void addTile() const;
 
 signals:
     void changed();

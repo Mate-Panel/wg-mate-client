@@ -17,6 +17,7 @@ AbstractButton {
     property bool showArrow: true
     property bool isSwitch: false
     property bool isRadio: false
+    property bool isCheck: false
     property bool interactive: true
     property bool switchedOn: false
     property bool showSeparator: true
@@ -67,7 +68,7 @@ AbstractButton {
             visible: root.iconSource !== ""
             source: root.iconSource
             sourceSize: Qt.size(20, 20)
-            color: root.destructive ? "#F87171" : "#A1A1AA"
+            color: root.destructive ? "#F87171" : root.isCheck && root.switchedOn ? "#FB923C" : "#A1A1AA"
         }
 
         ColumnLayout {
@@ -136,11 +137,21 @@ AbstractButton {
         IconImage {
             Layout.preferredWidth: 18
             Layout.preferredHeight: 18
-            visible: root.showArrow && !root.isSwitch && !root.isRadio
+            visible: root.showArrow && !root.isSwitch && !root.isRadio && !root.isCheck
             source: "qrc:/images/controls/chevron-right.svg"
             sourceSize: Qt.size(18, 18)
             rotation: AmneziaStyle.isRightToLeft ? 180 : 0
             color: "#8B8B94"
+        }
+
+        IconImage {
+            Layout.preferredWidth: 20
+            Layout.preferredHeight: 20
+            visible: root.isCheck
+            opacity: root.switchedOn ? 1 : 0
+            source: "qrc:/images/controls/check.svg"
+            sourceSize: Qt.size(20, 20)
+            color: "#FB923C"
         }
     }
 

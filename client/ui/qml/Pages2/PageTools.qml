@@ -94,7 +94,7 @@ PageType {
                     iconSource: "qrc:/images/controls/server.svg"
                     text: qsTr("DNS server")
                     note: qsTr("For sites that don't open")
-                    value: SettingsController.primaryDns
+                    value: SettingsController.primaryDns === "" ? qsTr("Default") : SettingsController.primaryDns
 
                     onClicked: PageController.goToPage(PageEnum.PageSettingsDns)
                 }
@@ -107,16 +107,6 @@ PageType {
                     value: root.stateText(ToolsController.lanSharing)
 
                     onClicked: PageController.goToPage(PageEnum.PageToolsLanSharing)
-                }
-
-                SettingsRow {
-                    visible: ToolsController.canAddTile()
-                    showArrow: false
-                    iconSource: "qrc:/images/controls/plus.svg"
-                    text: qsTr("Quick settings button")
-                    note: qsTr("Connect from the notification shade")
-
-                    onClicked: ToolsController.addTile()
                 }
             }
         }

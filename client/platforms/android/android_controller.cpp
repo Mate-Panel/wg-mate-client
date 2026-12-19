@@ -359,16 +359,6 @@ QStringList AndroidController::getLanAddresses()
     return callActivityMethod<jstring>("getLanAddresses", "()Ljava/lang/String;").toString().split(',', Qt::SkipEmptyParts);
 }
 
-bool AndroidController::canAddTile()
-{
-    return callActivityMethod<jboolean>("canAddTile", "()Z");
-}
-
-void AndroidController::addTile()
-{
-    callActivityMethod("addTile", "()V");
-}
-
 bool AndroidController::requestAuthentication()
 {
     QEventLoop wait;

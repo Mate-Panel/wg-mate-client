@@ -37,6 +37,7 @@ namespace amnezia
     {
         QString primaryDns;
         QString secondaryDns;
+        bool isCustom = false;
     };
 
     struct SplitTunnelingSettings

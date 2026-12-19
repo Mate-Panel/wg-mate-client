@@ -65,8 +65,7 @@ void SecureAppSettingsRepository::setAllowedDnsServers(const QStringList &server
 
 QString SecureAppSettingsRepository::primaryDns() const
 {
-    constexpr char cloudFlareNs1[] = "1.1.1.1";
-    return value("Conf/primaryDns", cloudFlareNs1).toString();
+    return value("Conf/primaryDns").toString();
 }
 
 void SecureAppSettingsRepository::setPrimaryDns(const QString &dns)
@@ -76,8 +75,7 @@ void SecureAppSettingsRepository::setPrimaryDns(const QString &dns)
 
 QString SecureAppSettingsRepository::secondaryDns() const
 {
-    constexpr char cloudFlareNs2[] = "1.0.0.1";
-    return value("Conf/secondaryDns", cloudFlareNs2).toString();
+    return value("Conf/secondaryDns").toString();
 }
 
 void SecureAppSettingsRepository::setSecondaryDns(const QString &dns)

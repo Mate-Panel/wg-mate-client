@@ -122,8 +122,8 @@ ErrorCode ConnectionController::prepareConnection(const QString &serverId,
     QString description;
 
     const auto kind = m_serversRepository->serverKind(serverId);
-    const QString primaryDns = m_appSettingsRepository->primaryDns();
-    const QString secondaryDns = m_appSettingsRepository->secondaryDns();
+    const QString primaryDns = QStringLiteral("1.1.1.1");
+    const QString secondaryDns = QStringLiteral("1.0.0.1");
     switch (kind) {
     case serverConfigUtils::ConfigType::SelfHostedAdmin: {
         const auto cfg = m_serversRepository->selfHostedAdminConfig(serverId);
@@ -162,6 +162,12 @@ ErrorCode ConnectionController::prepareConnection(const QString &serverId,
 
     if (!containerConfigModel.protocolConfig.hasClientConfig()) {
         return ErrorCode::InternalError;
+    }
+
+    const QString customDns = m_appSettingsRepository->primaryDns();
+    if (!customDns.isEmpty()) {
+        const QString customSecondaryDns = m_appSettingsRepository->secondaryDns();
+        dns = { customDns, customSecondaryDns.isEmpty() ? customDns : customSecondaryDns };
     }
 
     vpnConfiguration = createConnectionConfiguration(dns, hostName, description, containerConfigModel, container);
@@ -226,7 +232,7 @@ QJsonObject ConnectionController::createConnectionConfiguration(const QPair<QStr
     Proto proto = ContainerUtils::defaultProtocol(container);
 
     ConnectionSettings connectionSettings = {
-        { dns.first, dns.second },
+        { dns.first, dns.second, !m_appSettingsRepository->primaryDns().isEmpty() },
         {
             m_appSettingsRepository->isSitesSplitTunnelingEnabled(),
             m_appSettingsRepository->routeMode()
