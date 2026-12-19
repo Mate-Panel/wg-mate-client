@@ -88,7 +88,8 @@ Rectangle {
 
                 Text {
                     text: parent.parent.active ? qsTr("Active")
-                                               : root.status === "expired" ? qsTr("Expired") : qsTr("Inactive")
+                                               : root.status === "dataEnded" ? qsTr("Out of data")
+                                               : root.status === "expired" ? qsTr("Time is up") : qsTr("Inactive")
                     color: parent.parent.active ? "#4ADE80" : "#F87171"
                     font.family: AmneziaStyle.fontFamily
                     font.pixelSize: 12

@@ -216,6 +216,15 @@ PageType {
     }
 
     Connections {
+        target: ProtocolController
+
+        function onNothingConnected() {
+            PageController.showErrorMessage(PanelLoginController.endedText(ServersUiController.defaultServerId)
+                                            || qsTr("None of the connection methods worked. Try another server or check your internet connection."))
+        }
+    }
+
+    Connections {
         target: SmartConnectController
 
         function onBestFound(serverName, latencyMsecs) {

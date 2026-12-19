@@ -1,5 +1,7 @@
 #include "panelSubscriptionController.h"
 
+#include <memory>
+
 #include <QDateTime>
 #include <QGuiApplication>
 #include <QJsonDocument>
@@ -27,12 +29,29 @@ using namespace amnezia;
 namespace
 {
     constexpr int refreshIntervalMsecs = 15 * 60 * 1000;
+    constexpr int usageIntervalMsecs = 30 * 1000;
     constexpr int requestTimeoutMsecs = 15000;
 
     QString apiBase(const QUrl &baseUrl, const QString &token)
     {
         return baseUrl.toString(QUrl::StripTrailingSlash) + QStringLiteral("/api/sub/")
                 + QString::fromUtf8(QUrl::toPercentEncoding(token));
+    }
+
+    void applyUser(PanelAccount &account, const QJsonObject &user)
+    {
+        const qint64 quota = user.value(QStringLiteral("quotaBytes")).toVariant().toLongLong();
+        account.username = user.value(QStringLiteral("username")).toString();
+        account.usedBytes = user.value(QStringLiteral("usedBytes")).toVariant().toLongLong();
+        account.quotaBytes = quota > 0 ? quota : -1;
+        account.expiresAt = user.value(QStringLiteral("expiresAt")).toString();
+        account.holdDays = account.expiresAt.isEmpty() ? user.value(QStringLiteral("holdDays")).toInt() : 0;
+
+        const bool slowsDown = user.value(QStringLiteral("fairUsageBytes")).toVariant().toLongLong() > 0;
+        const bool dataEnded = quota > 0 && account.usedBytes >= quota && !slowsDown;
+        const bool stoppedForData = user.value(QStringLiteral("disableReason")).toString() == QLatin1String("user_quota");
+        const QString status = user.value(QStringLiteral("status")).toString();
+        account.status = status != QLatin1String("expired") && (dataEnded || stoppedForData) ? QStringLiteral("dataEnded") : status;
     }
 
     QString deviceId()
@@ -89,10 +108,21 @@ PanelSubscriptionController::PanelSubscriptionController(SecureServersRepository
         }
     });
     connect(qApp, &QGuiApplication::applicationStateChanged, this, [this](Qt::ApplicationState state) {
-        if (state == Qt::ApplicationActive && m_lastRefresh.isValid() && m_lastRefresh.hasExpired(refreshIntervalMsecs)) {
+        if (state != Qt::ApplicationActive || !m_lastRefresh.isValid()) {
+            return;
+        }
+        if (m_lastRefresh.hasExpired(refreshIntervalMsecs)) {
             refreshAll();
+        } else {
+            refreshUsage();
         }
     });
+    connect(&m_usageTimer, &QTimer::timeout, this, [this]() {
+        if (QGuiApplication::applicationState() == Qt::ApplicationActive) {
+            refreshUsage();
+        }
+    });
+    m_usageTimer.start(usageIntervalMsecs);
     m_refreshTimer.start(refreshIntervalMsecs);
     QTimer::singleShot(3000, this, &PanelSubscriptionController::refreshAll);
 
@@ -198,19 +228,17 @@ void PanelSubscriptionController::requestAccount(const QUrl &baseUrl, const QStr
             return;
         }
 
-        const QJsonObject user = userJson.value(QStringLiteral("data")).toObject();
         PanelAccount account;
         account.baseUrl = baseUrl;
         account.token = token;
-        account.username = user.value(QStringLiteral("username")).toString();
-        account.status = user.value(QStringLiteral("status")).toString();
-        account.usedBytes = user.value(QStringLiteral("usedBytes")).toVariant().toLongLong();
-        const QJsonValue quota = user.value(QStringLiteral("quotaBytes"));
-        account.quotaBytes = quota.isNull() || quota.isUndefined() ? -1 : quota.toVariant().toLongLong();
-        account.expiresAt = user.value(QStringLiteral("expiresAt")).toString();
+        applyUser(account, userJson.value(QStringLiteral("data")).toObject());
 
         getJson(QUrl(base + QStringLiteral("/subscription?format=json")), [=](int subStatus, const QJsonObject &subJson) mutable {
             account.ended = subStatus == 403;
+            if (account.ended) {
+                account.status = subJson.value(QStringLiteral("reason")).toString() == QLatin1String("quota") ? QStringLiteral("dataEnded")
+                                                                                                             : QStringLiteral("expired");
+            }
             if (!account.ended && (subStatus != 200 || !subJson.value(QStringLiteral("data")).isObject())) {
                 onFailure(tr("Could not load the connection settings from the panel."));
                 return;
@@ -332,6 +360,7 @@ int PanelSubscriptionController::saveAccount(const PanelAccount &account, bool r
     record.insert(QStringLiteral("usedBytes"), static_cast<double>(account.usedBytes));
     record.insert(QStringLiteral("quotaBytes"), static_cast<double>(account.quotaBytes));
     record.insert(QStringLiteral("expiresAt"), account.expiresAt);
+    record.insert(QStringLiteral("holdDays"), account.holdDays);
     record.insert(QStringLiteral("servers"), currentServers);
     record.insert(QStringLiteral("hidden"), hidden);
     record.insert(QStringLiteral("syncedAt"), QDateTime::currentDateTimeUtc().toString(Qt::ISODate));
@@ -363,6 +392,55 @@ void PanelSubscriptionController::refreshAll()
                 },
                 [this](const QString &) { finishRefresh(false); });
     }
+}
+
+void PanelSubscriptionController::refreshUsage(const std::function<void(bool)> &onDone)
+{
+    const QJsonArray records = m_appSettingsRepository->panelSubscriptions();
+    if (isRefreshing() || records.isEmpty()) {
+        onDone(false);
+        return;
+    }
+    const auto pending = std::make_shared<qsizetype>(records.size());
+    const auto reached = std::make_shared<bool>(true);
+    for (const QJsonValue &value : records) {
+        const QUrl baseUrl(value.toObject().value(QStringLiteral("baseUrl")).toString());
+        const QString token = value.toObject().value(QStringLiteral("token")).toString();
+        getJson(QUrl(apiBase(baseUrl, token)), [=, this](int status, const QJsonObject &userJson) {
+            if (status == 200 && userJson.value(QStringLiteral("data")).isObject()) {
+                saveUsage(baseUrl, token, userJson.value(QStringLiteral("data")).toObject());
+            } else {
+                *reached = false;
+            }
+            if (--*pending == 0) {
+                onDone(*reached);
+            }
+        });
+    }
+}
+
+void PanelSubscriptionController::saveUsage(const QUrl &baseUrl, const QString &token, const QJsonObject &user)
+{
+    QJsonObject record = findRecord(baseUrl, token);
+    if (record.isEmpty()) {
+        return;
+    }
+    const PanelAccount saved = accountFromRecord(record);
+    PanelAccount account = saved;
+    applyUser(account, user);
+    if (account.status != saved.status) {
+        refreshAll();
+    }
+    if (account.status == saved.status && account.usedBytes == saved.usedBytes && account.quotaBytes == saved.quotaBytes
+        && account.expiresAt == saved.expiresAt && account.holdDays == saved.holdDays) {
+        return;
+    }
+    record.insert(QStringLiteral("status"), account.status);
+    record.insert(QStringLiteral("usedBytes"), static_cast<double>(account.usedBytes));
+    record.insert(QStringLiteral("quotaBytes"), static_cast<double>(account.quotaBytes));
+    record.insert(QStringLiteral("expiresAt"), account.expiresAt);
+    record.insert(QStringLiteral("holdDays"), account.holdDays);
+    storeRecord(record);
 }
 
 void PanelSubscriptionController::removeAll()
@@ -448,6 +526,7 @@ PanelAccount PanelSubscriptionController::accountFromRecord(const QJsonObject &r
     account.usedBytes = static_cast<qint64>(record.value(QStringLiteral("usedBytes")).toDouble());
     account.quotaBytes = static_cast<qint64>(record.value(QStringLiteral("quotaBytes")).toDouble(-1));
     account.expiresAt = record.value(QStringLiteral("expiresAt")).toString();
+    account.holdDays = record.value(QStringLiteral("holdDays")).toInt();
     return account;
 }
 

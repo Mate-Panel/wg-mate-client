@@ -26,6 +26,7 @@ struct PanelAccount
     qint64 usedBytes = 0;
     qint64 quotaBytes = -1;
     QString expiresAt;
+    int holdDays = 0;
     QJsonArray configs;
     bool ended = false;
 };
@@ -49,6 +50,7 @@ public:
     void fetchAccount(const QString &link);
     int saveAccount(const PanelAccount &account, bool restoreHidden = false);
     void refreshAll();
+    void refreshUsage(const std::function<void(bool)> &onDone = [](bool) {});
     void removeAll();
     bool isRefreshing() const;
     static PanelAccount accountFromRecord(const QJsonObject &record);
@@ -73,6 +75,7 @@ private:
                         const std::function<void(const PanelAccount &)> &onSuccess,
                         const std::function<void(const QString &)> &onFailure);
     void getJson(const QUrl &url, const std::function<void(int, const QJsonObject &)> &onDone);
+    void saveUsage(const QUrl &baseUrl, const QString &token, const QJsonObject &user);
     void storeRecord(const QJsonObject &record);
     void finishRefresh(bool success);
 
@@ -81,6 +84,7 @@ private:
     ImportController *m_importController;
     QNetworkAccessManager m_network;
     QTimer m_refreshTimer;
+    QTimer m_usageTimer;
     QElapsedTimer m_lastRefresh;
     bool m_syncing = false;
     int m_pendingRefreshes = 0;

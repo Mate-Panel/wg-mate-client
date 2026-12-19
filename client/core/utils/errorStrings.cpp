@@ -38,7 +38,7 @@ QString errorString(ErrorCode code) {
     case (ErrorCode::NoInstalledContainersError): errorMessage = QObject::tr("This server has no connection settings"); break;
 
     // Android errors
-    case (ErrorCode::AndroidError): errorMessage = QObject::tr("VPN connection error"); break;
+    case (ErrorCode::AndroidError): errorMessage = QObject::tr("Could not connect. Try another server or check your internet connection."); break;
 
     // QFile errors
     case(ErrorCode::OpenError): errorMessage = QObject::tr("QFile error: The file could not be opened"); break;

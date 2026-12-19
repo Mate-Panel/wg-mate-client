@@ -20,6 +20,7 @@
 #include "ui/controllers/locationUiController.h"
 #include "ui/controllers/panelLoginUiController.h"
 #include "ui/controllers/smartConnectUiController.h"
+#include "ui/controllers/protocolUiController.h"
 #include "ui/controllers/toolsUiController.h"
 #include "ui/controllers/updateNoticeUiController.h"
 #include "core/controllers/panel/panelSubscriptionController.h"
@@ -136,6 +137,7 @@ private:
     ToolsUiController* m_toolsUiController;
     LocationUiController* m_locationUiController;
     SmartConnectUiController* m_smartConnectUiController;
+    ProtocolUiController* m_protocolUiController;
     LatencyUiController* m_latencyUiController;
     SettingsUiController* m_settingsUiController;
     LogsUiController* m_logsUiController;

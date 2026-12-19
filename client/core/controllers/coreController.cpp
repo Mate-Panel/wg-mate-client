@@ -137,6 +137,10 @@ void CoreController::initControllers()
     m_smartConnectUiController = new SmartConnectUiController(m_connectionUiController, m_serversUiController, m_appSettingsRepository, this);
     setQmlContextProperty("SmartConnectController", m_smartConnectUiController);
 
+    m_protocolUiController = new ProtocolUiController(m_connectionUiController, m_serversUiController, m_smartConnectUiController,
+                                                      m_panelSubscriptionController, m_appSettingsRepository, this);
+    setQmlContextProperty("ProtocolController", m_protocolUiController);
+
     m_latencyUiController = new LatencyUiController(m_connectionUiController, m_appSettingsRepository, this);
     connect(m_locationUiController, &LocationUiController::selected, m_latencyUiController, &LatencyUiController::reset);
     setQmlContextProperty("LatencyController", m_latencyUiController);

@@ -2,7 +2,9 @@
     <qresource prefix="/ui/qml">
         <file>Components/ConnectButton.qml</file>
         <file>Components/ProtocolBadge.qml</file>
+        <file>Components/ProtocolSheet.qml</file>
         <file>Components/SettingsRow.qml</file>
+        <file>Components/SubscriptionTile.qml</file>
         <file>Components/SettingsGroup.qml</file>
         <file>Components/PageTopBar.qml</file>
         <file>Components/IntroAnimation.qml</file>

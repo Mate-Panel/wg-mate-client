@@ -4,7 +4,6 @@
 #include <QDateTime>
 #include <QGuiApplication>
 #include <QLocale>
-#include <QSet>
 
 #include "core/utils/flagEmoji.h"
 
@@ -17,7 +16,19 @@ namespace
 
     QString sizeText(qint64 bytes)
     {
-        return bytes < 0 ? QString() : displayLocale().formattedDataSize(bytes, 1, QLocale::DataSizeTraditionalFormat);
+        if (bytes < 0) {
+            return QString();
+        }
+        const QLocale locale = displayLocale();
+        QString text = locale.formattedDataSize(bytes, 1, QLocale::DataSizeTraditionalFormat);
+        text.replace(locale.decimalPoint() + locale.zeroDigit() + QLatin1Char(' '), QStringLiteral(" "));
+        if (locale.language() == QLocale::Persian) {
+            text.replace(QStringLiteral("KB"), QStringLiteral("کیلوبایت"));
+            text.replace(QStringLiteral("MB"), QStringLiteral("مگابایت"));
+            text.replace(QStringLiteral("GB"), QStringLiteral("گیگابایت"));
+            text.replace(QStringLiteral("TB"), QStringLiteral("ترابایت"));
+        }
+        return text;
     }
 
     int usagePercentOf(const PanelAccount &account)
@@ -30,6 +41,9 @@ namespace
 
     int daysLeftOf(const PanelAccount &account)
     {
+        if (account.holdDays > 0) {
+            return account.holdDays;
+        }
         const QDateTime expiresAt = QDateTime::fromString(account.expiresAt, Qt::ISODate);
         if (!expiresAt.isValid()) {
             return -1;
@@ -51,11 +65,20 @@ namespace
 
     QString expiryTextOf(const PanelAccount &account)
     {
+        if (account.holdDays > 0) {
+            return PanelLoginUiController::tr("From the first connection");
+        }
         if (account.expiresAt.isEmpty()) {
             return PanelLoginUiController::tr("No expiry date");
         }
         const QDate date = QDateTime::fromString(account.expiresAt, Qt::ISODate).toLocalTime().date();
         return date.isValid() ? dateText(date, QStringLiteral("d MMMM yyyy")) : account.expiresAt;
+    }
+
+    QString shortExpiryTextOf(const PanelAccount &account)
+    {
+        const QDate date = QDateTime::fromString(account.expiresAt, Qt::ISODate).toLocalTime().date();
+        return date.isValid() ? dateText(date, QStringLiteral("d MMMM")) : QString();
     }
 
     QString syncedTextOf(const QDateTime &syncedAt)
@@ -187,6 +210,21 @@ void PanelLoginUiController::openLink(const QString &text)
     }
 }
 
+QString PanelLoginUiController::endedText(const QString &serverId) const
+{
+    const QString status = m_panelSubscriptionController->savedAccount(serverId).status;
+    if (status == QLatin1String("dataEnded")) {
+        return tr("Your subscription is out of data. Message your seller to renew it.");
+    }
+    if (status == QLatin1String("expired")) {
+        return tr("Your subscription time is up. Message your seller to renew it.");
+    }
+    if (status == QLatin1String("disabled")) {
+        return tr("Your subscription is disabled. Message your seller to find out why.");
+    }
+    return {};
+}
+
 QVariantMap PanelLoginUiController::savedSubscription(const QString &serverId) const
 {
     const PanelAccount account = m_panelSubscriptionController->savedAccount(serverId);
@@ -197,7 +235,10 @@ QVariantMap PanelLoginUiController::savedSubscription(const QString &serverId) c
              { QStringLiteral("status"), account.status },
              { QStringLiteral("usedText"), sizeText(account.usedBytes) },
              { QStringLiteral("quotaText"), sizeText(account.quotaBytes) },
+             { QStringLiteral("remainingText"), remainingTextOf(account) },
              { QStringLiteral("usagePercent"), usagePercentOf(account) },
+             { QStringLiteral("expiryText"), shortExpiryTextOf(account) },
+             { QStringLiteral("holdDays"), account.holdDays },
              { QStringLiteral("daysLeft"), daysLeftOf(account) } };
 }
 
@@ -208,9 +249,9 @@ QVariantList PanelLoginUiController::savedSubscriptions() const
         const QJsonObject record = value.toObject();
         const QDateTime syncedAt = QDateTime::fromString(record.value(QStringLiteral("syncedAt")).toString(), Qt::ISODate);
         const QVariantMap servers = record.value(QStringLiteral("servers")).toObject().toVariantMap();
-        QSet<QString> nodeIds;
+        QStringList nodeIds;
         for (const QString &key : servers.keys()) {
-            nodeIds.insert(key.section(QLatin1Char('|'), 0, 0));
+            nodeIds.append(key.section(QLatin1Char('|'), 0, 0));
         }
         const PanelAccount account = PanelSubscriptionController::accountFromRecord(record);
         list.append(QVariantMap {
@@ -225,7 +266,7 @@ QVariantList PanelLoginUiController::savedSubscriptions() const
                 { QStringLiteral("daysLeft"), daysLeftOf(account) },
                 { QStringLiteral("syncedAt"), static_cast<double>(syncedAt.toMSecsSinceEpoch()) },
                 { QStringLiteral("syncedText"), syncedTextOf(syncedAt) },
-                { QStringLiteral("nodeCount"), nodeIds.size() },
+                { QStringLiteral("nodeIds"), nodeIds },
                 { QStringLiteral("serversText"), displayLocale().toString(servers.size()) },
                 { QStringLiteral("serverIds"), servers.values() } });
     }

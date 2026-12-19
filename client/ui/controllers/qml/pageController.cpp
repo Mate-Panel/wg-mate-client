@@ -231,7 +231,9 @@ void PageController::onShowErrorMessage(ErrorCode errorCode)
 {
     const auto fullErrorMessage = errorString(errorCode);
     const auto errorMessage = fullErrorMessage.mid(fullErrorMessage.indexOf(". ") + 1); // remove ErrorCode %1.
-    const auto fullMessage = QStringLiteral("ErrorCode: %1. %2").arg(static_cast<int>(errorCode)).arg(errorMessage);
+    const auto fullMessage = errorCode == ErrorCode::AndroidError
+            ? errorMessage.trimmed()
+            : QStringLiteral("ErrorCode: %1. %2").arg(static_cast<int>(errorCode)).arg(errorMessage);
 
     emit showErrorMessage(fullMessage);
 }

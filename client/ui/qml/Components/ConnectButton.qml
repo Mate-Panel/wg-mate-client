@@ -10,7 +10,7 @@ import "../Controls2"
 Button {
     id: root
 
-    readonly property bool inProgress: ConnectionController.isConnectionInProgress || SmartConnectController.running
+    readonly property bool inProgress: ConnectionController.isConnectionInProgress || SmartConnectController.running || ProtocolController.waiting
     readonly property bool connected: ConnectionController.isConnected && !inProgress
     readonly property real coreSize: width * 156 / 192
     readonly property bool animating: connected && visible && Qt.application.state === Qt.ApplicationActive
@@ -157,6 +157,8 @@ Button {
     onClicked: {
         if (SmartConnectController.running) {
             SmartConnectController.cancel()
+        } else if (ProtocolController.waiting) {
+            ProtocolController.cancel()
         } else {
             ConnectionController.connectButtonClicked()
         }

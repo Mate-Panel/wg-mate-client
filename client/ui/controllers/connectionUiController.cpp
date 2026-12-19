@@ -234,6 +234,11 @@ bool ConnectionUiController::isPreparing() const
     return m_state == Vpn::ConnectionState::Preparing;
 }
 
+bool ConnectionUiController::isConnecting() const
+{
+    return m_state == Vpn::ConnectionState::Connecting;
+}
+
 bool ConnectionUiController::isConnected() const
 {
     return m_isConnected;

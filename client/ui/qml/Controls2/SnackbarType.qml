@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Controls.Basic
+import QtQuick.Controls.impl
 import QtQuick.Layouts
-import QtQuick.Effects
 
 import Style 1.0
 
@@ -33,14 +33,14 @@ Popup {
 
     z: 1
 
-    width: Math.min(parent.width - 32, 520)
+    width: Math.min(parent.width - 40, 520)
     x: Math.round((parent.width - width) / 2)
     y: parent.height - height - 16 - root.bottomOffset - PageController.imeHeight
 
-    leftPadding: 16
+    leftPadding: 12
     rightPadding: actionButton.visible ? 8 : 16
-    topPadding: 12
-    bottomPadding: 12
+    topPadding: 10
+    bottomPadding: 10
 
     modal: false
     focus: root.closable
@@ -55,7 +55,8 @@ Popup {
     onClosed: hideTimer.stop()
 
     enter: Transition {
-        NumberAnimation { property: "opacity"; from: 0; to: 1; duration: 150 }
+        NumberAnimation { property: "opacity"; from: 0; to: 1; duration: 200 }
+        NumberAnimation { target: swipe; property: "offsetY"; from: 32; to: 0; duration: 260; easing.type: Easing.OutCubic }
     }
 
     exit: Transition {
@@ -69,52 +70,19 @@ Popup {
         }
 
         Rectangle {
-            id: shadowSource
-
             anchors.fill: parent
-
-            radius: 12
-            color: AmneziaStyle.color.bgSurfaceInverse
-            visible: false
+            anchors.margins: -1
+            anchors.topMargin: 3
+            anchors.bottomMargin: -5
+            radius: 20
+            color: "#80000000"
         }
 
         Rectangle {
-            id: spreadShadowSource
-
-            x: -3
-            y: -3 + 4
-            width: parent.width + 6
-            height: parent.height + 6
-
-            radius: 15
-            color: AmneziaStyle.color.shadowLayer1
-            visible: false
-        }
-
-        MultiEffect {
-            anchors.fill: spreadShadowSource
-
-            source: spreadShadowSource
-            blurEnabled: true
-            blurMax: 48
-            blur: 0.5
-        }
-
-        ShadowType {
-            anchors.fill: shadowSource
-            source: shadowSource
-            verticalOffset: 1
-            blur: 3
-            color: AmneziaStyle.color.shadowLayer2
-        }
-
-        Rectangle {
-            id: surface
-
             anchors.fill: parent
-
-            radius: 12
-            color: AmneziaStyle.color.bgSurfaceInverse
+            radius: 18
+            color: "#222229"
+            border.color: root.closable ? "#5C2B2E" : "#3A3A44"
         }
     }
 
@@ -170,14 +138,32 @@ Popup {
             anchors.right: parent.right
             anchors.verticalCenter: parent.verticalCenter
 
-            spacing: 4
+            spacing: 12
+
+            Rectangle {
+                Layout.preferredWidth: 36
+                Layout.preferredHeight: 36
+                Layout.alignment: Qt.AlignVCenter
+                radius: 11
+                color: root.closable ? "#29F87171" : "#29FB923C"
+
+                IconImage {
+                    anchors.centerIn: parent
+                    width: 20
+                    height: 20
+                    source: root.closable ? "qrc:/images/controls/x-circle.svg" : "qrc:/images/controls/info.svg"
+                    sourceSize: Qt.size(20, 20)
+                    color: root.closable ? "#F87171" : "#FB923C"
+                }
+            }
 
             SmallTextType {
                 Layout.fillWidth: true
+                Layout.alignment: Qt.AlignVCenter
 
                 text: root.text.replace(/\n/g, "<br>")
                 textFormat: Text.RichText
-                color: AmneziaStyle.color.textInverted
+                color: "#F4F4F5"
             }
 
             AbstractButton {
@@ -196,14 +182,8 @@ Popup {
                 text: root.actionText !== "" ? root.actionText : qsTr("Close")
 
                 background: Rectangle {
-                    radius: 16
-                    color: {
-                        if (actionButton.down) {
-                            return AmneziaStyle.color.bgActionPress
-                        }
-                        return actionButton.hovered ? AmneziaStyle.color.bgSurfaceInverseAlt
-                                                    : AmneziaStyle.color.bgSurfaceInverse
-                    }
+                    radius: 12
+                    color: actionButton.down ? "#3A3A44" : actionButton.hovered ? "#2E2E37" : "transparent"
 
                     Behavior on color {
                         ColorAnimation { duration: 150 }
@@ -219,7 +199,7 @@ Popup {
                     id: actionLabel
 
                     text: actionButton.text
-                    color: AmneziaStyle.color.textInverted
+                    color: "#FDBA74"
                     horizontalAlignment: Text.AlignHCenter
                     verticalAlignment: Text.AlignVCenter
                     wrapMode: Text.NoWrap

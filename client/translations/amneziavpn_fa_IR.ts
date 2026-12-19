@@ -38,6 +38,22 @@
         <source>This subscription has no supported connections.</source>
         <translation>این اشتراک هیچ اتصال قابل‌استفاده‌ای ندارد.</translation>
     </message>
+    <message>
+        <source>From the first connection</source>
+        <translation>از اولین اتصال</translation>
+    </message>
+    <message>
+        <source>Your subscription is out of data. Message your seller to renew it.</source>
+        <translation>حجم اشتراک شما تمام شده است. برای تمدید به فروشنده پیام دهید.</translation>
+    </message>
+    <message>
+        <source>Your subscription time is up. Message your seller to renew it.</source>
+        <translation>زمان اشتراک شما تمام شده است. برای تمدید به فروشنده پیام دهید.</translation>
+    </message>
+    <message>
+        <source>Your subscription is disabled. Message your seller to find out why.</source>
+        <translation>اشتراک شما غیرفعال شده است. برای پیگیری به فروشنده پیام دهید.</translation>
+    </message>
 </context>
 <context>
     <name>PageSetupWizardPanelLogin</name>
@@ -223,7 +239,7 @@
     </message>
     <message>
         <source>Start minimized</source>
-        <translation>شروع به صورت کوچک</translation>
+        <translation>شروع در حالت کوچک</translation>
     </message>
     <message>
         <source>Logs</source>
@@ -368,11 +384,11 @@
     <name>PageSettingsSplitTunneling</name>
     <message>
         <source>Split tunneling</source>
-        <translation>جداسازی روشن باشد</translation>
+        <translation>فعال کردن جداسازی</translation>
     </message>
     <message>
         <source>Can be changed only while the VPN is off</source>
-        <translation>فقط وقتی VPN قطع است عوض می‌شود</translation>
+        <translation>برای تغییر، اول VPN را قطع کنید</translation>
     </message>
     <message>
         <source>Split by site</source>
@@ -380,11 +396,11 @@
     </message>
     <message>
         <source>This server sets its own split tunneling</source>
-        <translation>این سرور جداسازی خودش را دارد</translation>
+        <translation>جداسازی این سرور از قبل تنظیم شده است</translation>
     </message>
     <message>
         <source>Which sites go through the VPN?</source>
-        <translation>کدام سایت‌ها از VPN رد شوند؟</translation>
+        <translation>کدام سایت‌ها از VPN عبور کنند؟</translation>
     </message>
     <message>
         <source>Only the sites in this list</source>
@@ -392,7 +408,7 @@
     </message>
     <message>
         <source>Other sites use your normal internet</source>
-        <translation>بقیه با اینترنت عادی باز می‌شوند</translation>
+        <translation>بقیه‌ی سایت‌ها با اینترنت عادی باز می‌شوند</translation>
     </message>
     <message>
         <source>All sites except this list</source>
@@ -467,11 +483,11 @@
     <name>PageSettingsAppSplitTunneling</name>
     <message>
         <source>Split tunneling</source>
-        <translation>جداسازی روشن باشد</translation>
+        <translation>فعال کردن جداسازی</translation>
     </message>
     <message>
         <source>Can be changed only while the VPN is off</source>
-        <translation>فقط وقتی VPN قطع است عوض می‌شود</translation>
+        <translation>برای تغییر، اول VPN را قطع کنید</translation>
     </message>
     <message>
         <source>Split by app</source>
@@ -479,7 +495,7 @@
     </message>
     <message>
         <source>Which apps go through the VPN?</source>
-        <translation>کدام برنامه‌ها از VPN رد شوند؟</translation>
+        <translation>کدام برنامه‌ها از VPN عبور کنند؟</translation>
     </message>
     <message>
         <source>Only the apps in this list</source>
@@ -487,7 +503,7 @@
     </message>
     <message>
         <source>Other apps use your normal internet</source>
-        <translation>بقیه با اینترنت عادی کار می‌کنند</translation>
+        <translation>بقیه‌ی برنامه‌ها با اینترنت عادی کار می‌کنند</translation>
     </message>
     <message>
         <source>All apps except this list</source>
@@ -526,15 +542,15 @@
     </message>
     <message>
         <source>DNS finds the address of a website. If some sites don&apos;t open with the VPN, try another one.</source>
-        <translation>کار DNS پیدا کردن آدرس سایت‌هاست. اگر بعضی سایت‌ها با VPN باز نمی‌شوند، یکی دیگر را امتحان کنید.</translation>
+        <translation>اگر بعضی سایت‌ها با VPN باز نمی‌شوند، DNS دیگری را انتخاب کنید.</translation>
     </message>
     <message>
         <source>Server DNS (default)</source>
-        <translation>همان DNS سرور (پیش‌فرض)</translation>
+        <translation>DNS سرور (پیش‌فرض)</translation>
     </message>
     <message>
         <source>Uses the DNS set by the server</source>
-        <translation>بدون تغییر، همان که سرور تعیین کرده</translation>
+        <translation>تنظیم خود سرور استفاده می‌شود</translation>
     </message>
     <message>
         <source>Maximum security (blocks malware)</source>
@@ -558,7 +574,7 @@
     </message>
     <message>
         <source>Enter the address yourself</source>
-        <translation>آدرس را خودتان وارد کنید</translation>
+        <translation>وارد کردن آدرس دلخواه</translation>
     </message>
     <message>
         <source>Primary DNS</source>
@@ -574,7 +590,7 @@
     </message>
     <message>
         <source>Enter a valid address</source>
-        <translation>یک آدرس درست وارد کنید</translation>
+        <translation>یک آدرس معتبر وارد کنید</translation>
     </message>
     <message>
         <source>Settings saved</source>
@@ -637,7 +653,7 @@
     </message>
     <message>
         <source>App and connection logs will be deleted from the device and can&apos;t be restored</source>
-        <translation>گزارش‌های برنامه و اتصال از این گوشی پاک می‌شوند و برنمی‌گردند</translation>
+        <translation>گزارش‌های برنامه و اتصال از این دستگاه پاک می‌شوند و قابل بازگشت نیستند</translation>
     </message>
     <message>
         <source>Clear</source>
@@ -691,7 +707,7 @@
     </message>
     <message>
         <source>This country can&apos;t be selected right now.</source>
-        <translation>الان نمی‌شود این کشور را انتخاب کرد.</translation>
+        <translation>در حال حاضر نمی‌توان این کشور را انتخاب کرد.</translation>
     </message>
 </context>
 <context>
@@ -702,18 +718,41 @@
     </message>
 </context>
 <context>
-    <name>PageServers</name>
+    <name>ProtocolSheet</name>
     <message>
-        <source>Connect to the best server</source>
-        <translation>اتصال به بهترین سرور</translation>
+        <source>Steadiest on restricted networks</source>
+        <translation>اتصال پایدار در اینترنت محدود</translation>
     </message>
     <message>
+        <source>When WireGuard is blocked</source>
+        <translation>مناسب وقتی WireGuard مسدود است</translation>
+    </message>
+    <message>
+        <source>Fastest, uses the least battery</source>
+        <translation>سرعت بالا و مصرف کم باتری</translation>
+    </message>
+    <message>
+        <source>Connection method</source>
+        <translation>روش اتصال</translation>
+    </message>
+    <message>
+        <source>Automatic (recommended)</source>
+        <translation>خودکار (پیشنهادی)</translation>
+    </message>
+    <message>
+        <source>If one doesn&apos;t connect, the next one is tried</source>
+        <translation>در صورت وصل نشدن، روش دیگری جایگزین می‌شود</translation>
+    </message>
+</context>
+<context>
+    <name>PageServers</name>
+    <message>
         <source>Connecting to the best server…</source>
-        <translation>اتصال به بهترین سرور…</translation>
+        <translation>در حال اتصال به بهترین سرور…</translation>
     </message>
     <message>
         <source>Testing server %1 of %2</source>
-        <translation>تست سرور %1 از %2</translation>
+        <translation>بررسی سرور %1 از %2</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -729,7 +768,7 @@
     </message>
     <message>
         <source>Changes without disconnecting</source>
-        <translation>بدون قطع شدن VPN عوض می‌شود</translation>
+        <translation>بدون قطع شدن VPN</translation>
     </message>
     <message>
         <source>Automatic</source>
@@ -737,51 +776,19 @@
     </message>
     <message>
         <source>Recommended choice</source>
-        <translation>انتخاب پیشنهادی</translation>
+        <translation>پیشنهادی</translation>
     </message>
     <message>
         <source>Country changed. It takes a few seconds</source>
-        <translation>کشور عوض شد. چند ثانیه طول می‌کشد</translation>
+        <translation>کشور تغییر کرد. چند ثانیه زمان می‌برد</translation>
     </message>
     <message>
         <source>Country changed</source>
-        <translation>کشور عوض شد</translation>
+        <translation>کشور تغییر کرد</translation>
     </message>
     <message>
         <source>Servers</source>
         <translation>سرورها</translation>
-    </message>
-    <message>
-        <source>synced just now</source>
-        <translation>همگام‌شده همین الان</translation>
-    </message>
-    <message numerus="yes">
-        <source>synced %n minute(s) ago</source>
-        <translation>
-            <numerusform>همگام‌شده %n دقیقه پیش</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <source>synced %n hour(s) ago</source>
-        <translation>
-            <numerusform>همگام‌شده %n ساعت پیش</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <source>synced %n day(s) ago</source>
-        <translation>
-            <numerusform>همگام‌شده %n روز پیش</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <source>%n server(s)</source>
-        <translation>
-            <numerusform>%n سرور</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>, </source>
-        <translation>، </translation>
     </message>
     <message>
         <source>Server list updated</source>
@@ -789,7 +796,7 @@
     </message>
     <message>
         <source>Could not update the server list</source>
-        <translation>لیست سرورها به‌روز نشد. اتصال اینترنت را بررسی کنید</translation>
+        <translation>لیست سرورها به‌روز نشد. اینترنت خود را بررسی کنید</translation>
     </message>
     <message>
         <source>Sync with the panel</source>
@@ -802,6 +809,26 @@
     <message>
         <source>Server settings</source>
         <translation>تنظیمات سرور</translation>
+    </message>
+    <message>
+        <source>Best server</source>
+        <translation>بهترین سرور</translation>
+    </message>
+    <message>
+        <source>Connect to the fastest server</source>
+        <translation>اتصال به سریع‌ترین سرور</translation>
+    </message>
+    <message>
+        <source>Other servers</source>
+        <translation>سرورهای دیگر</translation>
+    </message>
+    <message>
+        <source>Trying %1…</source>
+        <translation>اتصال با %1…</translation>
+    </message>
+    <message>
+        <source>Automatic · %1</source>
+        <translation>خودکار · %1</translation>
     </message>
 </context>
 <context>
@@ -900,7 +927,7 @@
     <message>
         <location filename="../ui/qml/Components/ConnectButton.qml" line="28"/>
         <source>Unable to disconnect during configuration preparation</source>
-        <translation>در هنگام آماده‌سازی پیکربندی، نمی‌توان از اتصال خارج شد.</translation>
+        <translation>هنگام آماده‌سازی نمی‌توان اتصال را قطع کرد</translation>
     </message>
 </context>
 <context>
@@ -918,7 +945,7 @@
     <message>
         <location filename="../ui/controllers/connectionUiController.cpp" line="75"/>
         <source>Reconnecting...</source>
-        <translation>برقراری ارتباط دوباره...</translation>
+        <translation>در حال اتصال دوباره…</translation>
     </message>
     <message>
         <location filename="../ui/controllers/connectionUiController.cpp" line="80"/>
@@ -931,12 +958,12 @@
     <message>
         <location filename="../ui/controllers/connectionUiController.cpp" line="85"/>
         <source>Disconnecting...</source>
-        <translation>در حال قطع شدن...</translation>
+        <translation>در حال قطع اتصال…</translation>
     </message>
     <message>
         <location filename="../ui/controllers/connectionUiController.cpp" line="90"/>
         <source>Preparing...</source>
-        <translation>در حال آماده‌سازی...</translation>
+        <translation>در حال آماده‌سازی…</translation>
     </message>
 </context>
 <context>
@@ -967,7 +994,7 @@
     <message>
         <location filename="../ui/controllers/importUiController.cpp" line="185"/>
         <source>Scanned %1 of %2.</source>
-        <translation>ارزیابی %1 از %2.</translation>
+        <translation>%1 از %2 اسکن شد.</translation>
     </message>
 </context>
 <context>
@@ -985,7 +1012,7 @@
     <message>
         <location filename="../ui/qml/Components/InstalledAppsDrawer.qml" line="143"/>
         <source>Add selected</source>
-        <translation>اضافه کردن انتخاب شده</translation>
+        <translation>افزودن انتخاب‌شده‌ها</translation>
     </message>
 </context>
 <context>
@@ -1005,12 +1032,12 @@
     <name>IpSplitTunnelingUiController</name>
     <message>
         <source>This address is not valid or is already in the list</source>
-        <translation>این آدرس معتبر نیست یا از قبل در فهرست هست</translation>
+        <translation>این آدرس معتبر نیست یا از قبل در لیست هست</translation>
     </message>
     <message>
         <location filename="../ui/controllers/ipSplitTunnelingUiController.cpp" line="22"/>
         <source>New site added: %1</source>
-        <translation>سایت جدید اضافه‌شد: %1</translation>
+        <translation>سایت اضافه شد: %1</translation>
     </message>
     <message>
         <location filename="../ui/controllers/ipSplitTunnelingUiController.cpp" line="31"/>
@@ -1020,7 +1047,7 @@
     <message>
         <location filename="../ui/controllers/ipSplitTunnelingUiController.cpp" line="38"/>
         <source>Site list cleared!</source>
-        <translation>فهرست سایت‌ها پاک شد!</translation>
+        <translation>لیست سایت‌ها پاک شد</translation>
     </message>
     <message>
         <location filename="../ui/controllers/ipSplitTunnelingUiController.cpp" line="45"/>
@@ -1093,6 +1120,10 @@
 <context>
     <name>PageHome</name>
     <message>
+        <source>Trying %1…</source>
+        <translation>اتصال با %1…</translation>
+    </message>
+    <message>
         <source>Ping</source>
         <translation>پینگ</translation>
     </message>
@@ -1102,7 +1133,7 @@
     </message>
     <message>
         <source>Tap to check</source>
-        <translation>برای تست بزنید</translation>
+        <translation>برای بررسی بزنید</translation>
     </message>
     <message>
         <source>No response</source>
@@ -1110,15 +1141,15 @@
     </message>
     <message>
         <source>Connecting to the best server…</source>
-        <translation>اتصال به بهترین سرور…</translation>
+        <translation>در حال اتصال به بهترین سرور…</translation>
     </message>
     <message>
         <source>Finding the best server…</source>
-        <translation>پیدا کردن بهترین سرور…</translation>
+        <translation>در حال یافتن بهترین سرور…</translation>
     </message>
     <message>
         <source>Testing server %1 of %2</source>
-        <translation>تست سرور %1 از %2</translation>
+        <translation>بررسی سرور %1 از %2</translation>
     </message>
     <message>
         <source>Automatic</source>
@@ -1165,27 +1196,69 @@
         <translation>از %1</translation>
     </message>
     <message>
-        <source>of unlimited</source>
-        <translation>از نامحدود</translation>
-    </message>
-    <message>
-        <source>Expired</source>
-        <translation>منقضی</translation>
-    </message>
-    <message>
         <source>No expiry date</source>
         <translation>بدون تاریخ انقضا</translation>
     </message>
-    <message numerus="yes">
-        <source>%n day(s) left</source>
-        <translation>
-            <numerusform>%n روز مانده</numerusform>
-        </translation>
+    <message>
+        <source>1 day</source>
+        <translation>1 روز</translation>
+    </message>
+    <message>
+        <source>%1 days</source>
+        <translation>%1 روز</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageHome.qml" line="121"/>
         <source>Logging enabled</source>
-        <translation>لاگ‌برداری فعال شد</translation>
+        <translation>ثبت گزارش روشن است</translation>
+    </message>
+    <message>
+        <source>Data left</source>
+        <translation>حجم مانده</translation>
+    </message>
+    <message>
+        <source>Time left</source>
+        <translation>زمان مانده</translation>
+    </message>
+    <message>
+        <source>Unlimited</source>
+        <translation>نامحدود</translation>
+    </message>
+    <message>
+        <source>%1 used</source>
+        <translation>%1 مصرف‌شده</translation>
+    </message>
+    <message>
+        <source>Last day</source>
+        <translation>روز آخر</translation>
+    </message>
+    <message>
+        <source>until %1</source>
+        <translation>تا %1</translation>
+    </message>
+    <message>
+        <source>Your subscription is out of data</source>
+        <translation>حجم اشتراک شما تمام شده است</translation>
+    </message>
+    <message>
+        <source>Your subscription time is up</source>
+        <translation>زمان اشتراک شما تمام شده است</translation>
+    </message>
+    <message>
+        <source>Your subscription is disabled</source>
+        <translation>اشتراک شما غیرفعال شده است</translation>
+    </message>
+    <message>
+        <source>Message your seller to renew it</source>
+        <translation>برای تمدید به فروشنده پیام دهید</translation>
+    </message>
+    <message>
+        <source>Message your seller to find out why</source>
+        <translation>برای پیگیری به فروشنده پیام دهید</translation>
+    </message>
+    <message>
+        <source>From the first connection</source>
+        <translation>از اولین اتصال</translation>
     </message>
 </context>
 <context>
@@ -1346,7 +1419,7 @@
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsKillSwitch.qml" line="132"/>
         <source>Cancel</source>
-        <translation>کنسل</translation>
+        <translation>لغو</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsKillSwitch.qml" line="151"/>
@@ -1384,7 +1457,7 @@
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsKillSwitchExceptions.qml" line="82"/>
         <source>Cancel</source>
-        <translation>کنسل</translation>
+        <translation>لغو</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsKillSwitchExceptions.qml" line="104"/>
@@ -1459,12 +1532,12 @@
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsLogViewer.qml" line="110"/>
         <source>Failed to save logs. Try again later</source>
-        <translation>ذخیره گزارش‌ها ناموفق بود. بعداً دوباره تلاش کنید</translation>
+        <translation>گزارش‌ها ذخیره نشدند. بعداً دوباره امتحان کنید</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsLogViewer.qml" line="113"/>
         <source>Logs file saved</source>
-        <translation>فایل گزارشات ذخیره شد</translation>
+        <translation>فایل گزارش ذخیره شد</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageSettingsLogViewer.qml" line="151"/>
@@ -1508,7 +1581,7 @@
     <message>
         <location filename="../ui/qml/Pages2/PageSetupWizardConfigSource.qml" line="100"/>
         <source>Continue</source>
-        <translation>ادامه دهید</translation>
+        <translation>ادامه</translation>
     </message>
     <message>
         <source>Back</source>
@@ -1544,7 +1617,7 @@
     <message>
         <location filename="../ui/qml/Pages2/PageSetupWizardQrReader.qml" line="38"/>
         <source>Point the camera at the QR code and hold for a couple of seconds. </source>
-        <translation>دوربین را روی QR Code بگیرید و برای چند ثانیه آن را نگه دارید. </translation>
+        <translation>دوربین را چند ثانیه روی کد QR نگه دارید.</translation>
     </message>
 </context>
 <context>
@@ -1595,7 +1668,7 @@
     </message>
     <message>
         <source>Anyone on the same network can use it, so don&apos;t turn it on in public Wi-Fi. Games and apps that don&apos;t support a proxy won&apos;t go through the VPN.</source>
-        <translation>هر کسی که به همین شبکه وصل است می‌تواند از آن استفاده کند؛ در وای‌فای عمومی روشنش نکنید. بازی‌ها و برنامه‌هایی که از پروکسی پشتیبانی نمی‌کنند از VPN رد نمی‌شوند.</translation>
+        <translation>هر کسی که به همین شبکه وصل است می‌تواند از آن استفاده کند؛ در وای‌فای عمومی روشنش نکنید. بازی‌ها و برنامه‌هایی که از پروکسی پشتیبانی نمی‌کنند از VPN عبور نمی‌کنند.</translation>
     </message>
 </context>
 <context>
@@ -1630,7 +1703,7 @@
     </message>
     <message>
         <source>Block the internet when the VPN drops</source>
-        <translation>بستن اینترنت هنگام قطع VPN</translation>
+        <translation>مسدود کردن اینترنت هنگام قطع VPN</translation>
     </message>
     <message>
         <source>Split by app</source>
@@ -1654,11 +1727,15 @@
     </message>
     <message>
         <source>For sites that don&apos;t open</source>
-        <translation>رفع باز نشدن سایت‌ها</translation>
+        <translation>برای سایت‌هایی که باز نمی‌شوند</translation>
     </message>
 </context>
 <context>
     <name>PageStart</name>
+    <message>
+        <source>None of the connection methods worked. Try another server or check your internet connection.</source>
+        <translation>اتصال با هیچ روشی برقرار نشد. سرور دیگری را امتحان کنید یا اینترنت خود را بررسی کنید.</translation>
+    </message>
     <message>
         <source>Tools</source>
         <translation>ابزارها</translation>
@@ -1685,7 +1762,7 @@
     </message>
     <message>
         <source>None of the servers responded. Check your internet connection.</source>
-        <translation>هیچ سروری جواب نداد. اتصال اینترنت را بررسی کنید.</translation>
+        <translation>هیچ سروری پاسخ نداد. اینترنت خود را بررسی کنید.</translation>
     </message>
     <message>
         <source>Servers</source>
@@ -1694,7 +1771,7 @@
     <message>
         <location filename="../ui/qml/Pages2/PageStart.qml" line="199"/>
         <source>Logging was disabled after 14 days, log files were deleted</source>
-        <translation>ثبت وقایع پس از ۱۴ روز غیرفعال شد و فایل‌های ثبت وقایع حذف شدند</translation>
+        <translation>ثبت گزارش بعد از ۱۴ روز خاموش شد و گزارش‌ها پاک شدند</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageStart.qml" line="203"/>
@@ -1704,7 +1781,7 @@
     <message>
         <location filename="../ui/qml/Pages2/PageStart.qml" line="209"/>
         <source>Logging is enabled. Note that logs will be automatically disabled after 14 days, and all log files will be deleted.</source>
-        <translation>ثبت گزارش فعال است. توجه کنید که پس از 14 روز به‌طور خودکار غیرفعال می‌شود و همه فایل‌های گزارش حذف می‌شوند.</translation>
+        <translation>ثبت گزارش روشن است. بعد از ۱۴ روز خودکار خاموش می‌شود و گزارش‌ها پاک می‌شوند.</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageStart.qml" line="313"/>
@@ -1749,11 +1826,6 @@
         <location filename="../core/utils/errorStrings.cpp" line="13"/>
         <source>Function not implemented</source>
         <translation>تابع پیاده‌سازی نشده است</translation>
-    </message>
-    <message>
-        <location filename="../core/utils/errorStrings.cpp" line="118"/>
-        <source>VPN connection error</source>
-        <translation>خطای اتصال VPN</translation>
     </message>
     <message>
         <location filename="../core/utils/errorStrings.cpp" line="182"/>
@@ -1879,6 +1951,10 @@
         <location filename="../core/models/protocols/awgProtocolConfig.cpp" line="438"/>
         <source> (version 1.5)</source>
         <translation> (نسخه 1.5)</translation>
+    </message>
+    <message>
+        <source>Could not connect. Try another server or check your internet connection.</source>
+        <translation>اتصال برقرار نشد. سرور دیگری را امتحان کنید یا اینترنت خود را بررسی کنید.</translation>
     </message>
 </context>
 <context>
@@ -2019,8 +2095,12 @@
         <translation>فعال</translation>
     </message>
     <message>
-        <source>Expired</source>
-        <translation>منقضی</translation>
+        <source>Out of data</source>
+        <translation>حجم تمام شده</translation>
+    </message>
+    <message>
+        <source>Time is up</source>
+        <translation>زمان تمام شده</translation>
     </message>
     <message>
         <source>Inactive</source>

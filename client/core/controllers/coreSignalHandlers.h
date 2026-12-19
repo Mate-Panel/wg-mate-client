@@ -33,6 +33,7 @@ private:
     void initIosImportHandler();
     void initIosSettingsHandler();
     void initNotificationHandler();
+    void initSubscriptionUsageHandler();
 
     CoreController* m_coreController;
 };

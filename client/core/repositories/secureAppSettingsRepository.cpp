@@ -290,6 +290,16 @@ void SecureAppSettingsRepository::setTestUpdatesEnabled(bool enabled)
     setValue("Conf/testUpdates", enabled);
 }
 
+bool SecureAppSettingsRepository::isAutoProtocol() const
+{
+    return value("Conf/autoProtocol", true).toBool();
+}
+
+void SecureAppSettingsRepository::setAutoProtocol(bool enabled)
+{
+    setValue("Conf/autoProtocol", enabled);
+}
+
 bool SecureAppSettingsRepository::isAutoConnect() const
 {
     return value("Conf/autoConnect", false).toBool();

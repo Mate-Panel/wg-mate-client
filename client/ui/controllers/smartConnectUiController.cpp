@@ -65,10 +65,14 @@ void SmartConnectUiController::start()
     }
 
     m_serverIds.clear();
-    for (int i = 0; i < m_serversController->getServersCount(); ++i) {
-        m_serverIds.append(m_serversController->getServerId(i));
-    }
     m_originalServerId = m_serversController->getDefaultServerId();
+    const QString protocol = m_serversController->serverProtocolName(m_originalServerId);
+    for (int i = 0; i < m_serversController->getServersCount(); ++i) {
+        const QString serverId = m_serversController->getServerId(i);
+        if (m_appSettingsRepository->isAutoProtocol() || m_serversController->serverProtocolName(serverId) == protocol) {
+            m_serverIds.append(serverId);
+        }
+    }
     m_wasConnected = m_connectionController->isConnected();
     m_serverIds.move(m_serverIds.indexOf(m_originalServerId), 0);
     m_latencies.clear();

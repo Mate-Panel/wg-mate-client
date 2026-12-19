@@ -70,6 +70,9 @@ public:
     bool isTestUpdatesEnabled() const;
     void setTestUpdatesEnabled(bool enabled);
 
+    bool isAutoProtocol() const;
+    void setAutoProtocol(bool enabled);
+
     bool isAutoConnect() const;
     void setAutoConnect(bool enabled);
     bool isStartMinimized() const;

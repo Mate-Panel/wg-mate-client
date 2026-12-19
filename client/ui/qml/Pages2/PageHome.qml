@@ -16,12 +16,13 @@ PageType {
 
     signal serversTabRequested()
 
-    readonly property bool inProgress: ConnectionController.isConnectionInProgress || SmartConnectController.running
-    readonly property string progressTitle: !SmartConnectController.running ? ConnectionController.connectionStateText
+    readonly property bool inProgress: ConnectionController.isConnectionInProgress || SmartConnectController.running || ProtocolController.waiting
+    readonly property string progressTitle: ProtocolController.waiting ? qsTr("Trying %1…").arg(ServersUiController.serverProtocolName(ProtocolController.nextId))
+                                            : !SmartConnectController.running ? ConnectionController.connectionStateText
                                             : SmartConnectController.finishing ? qsTr("Connecting to the best server…") : qsTr("Finding the best server…")
     readonly property string progressNote: SmartConnectController.running && !SmartConnectController.finishing
                                            ? root.localDigits(qsTr("Testing server %1 of %2").arg(SmartConnectController.step).arg(SmartConnectController.total))
-                                           : SmartConnectController.running || ConnectionController.isCancellable ? qsTr("Tap again to cancel") : qsTr("Please wait a moment")
+                                           : SmartConnectController.running || ProtocolController.waiting || ConnectionController.isCancellable ? qsTr("Tap again to cancel") : qsTr("Please wait a moment")
     readonly property bool connected: ConnectionController.isConnected && !inProgress
     readonly property int latency: LatencyController.latency
     readonly property string protocolName: ServersUiController.defaultServerDefaultContainerName
@@ -39,6 +40,7 @@ PageType {
 
     property double now: Date.now()
     property var subscription: ({})
+    readonly property bool subscriptionEnded: ["dataEnded", "expired", "disabled"].includes(root.subscription.status)
 
     function localDigits(text) {
         return root.rightToLeft ? text.replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]) : text
@@ -467,80 +469,102 @@ PageType {
             }
         }
 
-        Rectangle {
+        RowLayout {
+            id: subscriptionTiles
+
+            readonly property int usagePercent: root.subscription.usagePercent ?? -1
+            readonly property int daysLeft: root.subscription.daysLeft ?? -1
+
+            Layout.fillWidth: true
+            Layout.fillHeight: false
+            Layout.topMargin: 12
+
+            visible: root.subscription.usedText !== undefined && !root.subscriptionEnded
+            spacing: 10
+
+            SubscriptionTile {
+                text: qsTr("Data left")
+                value: root.subscription.remainingText || qsTr("Unlimited")
+                note: root.subscription.quotaText ? qsTr("of %1").arg(root.subscription.quotaText) : qsTr("%1 used").arg(root.subscription.usedText)
+                percentLeft: subscriptionTiles.usagePercent < 0 ? -1 : 100 - subscriptionTiles.usagePercent
+                low: subscriptionTiles.usagePercent > 80
+                critical: subscriptionTiles.usagePercent > 95
+
+                onClicked: PageController.goToPage(PageEnum.PageSettingsAccount)
+            }
+
+            SubscriptionTile {
+                text: qsTr("Time left")
+                value: subscriptionTiles.daysLeft < 0 ? qsTr("Unlimited") : subscriptionTiles.daysLeft === 0 ? qsTr("Last day")
+                       : subscriptionTiles.daysLeft === 1 ? root.localDigits(qsTr("1 day")) : root.localDigits(qsTr("%1 days").arg(subscriptionTiles.daysLeft))
+                note: root.subscription.expiryText ? qsTr("until %1").arg(root.subscription.expiryText)
+                      : root.subscription.holdDays > 0 ? qsTr("From the first connection") : qsTr("No expiry date")
+                low: subscriptionTiles.daysLeft >= 0 && subscriptionTiles.daysLeft <= 5
+                critical: subscriptionTiles.daysLeft <= 1
+
+                onClicked: PageController.goToPage(PageEnum.PageSettingsAccount)
+            }
+        }
+
+        AbstractButton {
+            id: endedCard
+
             Layout.fillWidth: true
             Layout.topMargin: 12
-            Layout.preferredHeight: usageColumn.implicitHeight + 26
 
-            visible: root.subscription.usedText !== undefined
+            visible: root.subscriptionEnded
+            padding: 16
+            opacity: down ? 0.6 : 1
+            Accessible.name: endedTitle.text
 
-            radius: 20
-            color: "#16161B"
-            border.color: "#23232B"
+            background: Rectangle {
+                radius: 20
+                color: "#1FF87171"
+                border.color: "#80F87171"
+            }
 
-            ColumnLayout {
-                id: usageColumn
+            contentItem: RowLayout {
+                spacing: 14
 
-                anchors.left: parent.left
-                anchors.right: parent.right
-                anchors.verticalCenter: parent.verticalCenter
-                anchors.leftMargin: 16
-                anchors.rightMargin: 16
-                spacing: 10
+                IconImage {
+                    Layout.preferredWidth: 24
+                    Layout.preferredHeight: 24
+                    source: "qrc:/images/controls/x-circle.svg"
+                    sourceSize: Qt.size(24, 24)
+                    color: "#F87171"
+                }
 
-                RowLayout {
+                ColumnLayout {
                     Layout.fillWidth: true
-                    spacing: 5
+                    spacing: 1
 
                     Text {
-                        text: root.subscription.usedText ?? ""
+                        id: endedTitle
+
+                        Layout.fillWidth: true
+                        horizontalAlignment: Text.AlignLeft
+                        wrapMode: Text.WordWrap
+                        text: root.subscription.status === "dataEnded" ? qsTr("Your subscription is out of data")
+                              : root.subscription.status === "expired" ? qsTr("Your subscription time is up") : qsTr("Your subscription is disabled")
                         color: "#F4F4F5"
                         font.family: AmneziaStyle.fontFamily
-                        font.pixelSize: 14
+                        font.pixelSize: 15
                         font.weight: Font.Bold
                     }
 
                     Text {
                         Layout.fillWidth: true
                         horizontalAlignment: Text.AlignLeft
-                        elide: Text.ElideRight
-                        text: root.subscription.quotaText ? qsTr("of %1").arg(root.subscription.quotaText) : qsTr("of unlimited")
-                        color: "#A1A1AA"
+                        wrapMode: Text.WordWrap
+                        text: root.subscription.status === "disabled" ? qsTr("Message your seller to find out why") : qsTr("Message your seller to renew it")
+                        color: "#FCA5A5"
                         font.family: AmneziaStyle.fontFamily
-                        font.pixelSize: 13
-                    }
-
-                    Text {
-                        readonly property bool expired: root.subscription.status === "expired"
-                        readonly property int daysLeft: root.subscription.daysLeft ?? -1
-
-                        text: expired ? qsTr("Expired")
-                                      : daysLeft < 0 ? qsTr("No expiry date") : root.localDigits(qsTr("%n day(s) left", "", daysLeft))
-                        color: expired ? "#F87171" : "#A1A1AA"
-                        font.family: AmneziaStyle.fontFamily
-                        font.pixelSize: 13
-                    }
-                }
-
-                Rectangle {
-                    readonly property int percent: root.subscription.usagePercent ?? -1
-
-                    Layout.fillWidth: true
-                    Layout.preferredHeight: 6
-                    visible: percent >= 0
-                    radius: 3
-                    color: "#26262E"
-
-                    Rectangle {
-                        anchors.left: parent.left
-                        anchors.top: parent.top
-                        anchors.bottom: parent.bottom
-                        width: parent.width * Math.max(parent.percent, 2) / 100
-                        radius: 3
-                        color: "#FB923C"
+                        font.pixelSize: 12
                     }
                 }
             }
+
+            onClicked: PageController.goToPage(PageEnum.PageSettingsAccount)
         }
     }
 }

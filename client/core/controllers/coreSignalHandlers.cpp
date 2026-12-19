@@ -21,12 +21,14 @@
 #include "ui/controllers/appSplitTunnelingUiController.h"
 #include "ui/controllers/languageUiController.h"
 #include "ui/controllers/importUiController.h"
+#include "ui/controllers/panelLoginUiController.h"
 #include "ui/models/serversModel.h"
 #include "core/controllers/serversController.h"
 #include "core/controllers/ipSplitTunnelingController.h"
 #include "core/controllers/appSplitTunnelingController.h"
 #include "core/controllers/settingsController.h"
 #include "core/controllers/connectionController.h"
+#include "core/controllers/panel/panelSubscriptionController.h"
 #include "core/utils/containerEnum.h"
 
 #if !defined(Q_OS_ANDROID) && !defined(Q_OS_IOS)
@@ -70,13 +72,21 @@ void CoreSignalHandlers::initAllHandlers()
     initIosImportHandler();
     initIosSettingsHandler();
     initNotificationHandler();
+    initSubscriptionUsageHandler();
 }
 
 void CoreSignalHandlers::initErrorMessagesHandler()
 {
     connect(m_coreController->m_connectionUiController, &ConnectionUiController::connectionErrorOccurred, this, [this](ErrorCode errorCode) {
-        if (!m_coreController->m_smartConnectUiController->isRunning()) {
-            emit m_coreController->m_pageController->showErrorMessage(errorCode);
+        if (!m_coreController->m_smartConnectUiController->isRunning() && !m_coreController->m_protocolUiController->isRunning()) {
+            m_coreController->m_panelSubscriptionController->refreshUsage([this, errorCode](bool) {
+                const QString endedText = m_coreController->m_panelLoginUiController->endedText(m_coreController->m_serversController->getDefaultServerId());
+                if (endedText.isEmpty()) {
+                    emit m_coreController->m_pageController->showErrorMessage(errorCode);
+                } else {
+                    emit m_coreController->m_pageController->showErrorMessage(endedText);
+                }
+            });
         }
         m_coreController->m_connectionController->setConnectionState(Vpn::ConnectionState::Disconnected);
     });
@@ -207,7 +217,22 @@ void CoreSignalHandlers::initPrepareConfigHandler()
             return;
         }
 
-        m_coreController->m_connectionUiController->openConnection();
+        if (m_coreController->m_panelLoginUiController->endedText(serverId).isEmpty()) {
+            m_coreController->m_connectionUiController->openConnection();
+            return;
+        }
+
+        m_coreController->m_smartConnectUiController->stop();
+        m_coreController->m_protocolUiController->stop();
+        m_coreController->m_panelSubscriptionController->refreshUsage([this, serverId](bool reached) {
+            const QString endedText = m_coreController->m_panelLoginUiController->endedText(serverId);
+            if (!reached || endedText.isEmpty()) {
+                m_coreController->m_connectionUiController->openConnection();
+                return;
+            }
+            m_coreController->m_connectionController->setConnectionState(Vpn::ConnectionState::Disconnected);
+            emit m_coreController->m_pageController->showErrorMessage(endedText);
+        });
     });
 }
 
@@ -268,6 +293,15 @@ void CoreSignalHandlers::initIosSettingsHandler()
 #ifdef Q_OS_IOS
     connect(m_coreController->m_appSettingsRepository, &SecureAppSettingsRepository::screenshotsEnabledChanged, [](bool enabled) { SWIFT_BRIDGE_NAMESPACE::toggleScreenshots(enabled); });
 #endif
+}
+
+void CoreSignalHandlers::initSubscriptionUsageHandler()
+{
+    connect(m_coreController->m_connectionController, &ConnectionController::connectionStateChanged, this, [this](Vpn::ConnectionState state) {
+        if (state == Vpn::ConnectionState::Connected || state == Vpn::ConnectionState::Disconnected) {
+            QTimer::singleShot(2000, this, [this]() { m_coreController->m_panelSubscriptionController->refreshUsage(); });
+        }
+    });
 }
 
 void CoreSignalHandlers::initNotificationHandler()

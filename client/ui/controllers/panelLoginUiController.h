@@ -46,6 +46,7 @@ public:
 public slots:
     bool isPanelLink(const QString &text) const;
     void openLink(const QString &text);
+    QString endedText(const QString &serverId) const;
     QVariantMap savedSubscription(const QString &serverId) const;
     QVariantList savedSubscriptions() const;
     void sync();
