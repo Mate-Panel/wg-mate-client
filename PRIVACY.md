@@ -19,7 +19,19 @@ The app receives your username, data usage, expiry date and server settings from
 
 ## VPN traffic
 
-On Android, the app uses VpnService to create an encrypted tunnel between your device and your provider's server. Traffic that you send through the VPN passes through that server. The app does not record, sell or share your traffic, and does not use it for advertising. Your provider's own privacy policy applies to its servers.
+On Android, the app uses VpnService to create an encrypted tunnel between your device and your provider's server. Traffic that you send through the VPN passes through that server. The app does not record, sell or share your traffic, and does not use it for advertising.
+
+## Data kept by your provider's panel
+
+Your provider manages its servers with the WG-Mate panel. For each subscription, the panel keeps:
+
+- The amount of data used, the last connection time and the last IP address
+- The device details listed above
+- An estimate of the general type of use: gaming, video, file sharing or browsing
+
+The panel makes this estimate on the provider's server from connection counts, port numbers and data volume. It does not look at the content of your traffic, and it does not save the sites or addresses you visit. The provider sees the estimate in its panel. It is not used for advertising.
+
+Your provider decides how long this data is kept and who can see it. Its own privacy policy also applies.
 
 ## Connection checks and DNS
 
