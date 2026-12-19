@@ -414,13 +414,11 @@ QJsonObject ImportController::extractWireGuardConfig(const QString &data, Config
     config[configKey::defaultContainer] = containerName;
     config[configKey::description] = m_serversRepository->nextAvailableServerName();
 
-    const static QRegularExpression dnsRegExp(
-            "DNS = "
-            "(\\b\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}\\b).*(\\b\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}\\b)");
-    QRegularExpressionMatch dnsMatch = dnsRegExp.match(data);
-    if (dnsMatch.hasMatch()) {
-        config[configKey::dns1] = dnsMatch.captured(1);
-        config[configKey::dns2] = dnsMatch.captured(2);
+    const static QRegularExpression dnsRegExp("\\b\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}\\b");
+    QRegularExpressionMatchIterator dnsMatch = dnsRegExp.globalMatch(configMap.value(QStringLiteral("DNS")));
+    if (dnsMatch.hasNext()) {
+        config[configKey::dns1] = dnsMatch.next().captured();
+        config[configKey::dns2] = dnsMatch.hasNext() ? dnsMatch.next().captured() : config[configKey::dns1].toString();
     }
 
     config[configKey::hostName] = hostName;

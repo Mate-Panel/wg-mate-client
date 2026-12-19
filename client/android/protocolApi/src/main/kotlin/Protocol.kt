@@ -1,6 +1,7 @@
 package org.amnezia.vpn.protocol
 
 import android.content.Context
+import android.content.pm.PackageManager
 import android.net.IpPrefix
 import android.net.VpnService
 import android.net.VpnService.Builder
@@ -123,14 +124,26 @@ abstract class Protocol {
             }
         }
 
+        if (config.includedApplications.isNotEmpty()) {
+            vpnBuilder.addAllowedApplication(context.packageName)
+        }
+
         for (app in config.includedApplications) {
             Log.d(TAG, "addAllowedApplication")
-            vpnBuilder.addAllowedApplication(app)
+            try {
+                vpnBuilder.addAllowedApplication(app)
+            } catch (_: PackageManager.NameNotFoundException) {
+                Log.w(TAG, "Application is not installed: $app")
+            }
         }
 
         for (app in config.excludedApplications) {
             Log.d(TAG, "addDisallowedApplication")
-            vpnBuilder.addDisallowedApplication(app)
+            try {
+                vpnBuilder.addDisallowedApplication(app)
+            } catch (_: PackageManager.NameNotFoundException) {
+                Log.w(TAG, "Application is not installed: $app")
+            }
         }
 
         Log.d(TAG, "setMtu: ${config.mtu}")

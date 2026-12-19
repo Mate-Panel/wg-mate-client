@@ -14,6 +14,7 @@ class LatencyUiController : public QObject
 
     Q_PROPERTY(int latency READ latency NOTIFY latencyChanged)
     Q_PROPERTY(bool measuring READ isMeasuring NOTIFY latencyChanged)
+    Q_PROPERTY(bool available READ isAvailable NOTIFY latencyChanged)
 
 public:
     LatencyUiController(ConnectionUiController *connectionController, SecureAppSettingsRepository *appSettingsRepository,
@@ -23,6 +24,7 @@ public:
 
     int latency() const;
     bool isMeasuring() const;
+    bool isAvailable() const;
 
 public slots:
     void measure();

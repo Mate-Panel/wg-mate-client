@@ -46,7 +46,7 @@ public slots:
     void exportLogsFile(const QString &fileName);
     void clearLogs();
 
-    void backupAppConfig(const QString &fileName);
+    bool backupAppConfig(const QString &fileName);
     void restoreAppConfig(const QString &fileName);
     void restoreAppConfigFromData(const QByteArray &data);
 

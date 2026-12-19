@@ -19,9 +19,12 @@ class TrafficStats {
 
     private val getTrafficDataCompat: () -> TrafficData =
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            val iface = "tun0"
+            val ifaces = listOf("tun0", "tun1")
             fun(): TrafficData {
-                return TrafficData(TrafficStats.getRxBytes(iface), TrafficStats.getTxBytes(iface))
+                return TrafficData(
+                    ifaces.sumOf { TrafficStats.getRxBytes(it).coerceAtLeast(0) },
+                    ifaces.sumOf { TrafficStats.getTxBytes(it).coerceAtLeast(0) }
+                )
             }
         } else {
             val uid = Process.myUid()
@@ -72,7 +75,7 @@ class TrafficStats {
             return if (rx == 0L && tx == 0L) ZERO else TrafficData(rx, tx)
         }
 
-        private fun Double.round() = if (isNaN()) 0L else roundToLong()
+        private fun Double.round() = if (isNaN()) 0L else roundToLong().coerceAtLeast(0)
 
         private fun Long.speedToString() =
             when {

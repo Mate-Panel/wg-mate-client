@@ -18,6 +18,7 @@ echo "*** starting update-resolv-config script ***"
 PATH=$PATH:/usr/sbin/
 NMSRVRS=()
 SRCHS=()
+SAVED=/var/run/matelink-dns
 
 # Get adapter list
 IFS=$'\n' read -d '' -ra adapters < <(networksetup -listallnetworkservices |grep -v denotes) || true
@@ -44,14 +45,28 @@ update_all_dns()
         done
 }
 
-clear_all_dns()
+save_all_dns()
+{
+        [ -d "$SAVED" ] && return
+        mkdir -p "$SAVED"
+        for adapter in "${adapters[@]}"
+        do
+        networksetup -getdnsservers "$adapter" > "$SAVED/${adapter//\//_}.dns"
+        networksetup -getsearchdomains "$adapter" > "$SAVED/${adapter//\//_}.search"
+        done
+}
+
+restore_all_dns()
 {
         for adapter in "${adapters[@]}"
         do
         echo updating dns for $adapter
-        networksetup -setdnsservers "$adapter" empty
-        networksetup -setsearchdomains "$adapter" empty
+        servers=($(grep -v " " "$SAVED/${adapter//\//_}.dns"))
+        domains=($(grep -v " " "$SAVED/${adapter//\//_}.search"))
+        networksetup -setdnsservers "$adapter" "${servers[@]:-empty}"
+        networksetup -setsearchdomains "$adapter" "${domains[@]:-empty}"
         done
+        rm -rf "$SAVED"
 }
 
 case "$script_type" in
@@ -68,10 +83,11 @@ case "$script_type" in
                         fi
                 fi
         done
+        save_all_dns
         update_all_dns
         ;;
   down)
-        clear_all_dns
+        restore_all_dns
         ;;
 esac
 

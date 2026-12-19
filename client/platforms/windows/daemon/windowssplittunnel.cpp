@@ -646,7 +646,7 @@ bool WindowsSplitTunnel::uninstallDriver() {
                                       scm_rights);
 
   auto servicehandle =
-      OpenService(serviceManager, DRIVER_SERVICE_NAME, GENERIC_READ);
+      OpenService(serviceManager, DRIVER_SERVICE_NAME, DELETE);
   auto result = DeleteService(servicehandle);
   if (result) {
     logger.debug() << "Split Tunnel Driver Removed";

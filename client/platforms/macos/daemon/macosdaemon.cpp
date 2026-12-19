@@ -32,6 +32,12 @@ MacOSDaemon::MacOSDaemon() : Daemon(nullptr) {
   m_dnsutils = new DnsUtilsMacos(this);
   m_iputils = new IPUtilsMacos(this);
 
+  connect(this, &MacOSDaemon::activationFailure, this, [this]() {
+    if (m_connections.isEmpty()) {
+      m_wgutils->deleteInterface();
+    }
+  });
+
   Q_ASSERT(s_daemon == nullptr);
   s_daemon = this;
 }

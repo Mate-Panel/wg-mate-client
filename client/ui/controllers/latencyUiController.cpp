@@ -24,11 +24,8 @@ LatencyUiController::LatencyUiController(ConnectionUiController *connectionContr
 
 bool LatencyUiController::probeUsesTunnel(const SecureAppSettingsRepository *appSettingsRepository)
 {
-    const bool onlyListedApps = appSettingsRepository->isAppsSplitTunnelingEnabled()
-            && appSettingsRepository->appsRouteMode() == AppsRouteMode::VpnOnlyForwardApps;
-    const bool onlyListedSites = appSettingsRepository->isSitesSplitTunnelingEnabled()
-            && appSettingsRepository->routeMode() == RouteMode::VpnOnlyForwardSites;
-    return !onlyListedApps && !onlyListedSites;
+    return !appSettingsRepository->isSitesSplitTunnelingEnabled()
+            || appSettingsRepository->routeMode() != RouteMode::VpnOnlyForwardSites;
 }
 
 int LatencyUiController::latency() const
@@ -41,9 +38,14 @@ bool LatencyUiController::isMeasuring() const
     return m_measuring;
 }
 
+bool LatencyUiController::isAvailable() const
+{
+    return probeUsesTunnel(m_appSettingsRepository);
+}
+
 void LatencyUiController::measure()
 {
-    if (m_measuring || !m_connectionController->isConnected() || !probeUsesTunnel(m_appSettingsRepository)) {
+    if (m_measuring || !m_connectionController->isConnected() || !isAvailable()) {
         return;
     }
     update(m_latency, true);

@@ -17,6 +17,7 @@
 #include "winsock.h"
 
 #include <QApplication>
+#include <QDir>
 #include <QFileInfo>
 #include <QHostAddress>
 #include <QNetworkInterface>
@@ -24,6 +25,7 @@
 #include <QScopeGuard>
 #include <QtEndian>
 
+#include "core/utils/utilities.h"
 #include "ipaddress.h"
 #include "leakdetector.h"
 #include "logger.h"
@@ -216,6 +218,8 @@ bool WindowsFirewall::enableInterface(int vpnAdapterIndex) {
   FW_OK(allowHyperVTraffic(MAX_WEIGHT, "Allow Hyper-V Traffic"));
   FW_OK(allowTrafficForAppOnAll(getCurrentPath(), MAX_WEIGHT,
                                 "Allow all for Matelink"));
+  FW_OK(allowTrafficForAppOnAll(QDir::toNativeSeparators(Utils::openVpnExecPath()), MAX_WEIGHT,
+                                "Allow all for OpenVPN"));
   FW_OK(blockTrafficOnPort(53, MED_WEIGHT, "Block all DNS"));
   FW_OK(allowLoopbackTraffic(MED_WEIGHT,
                              "Allow Loopback traffic on device %1"));

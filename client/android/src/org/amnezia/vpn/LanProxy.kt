@@ -109,7 +109,7 @@ class LanProxy(context: Context) {
             null
         }
         val host = uri?.host
-        if (host == null) {
+        if (host == null || uri.port > 65535) {
             output.reply("400 Bad Request")
             return
         }

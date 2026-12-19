@@ -102,12 +102,14 @@ void SettingsUiController::clearLogs()
     qInfo().noquote() << QString("SSL backend: %1").arg(QSslSocket::sslLibraryVersionString());
 }
 
-void SettingsUiController::backupAppConfig(const QString &fileName)
+bool SettingsUiController::backupAppConfig(const QString &fileName)
 {
     QByteArray data = m_settingsController->backupAppConfig();
     if (!SystemController::saveFile(fileName, data)) {
         qInfo() << "SettingsUiController::backupAppConfig: save or share was cancelled or failed";
+        return false;
     }
+    return true;
 }
 
 void SettingsUiController::restoreAppConfig(const QString &fileName)

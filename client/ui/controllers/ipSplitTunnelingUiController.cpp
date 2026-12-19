@@ -20,6 +20,8 @@ void IpSplitTunnelingUiController::addSite(QString hostname)
 {
     if (m_ipSplitTunnelingController->addSite(hostname)) {
         emit finished(tr("New site added: %1").arg(hostname));
+    } else {
+        emit errorOccurred(tr("This address is not valid or is already in the list"));
     }
 }
 

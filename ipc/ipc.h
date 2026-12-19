@@ -68,8 +68,6 @@ inline QStringList sanitizeArguments(PermittedProcess proc, const QStringList &a
         });
         break;
     }
-    case CertUtil:
-        return args;
     default:
         return {};
     }

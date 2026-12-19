@@ -63,13 +63,6 @@ void IpcServerProcess::setInputChannelMode(QProcess::InputChannelMode mode)
      m_process->setInputChannelMode(mode);
 }
 
-void IpcServerProcess::setNativeArguments(const QString &arguments)
-{
-#ifdef Q_OS_WIN
-    m_process->setNativeArguments(arguments);
-#endif
-}
-
 void IpcServerProcess::setProcessChannelMode(QProcess::ProcessChannelMode mode)
 {
     m_process->setProcessChannelMode(mode);

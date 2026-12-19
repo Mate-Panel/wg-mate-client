@@ -163,7 +163,14 @@ void PanelSubscriptionController::fetchAccount(const QString &link)
     }
 
     requestAccount(
-            baseUrl, token, [this](const PanelAccount &account) { emit accountFetched(account); },
+            baseUrl, token,
+            [this](const PanelAccount &account) {
+                if (account.ended) {
+                    emit accountFetchFailed(tr("This subscription has expired or run out of data."));
+                } else {
+                    emit accountFetched(account);
+                }
+            },
             [this](const QString &message) { emit accountFetchFailed(message); });
 }
 
@@ -186,7 +193,7 @@ void PanelSubscriptionController::requestAccount(const QUrl &baseUrl, const QStr
             onFailure(tr("This subscription has expired or run out of data."));
             return;
         }
-        if (status != 200) {
+        if (status != 200 || !userJson.value(QStringLiteral("data")).isObject()) {
             onFailure(tr("The panel returned an unexpected response."));
             return;
         }
@@ -203,11 +210,8 @@ void PanelSubscriptionController::requestAccount(const QUrl &baseUrl, const QStr
         account.expiresAt = user.value(QStringLiteral("expiresAt")).toString();
 
         getJson(QUrl(base + QStringLiteral("/subscription?format=json")), [=](int subStatus, const QJsonObject &subJson) mutable {
-            if (subStatus == 403) {
-                onFailure(tr("This subscription has expired or run out of data."));
-                return;
-            }
-            if (subStatus != 200) {
+            account.ended = subStatus == 403;
+            if (!account.ended && (subStatus != 200 || !subJson.value(QStringLiteral("data")).isObject())) {
                 onFailure(tr("Could not load the connection settings from the panel."));
                 return;
             }
@@ -219,6 +223,9 @@ void PanelSubscriptionController::requestAccount(const QUrl &baseUrl, const QStr
             settingsUrl.setQuery(query);
 
             getJson(settingsUrl, [=](int settingsStatus, const QJsonObject &settingsJson) mutable {
+                const QJsonObject saved = findRecord(baseUrl, token);
+                account.brandName = saved.value(QStringLiteral("brandName")).toString();
+                account.supportUrl = saved.value(QStringLiteral("supportUrl")).toString();
                 if (settingsStatus == 200) {
                     const QJsonObject settings = settingsJson.value(QStringLiteral("data")).toObject();
                     account.brandName = flagEmoji::plainLetters(settings.value(QStringLiteral("brandName")).toString()).trimmed();
@@ -304,10 +311,17 @@ int PanelSubscriptionController::saveAccount(const PanelAccount &account, bool r
         ++savedCount;
     }
 
-    for (auto it = previousServers.begin(); it != previousServers.end(); ++it) {
-        m_serversRepository->removeServer(it.value().toString());
+    if (savedCount > 0) {
+        for (auto it = previousServers.begin(); it != previousServers.end(); ++it) {
+            m_serversRepository->removeServer(it.value().toString());
+        }
+    } else {
+        currentServers = previousServers;
     }
     m_syncing = false;
+    if (savedCount == 0 && record.isEmpty()) {
+        return 0;
+    }
 
     record.insert(QStringLiteral("baseUrl"), account.baseUrl.toString(QUrl::StripTrailingSlash));
     record.insert(QStringLiteral("token"), account.token);

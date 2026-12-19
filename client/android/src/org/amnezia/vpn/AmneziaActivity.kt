@@ -640,6 +640,7 @@ class AmneziaActivity : QtActivity() {
                     )
                 )
             }
+            .setOnCancelListener { onChecked() }
             .show()
     }
 
@@ -704,6 +705,7 @@ class AmneziaActivity : QtActivity() {
             vpnServiceMessenger.send(Action.DISCONNECT)
         } else {
             isDisconnectPending = isInBoundState
+            if (!isInBoundState) QtAndroidController.onVpnStateChanged(ProtocolState.DISCONNECTED.ordinal)
         }
     }
 

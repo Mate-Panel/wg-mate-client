@@ -29,6 +29,18 @@ PageType {
         }
     }
 
+    Connections {
+        target: AppSplitTunnelingController
+
+        function onFinished(message) {
+            PageController.showNotificationMessage(message)
+        }
+
+        function onErrorOccurred(errorMessage) {
+            PageController.showErrorMessage(errorMessage)
+        }
+    }
+
     Rectangle {
         anchors.fill: parent
         color: "#0E0E11"

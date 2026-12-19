@@ -8,6 +8,37 @@
 
 using namespace amnezia;
 
+namespace
+{
+    QString withoutUnsafeDirectives(const QString &config)
+    {
+        static const QStringList unsafeDirectives {
+            "script-security", "up", "down", "route-up", "route-pre-down", "ipchange", "tls-verify", "auth-user-pass-verify",
+            "client-connect", "client-disconnect", "client-crresponse", "learn-address", "dns-updown", "plugin", "pkcs11-providers",
+            "providers", "engine", "iproute", "win-sys", "config", "cd", "chroot", "tmp-dir", "log", "log-append", "status",
+            "writepid", "replay-persist", "tls-export-cert", "daemon"
+        };
+        static const QRegularExpression separators("\\s+");
+        static const QRegularExpression quoting("[\"'\\\\]");
+
+        QStringList lines;
+        for (const QString &line : config.split('\n')) {
+            QStringList words = QString(line).remove(quoting).split(separators, Qt::SkipEmptyParts);
+            if (words.size() > 2 && words.at(0) == "setenv" && words.at(1) == "opt") {
+                words.remove(0, 2);
+            }
+            QString directive = words.value(0);
+            if (directive.startsWith("--")) {
+                directive.remove(0, 2);
+            }
+            if (!unsafeDirectives.contains(directive) && !directive.startsWith("management")) {
+                lines.append(line);
+            }
+        }
+        return lines.join('\n');
+    }
+}
+
 OpenVpnConfigurator::OpenVpnConfigurator(QObject *parent) : ConfiguratorBase(parent)
 {
 }
@@ -17,7 +48,7 @@ ProtocolConfig OpenVpnConfigurator::processConfigWithLocalSettings(const Connect
 {
     applyDnsToNativeConfig(settings.dns, protocolConfig);
 
-    QString config = protocolConfig.nativeConfig();
+    QString config = withoutUnsafeDirectives(protocolConfig.nativeConfig());
 
     QRegularExpression regex("redirect-gateway.*");
     config.replace(regex, "");
@@ -32,6 +63,9 @@ ProtocolConfig OpenVpnConfigurator::processConfigWithLocalSettings(const Connect
         config.append("block-ipv6\n");
     } else if (settings.splitTunneling.routeMode == RouteMode::VpnOnlyForwardSites) {
         // no redirect-gateway
+#ifdef AMNEZIA_DESKTOP
+        config.append("\npull-filter ignore \"redirect-gateway\"\n");
+#endif
     } else if (settings.splitTunneling.routeMode == RouteMode::VpnAllExceptSites) {
 #if !defined(Q_OS_ANDROID) && !defined(Q_OS_IOS) && !defined(MACOS_NE)
         config.append("\nredirect-gateway ipv6 !ipv4 bypass-dhcp\n");

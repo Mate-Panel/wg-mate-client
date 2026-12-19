@@ -19,6 +19,18 @@ PageType {
     
     property bool pageEnabled: true
 
+    Connections {
+        target: AllowedDnsController
+
+        function onFinished(message) {
+            PageController.showNotificationMessage(message)
+        }
+
+        function onErrorOccurred(errorMessage) {
+            PageController.showErrorMessage(errorMessage)
+        }
+    }
+
     ListViewType {
         id: listView
 

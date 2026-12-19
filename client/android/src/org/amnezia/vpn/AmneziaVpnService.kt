@@ -273,7 +273,8 @@ open class AmneziaVpnService : VpnService() {
             connect()
         } else {
             Log.d(TAG, "Start service")
-            connect(intent?.getStringExtra(MSG_VPN_CONFIG))
+            val isRedelivered = flags and START_FLAG_REDELIVERY != 0
+            connect(if (isRedelivered) null else intent?.getStringExtra(MSG_VPN_CONFIG))
         }
         showForegroundNotification()
         if (isConnected) hideForegroundNotification()

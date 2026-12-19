@@ -13,7 +13,8 @@ import Style 1.0
 SheetType {
     id: root
 
-    expandedHeight: windowHeight * 0.9
+    bottomY: height - PageController.imeHeight
+    expandedHeight: Math.min(windowHeight * 0.9, bottomY - contentTopOffset)
 
     onAboutToShow: {
         PageController.showBusyIndicator(true)

@@ -984,6 +984,10 @@
 <context>
     <name>IpSplitTunnelingUiController</name>
     <message>
+        <source>This address is not valid or is already in the list</source>
+        <translation>این آدرس معتبر نیست یا از قبل در فهرست هست</translation>
+    </message>
+    <message>
         <location filename="../ui/controllers/ipSplitTunnelingUiController.cpp" line="22"/>
         <source>New site added: %1</source>
         <translation>سایت جدید اضافه‌شد: %1</translation>
@@ -1683,7 +1687,7 @@
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageStart.qml" line="209"/>
-        <source>Logging is enabled. Note that logs will be automaticallydisabled after 14 days, and all log files will be deleted.</source>
+        <source>Logging is enabled. Note that logs will be automatically disabled after 14 days, and all log files will be deleted.</source>
         <translation>ثبت گزارش فعال است. توجه کنید که پس از 14 روز به‌طور خودکار غیرفعال می‌شود و همه فایل‌های گزارش حذف می‌شوند.</translation>
     </message>
     <message>

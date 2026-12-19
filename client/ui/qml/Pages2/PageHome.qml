@@ -453,7 +453,7 @@ PageType {
 
                     Text {
                         text: LatencyController.measuring ? qsTr("Measuring…") : root.latency > 0 ? root.localDigits(String(root.latency)) + " ms"
-                              : root.latency < 0 ? qsTr("No response") : root.connected ? qsTr("Tap to check") : "—"
+                              : root.latency < 0 ? qsTr("No response") : root.connected && LatencyController.available ? qsTr("Tap to check") : "—"
                         color: LatencyController.measuring || root.latency === 0 ? "#A1A1AA" : root.latency > 0 && root.latency < 150 ? "#4ADE80"
                                : root.latency > 0 && root.latency < 300 ? "#FDBA74" : "#F87171"
                         font.family: AmneziaStyle.fontFamily

@@ -91,6 +91,7 @@ SheetType {
 
             onClicked: {
                 root.close()
+                SmartConnectController.stop()
                 if (ConnectionController.isConnected || ConnectionController.isConnectionInProgress) {
                     ConnectionController.closeConnection()
                 }

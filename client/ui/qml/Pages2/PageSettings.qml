@@ -32,9 +32,11 @@ PageType {
             return
         }
         PageController.showBusyIndicator(true)
-        SettingsController.backupAppConfig(fileName)
+        const isSaved = SettingsController.backupAppConfig(fileName)
         PageController.showBusyIndicator(false)
-        PageController.showNotificationMessage(qsTr("Backup file saved"))
+        if (isSaved) {
+            PageController.showNotificationMessage(qsTr("Backup file saved"))
+        }
     }
 
     function restoreBackup(filePath) {
@@ -44,7 +46,7 @@ PageType {
 
         Dialogs.askQuestion(qsTr("Import settings from a backup file?"), qsTr("All current settings will be reset"),
                             qsTr("Continue"), qsTr("Cancel"), function() {
-            if (ConnectionController.isConnected) {
+            if (ConnectionController.isConnected || ConnectionController.isConnectionInProgress || SmartConnectController.running) {
                 PageController.showNotificationMessage(qsTr("Cannot restore backup settings during active connection"))
                 return
             }

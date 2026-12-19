@@ -13,8 +13,11 @@ private const val SECURE_PREFS_FILE = "$PREFS_FILE.secure"
 
 object Prefs {
     private lateinit var app: Application
+
+    @Suppress("DEPRECATION")
     val prefs: SharedPreferences
         get() = try {
+            app.getSharedPreferences(SECURE_PREFS_FILE, Context.MODE_MULTI_PROCESS)
             EncryptedSharedPreferences(
                 app,
                 SECURE_PREFS_FILE,

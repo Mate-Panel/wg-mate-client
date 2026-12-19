@@ -257,7 +257,12 @@ class AmneziaTileService : TileService() {
                     subtitleCompat = null
                 }
 
-                CONNECTING, DISCONNECTING, RECONNECTING -> {
+                RECONNECTING -> {
+                    state = Tile.STATE_ACTIVE
+                    subtitleCompat = getString(protocolState)
+                }
+
+                CONNECTING, DISCONNECTING -> {
                     state = Tile.STATE_UNAVAILABLE
                     subtitleCompat = getString(protocolState)
                 }

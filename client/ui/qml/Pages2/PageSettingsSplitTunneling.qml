@@ -105,7 +105,6 @@ PageType {
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.bottom: parent.bottom
-        anchors.bottomMargin: PageController.imeHeight
 
         bottomMargin: 24 + PageController.safeAreaBottomMargin
 

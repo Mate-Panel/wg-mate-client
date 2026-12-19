@@ -195,7 +195,7 @@ ErrorCode OpenVpnProtocol::start()
 #ifdef AMNEZIA_DESKTOP
     const ErrorCode res = IpcClient::withInterface([&](QSharedPointer<IpcInterfaceReplica> iface) {
         QString ip = NetworkUtilities::getIPAddress(m_configData.value(amnezia::configKey::hostName).toString());
-        QRemoteObjectPendingReply<bool> reply = iface->addKillSwitchAllowedRange(QStringList(ip));
+        QRemoteObjectPendingReply<bool> reply = iface->addKillSwitchAllowedRange(ip.isEmpty() ? QStringList() : QStringList(ip));
         if (!reply.waitForFinished(1000) || !reply.returnValue()) {
             return ErrorCode::AmneziaServiceConnectionFailed;
         }
@@ -272,7 +272,11 @@ ErrorCode OpenVpnProtocol::start()
             [&](QProcess::ProcessState newState) { qDebug() << "PrivilegedProcess stateChanged" << newState; });
 
     connect(m_openVpnProcess.data(), &IpcProcessInterfaceReplica::finished, this,
-            [&]() { setConnectionState(Vpn::ConnectionState::Disconnected); });
+            [this, process = m_openVpnProcess.data()]() {
+                if (process == m_openVpnProcess.data()) {
+                    setConnectionState(Vpn::ConnectionState::Disconnected);
+                }
+            }, Qt::QueuedConnection);
 
     m_openVpnProcess->start();
 
@@ -364,12 +368,14 @@ void OpenVpnProtocol::updateVpnGateway(const QString &line)
     // line looks like
     // PUSH: Received control message: 'PUSH_REPLY,route 10.8.0.1,topology net30,ping 10,ping-restart
     // 120,ifconfig 10.8.0.6 10.8.0.5,peer-id 0,cipher AES-256-GCM'
+    static const QRegularExpression routeGatewayRegExp(R"(,route-gateway ([0-9.]+))");
+    const QString pushedGateway = routeGatewayRegExp.match(line).captured(1);
     QStringList params = line.split(",");
     for (const QString &l : params) {
         if (l.contains("ifconfig")) {
             if (l.split(" ").size() == 3) {
                 m_vpnLocalAddress = l.split(" ").at(1);
-                m_vpnGateway = l.split(" ").at(2);
+                m_vpnGateway = pushedGateway.isEmpty() ? l.split(" ").at(2) : pushedGateway;
 #ifdef Q_OS_WIN
                 QThread::msleep(300);
                 IpcClient::withInterface([&](QSharedPointer<IpcInterfaceReplica> iface) {

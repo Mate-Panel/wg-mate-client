@@ -27,6 +27,7 @@ struct PanelAccount
     qint64 quotaBytes = -1;
     QString expiresAt;
     QJsonArray configs;
+    bool ended = false;
 };
 
 struct PanelServerRef

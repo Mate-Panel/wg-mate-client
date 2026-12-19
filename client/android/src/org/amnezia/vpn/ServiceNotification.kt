@@ -17,6 +17,7 @@ import androidx.core.content.ContextCompat
 import org.amnezia.vpn.protocol.ProtocolState
 import org.amnezia.vpn.protocol.ProtocolState.CONNECTED
 import org.amnezia.vpn.protocol.ProtocolState.DISCONNECTED
+import org.amnezia.vpn.protocol.ProtocolState.RECONNECTING
 import org.amnezia.vpn.util.Log
 import org.amnezia.vpn.util.Prefs
 import org.amnezia.vpn.util.net.TrafficStats.TrafficData
@@ -116,7 +117,7 @@ class ServiceNotification(private val context: Context) {
 
     private fun getAction(state: ProtocolState): Action? {
         return when (state) {
-            CONNECTED -> {
+            CONNECTED, RECONNECTING -> {
                 Action(
                     0, context.localized().getString(R.string.disconnect),
                     PendingIntent.getBroadcast(

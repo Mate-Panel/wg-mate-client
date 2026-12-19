@@ -53,7 +53,6 @@ PageType {
     FlickableType {
         anchors.top: topBar.bottom
         anchors.topMargin: 8
-        anchors.bottomMargin: PageController.imeHeight
 
         contentHeight: content.implicitHeight + 36 + PageController.safeAreaBottomMargin
 
@@ -150,6 +149,11 @@ PageType {
                             return
                         }
                         primaryDns.errorText = ""
+                        if (!secondaryDns.textField.acceptableInput || secondaryDns.textField.text === "") {
+                            secondaryDns.errorText = qsTr("Enter a valid address")
+                            return
+                        }
+                        secondaryDns.errorText = ""
                         root.saveDns(primaryDns.textField.text, secondaryDns.textField.text)
                     }
                 }

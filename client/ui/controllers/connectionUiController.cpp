@@ -57,6 +57,7 @@ void ConnectionUiController::openConnection()
 
 void ConnectionUiController::closeConnection()
 {
+    m_reconnectPending = false;
     m_connectionController->closeConnection();
 }
 
@@ -75,7 +76,7 @@ void ConnectionUiController::switchServer(const QString &serverId)
 
     m_reconnectPending = true;
     if (m_state != Vpn::ConnectionState::Disconnecting) {
-        closeConnection();
+        m_connectionController->closeConnection();
     }
 }
 
@@ -199,7 +200,6 @@ void ConnectionUiController::toggleConnection()
     }
 
     if (isConnectionInProgress()) {
-        m_reconnectPending = false;
         closeConnection();
     } else if (isConnected()) {
         closeConnection();
