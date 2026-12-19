@@ -150,7 +150,7 @@ jobs:
       - name: Check Google Play bundle
         run: |
           version=$(sed -n 's/^CMAKE_PROJECT_VERSION:STATIC=//p' deploy/build/CMakeCache.txt)
-          bundle=$(find deploy/build/client/android-build/build/outputs/bundle -name '*.aab' -print -quit)
+          bundle=deploy/build/client/android-build/build/outputs/bundle/release/android-build-release.aab
           cp "$bundle" "Matelink-$version-google-play.aab"
           jarsigner -verify "Matelink-$version-google-play.aab" | grep -q '^jar verified'
           for abi in arm64-v8a armeabi-v7a x86_64 x86; do
