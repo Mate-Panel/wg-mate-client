@@ -842,7 +842,7 @@
         <translation>انصراف</translation>
     </message>
     <message>
-        <source>Connection method</source>
+        <source>Protocol</source>
         <translation>روش اتصال</translation>
     </message>
     <message>

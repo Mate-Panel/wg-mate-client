@@ -488,7 +488,7 @@ PageType {
                     readonly property string protocol: ServersUiController.serverProtocolName(ServersUiController.defaultServerId)
 
                     iconSource: "qrc:/images/controls/shield-check.svg"
-                    text: qsTr("Connection method")
+                    text: qsTr("Protocol")
                     value: ProtocolController.waiting ? qsTr("Trying %1…").arg(ServersUiController.serverProtocolName(ProtocolController.nextId))
                            : ProtocolController.automatic ? qsTr("Automatic · %1").arg(protocol) : protocol
 
