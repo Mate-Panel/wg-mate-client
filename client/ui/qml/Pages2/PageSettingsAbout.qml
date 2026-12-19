@@ -36,7 +36,7 @@ PageType {
         anchors.top: topBar.bottom
         anchors.topMargin: 8
 
-        contentHeight: content.implicitHeight + 36 + PageController.safeAreaBottomMargin
+        contentHeight: content.implicitHeight + 24 + PageController.safeAreaBottomMargin
 
         ColumnLayout {
             id: content
@@ -48,29 +48,28 @@ PageType {
             anchors.leftMargin: 20
             anchors.rightMargin: 20
 
-            spacing: 20
+            spacing: 16
 
             ColumnLayout {
                 Layout.fillWidth: true
-                Layout.topMargin: 12
-                Layout.bottomMargin: 8
+                Layout.bottomMargin: 4
                 spacing: 2
 
                 Rectangle {
                     Layout.alignment: Qt.AlignHCenter
-                    Layout.preferredWidth: 84
-                    Layout.preferredHeight: 84
+                    Layout.preferredWidth: 72
+                    Layout.preferredHeight: 72
                     Layout.bottomMargin: 10
-                    radius: 24
+                    radius: 21
                     color: "#18181D"
                     border.color: "#23232B"
 
                     Image {
                         anchors.centerIn: parent
-                        width: 112
-                        height: 112
+                        width: 96
+                        height: 96
                         source: "qrc:/images/matelinkMark.svg"
-                        sourceSize: Qt.size(112, 112)
+                        sourceSize: Qt.size(96, 96)
                     }
                 }
 

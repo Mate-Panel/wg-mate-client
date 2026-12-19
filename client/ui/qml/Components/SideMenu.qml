@@ -37,98 +37,43 @@ Drawer {
         PageController.goToPage(page)
     }
 
-    ColumnLayout {
-        anchors.fill: parent
-        anchors.topMargin: PageController.safeAreaTopMargin + 16
-        anchors.bottomMargin: PageController.safeAreaBottomMargin + 4
-        anchors.leftMargin: 12
-        anchors.rightMargin: 12
+    FlickableType {
+        id: flickable
 
-        spacing: 0
+        anchors.top: parent.top
 
-        RowLayout {
-            Layout.fillWidth: true
-            Layout.leftMargin: 12
-            Layout.rightMargin: 12
-            Layout.bottomMargin: 20
-            spacing: 12
+        contentHeight: Math.max(flickable.height, content.implicitHeight + content.anchors.topMargin + content.anchors.bottomMargin)
 
-            Rectangle {
-                Layout.preferredWidth: 48
-                Layout.preferredHeight: 48
-                radius: 14
-                color: "#1E1E25"
+        ColumnLayout {
+            id: content
 
-                Image {
-                    anchors.centerIn: parent
-                    width: 66
-                    height: 66
-                    source: "qrc:/images/matelinkMark.svg"
-                    sourceSize: Qt.size(66, 66)
-                }
-            }
+            anchors.fill: parent
+            anchors.topMargin: PageController.safeAreaTopMargin + 16
+            anchors.bottomMargin: PageController.safeAreaBottomMargin + 12
+            anchors.leftMargin: 12
+            anchors.rightMargin: 12
 
-            ColumnLayout {
+            spacing: 0
+
+            RowLayout {
                 Layout.fillWidth: true
-                spacing: 0
-
-                Text {
-                    Layout.fillWidth: true
-                    horizontalAlignment: Text.AlignLeft
-                    text: Qt.application.name
-                    color: "#F4F4F5"
-                    font.family: AmneziaStyle.fontFamily
-                    font.pixelSize: 18
-                    font.weight: Font.ExtraBold
-                }
-
-                Text {
-                    Layout.fillWidth: true
-                    horizontalAlignment: Text.AlignLeft
-                    text: qsTr("Version %1").arg(SettingsController.getAppVersion().split(" ")[0])
-                    color: "#A1A1AA"
-                    font.family: AmneziaStyle.fontFamily
-                    font.pixelSize: 12
-                }
-            }
-        }
-
-        AbstractButton {
-            id: accountButton
-
-            Layout.fillWidth: true
-            Layout.leftMargin: 12
-            Layout.rightMargin: 12
-            Layout.bottomMargin: 12
-            Layout.preferredHeight: 60
-
-            visible: root.username !== ""
-            leftPadding: 12
-            rightPadding: 12
-
-            Accessible.name: qsTr("Account")
-
-            background: Rectangle {
-                radius: 16
-                color: accountButton.down ? "#26262E" : "#1E1E25"
-            }
-
-            contentItem: RowLayout {
+                Layout.leftMargin: 12
+                Layout.rightMargin: 12
+                Layout.bottomMargin: 20
                 spacing: 12
 
                 Rectangle {
-                    Layout.preferredWidth: 36
-                    Layout.preferredHeight: 36
-                    radius: 18
-                    color: "#29FB923C"
+                    Layout.preferredWidth: 48
+                    Layout.preferredHeight: 48
+                    radius: 14
+                    color: "#1E1E25"
 
-                    Text {
+                    Image {
                         anchors.centerIn: parent
-                        text: AmneziaStyle.initial(root.username)
-                        color: "#FDBA74"
-                        font.family: AmneziaStyle.fontFamily
-                        font.pixelSize: 16
-                        font.weight: Font.Bold
+                        width: 66
+                        height: 66
+                        source: "qrc:/images/matelinkMark.svg"
+                        sourceSize: Qt.size(66, 66)
                     }
                 }
 
@@ -139,130 +84,195 @@ Drawer {
                     Text {
                         Layout.fillWidth: true
                         horizontalAlignment: Text.AlignLeft
-                        text: qsTr("Account")
-                        color: "#A1A1AA"
+                        text: Qt.application.name
+                        color: "#F4F4F5"
                         font.family: AmneziaStyle.fontFamily
-                        font.pixelSize: 12
+                        font.pixelSize: 18
+                        font.weight: Font.ExtraBold
                     }
 
                     Text {
                         Layout.fillWidth: true
                         horizontalAlignment: Text.AlignLeft
-                        elide: Text.ElideRight
-                        text: root.username
-                        textFormat: Text.PlainText
-                        color: "#F4F4F5"
+                        text: qsTr("Version %1").arg(SettingsController.getAppVersion().split(" ")[0])
+                        color: "#A1A1AA"
                         font.family: AmneziaStyle.fontFamily
-                        font.pixelSize: 15
-                        font.weight: Font.DemiBold
+                        font.pixelSize: 12
                     }
                 }
+            }
+
+            AbstractButton {
+                id: accountButton
+
+                Layout.fillWidth: true
+                Layout.leftMargin: 12
+                Layout.rightMargin: 12
+                Layout.bottomMargin: 12
+                Layout.preferredHeight: 60
+
+                visible: root.username !== ""
+                leftPadding: 12
+                rightPadding: 12
+
+                Accessible.name: qsTr("Account")
+
+                background: Rectangle {
+                    radius: 16
+                    color: accountButton.down ? "#26262E" : "#1E1E25"
+                }
+
+                contentItem: RowLayout {
+                    spacing: 12
+
+                    Rectangle {
+                        Layout.preferredWidth: 36
+                        Layout.preferredHeight: 36
+                        radius: 18
+                        color: "#29FB923C"
+
+                        Text {
+                            anchors.centerIn: parent
+                            text: AmneziaStyle.initial(root.username)
+                            color: "#FDBA74"
+                            font.family: AmneziaStyle.fontFamily
+                            font.pixelSize: 16
+                            font.weight: Font.Bold
+                        }
+                    }
+
+                    ColumnLayout {
+                        Layout.fillWidth: true
+                        spacing: 0
+
+                        Text {
+                            Layout.fillWidth: true
+                            horizontalAlignment: Text.AlignLeft
+                            text: qsTr("Account")
+                            color: "#A1A1AA"
+                            font.family: AmneziaStyle.fontFamily
+                            font.pixelSize: 12
+                        }
+
+                        Text {
+                            Layout.fillWidth: true
+                            horizontalAlignment: Text.AlignLeft
+                            elide: Text.ElideRight
+                            text: root.username
+                            textFormat: Text.PlainText
+                            color: "#F4F4F5"
+                            font.family: AmneziaStyle.fontFamily
+                            font.pixelSize: 15
+                            font.weight: Font.DemiBold
+                        }
+                    }
+
+                    IconImage {
+                        Layout.preferredWidth: 18
+                        Layout.preferredHeight: 18
+                        source: "qrc:/images/controls/chevron-right.svg"
+                        sourceSize: Qt.size(18, 18)
+                        rotation: AmneziaStyle.isRightToLeft ? 180 : 0
+                        color: "#8B8B94"
+                    }
+                }
+
+                onClicked: root.openPage(PageEnum.PageSettingsAccount)
+            }
+
+            SettingsRow {
+                showSeparator: false
+                iconSource: "qrc:/images/controls/settings-2.svg"
+                text: qsTr("Settings")
+
+                onClicked: root.openPage(PageEnum.PageSettings)
+            }
+
+            SettingsRow {
+                showSeparator: false
+                iconSource: "qrc:/images/controls/info.svg"
+                text: qsTr("About us")
+
+                onClicked: root.openPage(PageEnum.PageSettingsAbout)
+            }
+
+            Rectangle {
+                Layout.fillWidth: true
+                Layout.margins: 12
+                Layout.preferredHeight: 1
+                color: "#23232B"
+            }
+
+            SettingsRow {
+                showSeparator: false
+                showArrow: false
+                destructive: true
+                iconSource: "qrc:/images/controls/log-out.svg"
+                text: qsTr("Sign out")
+
+                onClicked: {
+                    root.close()
+                    root.logoutRequested()
+                }
+            }
+
+            SettingsRow {
+                showSeparator: false
+                showArrow: false
+                visible: GC.isDesktop()
+                iconSource: "qrc:/images/controls/x-circle.svg"
+                text: qsTr("Close application")
+
+                onClicked: PageController.closeApplication()
+            }
+
+            Item {
+                Layout.fillHeight: true
+            }
+
+            RowLayout {
+                Layout.fillWidth: true
+                Layout.leftMargin: 12
+                Layout.rightMargin: 12
+                spacing: 8
 
                 IconImage {
                     Layout.preferredWidth: 18
                     Layout.preferredHeight: 18
-                    source: "qrc:/images/controls/chevron-right.svg"
+                    source: "qrc:/images/controls/globe-2.svg"
                     sourceSize: Qt.size(18, 18)
-                    rotation: AmneziaStyle.isRightToLeft ? 180 : 0
-                    color: "#8B8B94"
+                    color: "#A1A1AA"
+                }
+
+                Text {
+                    Layout.fillWidth: true
+                    horizontalAlignment: Text.AlignLeft
+                    text: qsTr("App language")
+                    color: "#A1A1AA"
+                    font.family: AmneziaStyle.fontFamily
+                    font.pixelSize: 13
                 }
             }
 
-            onClicked: root.openPage(PageEnum.PageSettingsAccount)
-        }
+            LanguageSwitch {
+                Layout.fillWidth: true
+                Layout.topMargin: 10
+                Layout.leftMargin: 12
+                Layout.rightMargin: 12
 
-        SettingsRow {
-            showSeparator: false
-            iconSource: "qrc:/images/controls/settings-2.svg"
-            text: qsTr("Settings")
-
-            onClicked: root.openPage(PageEnum.PageSettings)
-        }
-
-        SettingsRow {
-            showSeparator: false
-            iconSource: "qrc:/images/controls/info.svg"
-            text: qsTr("About us")
-
-            onClicked: root.openPage(PageEnum.PageSettingsAbout)
-        }
-
-        Rectangle {
-            Layout.fillWidth: true
-            Layout.margins: 12
-            Layout.preferredHeight: 1
-            color: "#23232B"
-        }
-
-        SettingsRow {
-            showSeparator: false
-            showArrow: false
-            destructive: true
-            iconSource: "qrc:/images/controls/log-out.svg"
-            text: qsTr("Sign out")
-
-            onClicked: {
-                root.close()
-                root.logoutRequested()
-            }
-        }
-
-        SettingsRow {
-            showSeparator: false
-            showArrow: false
-            visible: GC.isDesktop()
-            iconSource: "qrc:/images/controls/x-circle.svg"
-            text: qsTr("Close application")
-
-            onClicked: PageController.closeApplication()
-        }
-
-        Item {
-            Layout.fillHeight: true
-        }
-
-        RowLayout {
-            Layout.fillWidth: true
-            Layout.leftMargin: 12
-            Layout.rightMargin: 12
-            spacing: 8
-
-            IconImage {
-                Layout.preferredWidth: 18
-                Layout.preferredHeight: 18
-                source: "qrc:/images/controls/globe-2.svg"
-                sourceSize: Qt.size(18, 18)
-                color: "#A1A1AA"
+                onSwitched: root.close()
             }
 
             Text {
                 Layout.fillWidth: true
-                horizontalAlignment: Text.AlignLeft
-                text: qsTr("App language")
+                Layout.topMargin: 12
+
+                horizontalAlignment: Text.AlignHCenter
+                text: "Powered by WG-Mate"
                 color: "#A1A1AA"
                 font.family: AmneziaStyle.fontFamily
-                font.pixelSize: 13
+                font.pixelSize: 12
             }
-        }
-
-        LanguageSwitch {
-            Layout.fillWidth: true
-            Layout.topMargin: 10
-            Layout.leftMargin: 12
-            Layout.rightMargin: 12
-
-            onSwitched: root.close()
-        }
-
-        Text {
-            Layout.fillWidth: true
-            Layout.topMargin: 12
-
-            horizontalAlignment: Text.AlignHCenter
-            text: "Powered by WG-Mate"
-            color: "#A1A1AA"
-            font.family: AmneziaStyle.fontFamily
-            font.pixelSize: 12
         }
     }
 }

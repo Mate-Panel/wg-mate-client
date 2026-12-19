@@ -621,11 +621,11 @@
     </message>
     <message>
         <source>Maximum security (blocks malware)</source>
-        <translation>حداکثر امنیت (مسدودسازی بدافزارها)</translation>
+        <translation>حداکثر امنیت (ضد بدافزار)</translation>
     </message>
     <message>
         <source>Kids (blocks adult content)</source>
-        <translation>حالت کودک (بدون محتوای غیراخلاقی)</translation>
+        <translation>حالت کودک (محتوای سالم)</translation>
     </message>
     <message>
         <source>Developer (bypasses sanctions)</source>

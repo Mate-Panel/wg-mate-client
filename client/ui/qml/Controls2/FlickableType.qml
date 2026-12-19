@@ -7,6 +7,7 @@ Flickable {
     clip: true
     width: parent.width
 
+    boundsBehavior: Flickable.StopAtBounds
     interactive: root.contentHeight + root.topMargin + root.bottomMargin > root.height
 
     anchors.bottom: parent.bottom

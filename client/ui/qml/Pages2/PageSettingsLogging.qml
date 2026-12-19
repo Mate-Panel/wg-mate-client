@@ -105,7 +105,7 @@ PageType {
         anchors.top: topBar.bottom
         anchors.topMargin: 8
 
-        contentHeight: content.implicitHeight + 36 + PageController.safeAreaBottomMargin
+        contentHeight: content.implicitHeight + 24 + PageController.safeAreaBottomMargin
 
         ColumnLayout {
             id: content
@@ -117,7 +117,7 @@ PageType {
             anchors.leftMargin: 20
             anchors.rightMargin: 20
 
-            spacing: 20
+            spacing: 16
 
             SettingsGroup {
                 SettingsRow {

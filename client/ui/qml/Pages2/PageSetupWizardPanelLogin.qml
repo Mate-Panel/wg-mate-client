@@ -16,6 +16,16 @@ PageType {
 
     readonly property color cardColor: "#16161B"
     readonly property color cardBorder: "#23232B"
+    readonly property bool compact: height < 760
+    readonly property var servers: {
+        const names = { "openvpn": "OpenVPN", "amneziawg": "AmneziaWG" }
+        const protocolsByName = new Map()
+        PanelLoginController.connections.forEach(connection => {
+            const name = connection.name || PanelLoginController.brandName
+            protocolsByName.set(name, (protocolsByName.get(name) ?? []).concat(names[connection.protocol] ?? "WireGuard"))
+        })
+        return Array.from(protocolsByName, ([name, protocols]) => ({ name: name, protocols: protocols.join(" · ") }))
+    }
 
     Connections {
         target: PanelLoginController
@@ -49,7 +59,7 @@ PageType {
             anchors.top: parent.top
             anchors.left: parent.left
             anchors.right: parent.right
-            anchors.topMargin: PageController.safeAreaTopMargin + 20
+            anchors.topMargin: PageController.safeAreaTopMargin + 8
             anchors.leftMargin: 20
             anchors.rightMargin: 20
 
@@ -158,6 +168,7 @@ PageType {
                             IconImage {
                                 Layout.preferredWidth: 20
                                 Layout.preferredHeight: 20
+                                visible: !root.compact
                                 source: modelData.icon
                                 sourceSize: Qt.size(20, 20)
                                 color: "#FB923C"
@@ -224,13 +235,11 @@ PageType {
                     spacing: 0
 
                     Repeater {
-                        model: PanelLoginController.connections
+                        model: root.servers
 
                         Item {
-                            readonly property string protocol: modelData.protocol
-
                             Layout.fillWidth: true
-                            Layout.preferredHeight: 60
+                            Layout.preferredHeight: 58
 
                             RowLayout {
                                 anchors.fill: parent
@@ -238,26 +247,38 @@ PageType {
                                 anchors.rightMargin: 16
                                 spacing: 12
 
-                                ProtocolBadge {
-                                    protocol: modelData.protocol
+                                IconImage {
+                                    Layout.preferredWidth: 20
+                                    Layout.preferredHeight: 20
+                                    source: "qrc:/images/controls/server.svg"
+                                    sourceSize: Qt.size(20, 20)
+                                    color: "#FB923C"
                                 }
 
-                                Text {
+                                ColumnLayout {
                                     Layout.fillWidth: true
-                                    horizontalAlignment: Text.AlignLeft
-                                    elide: Text.ElideRight
-                                    text: modelData.name === "" ? PanelLoginController.brandName : modelData.name
-                                    color: "#F4F4F5"
-                                    font.family: AmneziaStyle.fontFamily
-                                    font.pixelSize: 15
-                                    font.weight: Font.DemiBold
-                                }
+                                    spacing: 0
 
-                                Text {
-                                    text: protocol === "openvpn" ? "OpenVPN" : protocol === "amneziawg" ? "AmneziaWG" : "WireGuard"
-                                    color: "#8B8B94"
-                                    font.family: AmneziaStyle.fontFamily
-                                    font.pixelSize: 12
+                                    Text {
+                                        Layout.fillWidth: true
+                                        horizontalAlignment: Text.AlignLeft
+                                        elide: Text.ElideRight
+                                        text: modelData.name
+                                        color: "#F4F4F5"
+                                        font.family: AmneziaStyle.fontFamily
+                                        font.pixelSize: 15
+                                        font.weight: Font.DemiBold
+                                    }
+
+                                    Text {
+                                        Layout.fillWidth: true
+                                        horizontalAlignment: Text.AlignLeft
+                                        elide: Text.ElideRight
+                                        text: modelData.protocols
+                                        color: "#8B8B94"
+                                        font.family: AmneziaStyle.fontFamily
+                                        font.pixelSize: 12
+                                    }
                                 }
                             }
 
@@ -266,7 +287,7 @@ PageType {
                                 anchors.right: parent.right
                                 anchors.bottom: parent.bottom
                                 height: 1
-                                visible: index < PanelLoginController.connections.length - 1
+                                visible: index < root.servers.length - 1
                                 color: root.cardBorder
                             }
                         }
@@ -284,7 +305,7 @@ PageType {
         anchors.bottom: parent.bottom
         anchors.leftMargin: 20
         anchors.rightMargin: 20
-        anchors.bottomMargin: 32 + PageController.safeAreaBottomMargin
+        anchors.bottomMargin: 16 + PageController.safeAreaBottomMargin
 
         spacing: 10
 
@@ -318,6 +339,7 @@ PageType {
 
         Text {
             Layout.fillWidth: true
+            visible: !root.compact
             horizontalAlignment: Text.AlignHCenter
             wrapMode: Text.WordWrap
             text: qsTr("Servers sync with the panel automatically every 15 minutes")

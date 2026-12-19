@@ -23,7 +23,7 @@ AbstractButton {
     property bool showSeparator: true
 
     Layout.fillWidth: true
-    implicitHeight: root.note === "" ? 57 : 66
+    implicitHeight: Math.max(root.note === "" ? 54 : 62, contentItem.implicitHeight + 18)
 
     leftPadding: 16
     rightPadding: 16
@@ -78,6 +78,8 @@ AbstractButton {
             Text {
                 Layout.fillWidth: true
                 horizontalAlignment: Text.AlignLeft
+                wrapMode: Text.WordWrap
+                maximumLineCount: 2
                 elide: Text.ElideRight
                 text: root.text
                 color: root.destructive ? "#F87171" : "#F4F4F5"
@@ -90,6 +92,8 @@ AbstractButton {
                 Layout.fillWidth: true
                 visible: root.note !== ""
                 horizontalAlignment: Text.AlignLeft
+                wrapMode: Text.WordWrap
+                maximumLineCount: 2
                 elide: Text.ElideRight
                 text: root.note
                 color: "#A1A1AA"

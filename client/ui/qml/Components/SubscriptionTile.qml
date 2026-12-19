@@ -12,6 +12,7 @@ AbstractButton {
     property int percentLeft: -1
     property bool low: false
     property bool critical: false
+    property bool compact: false
 
     readonly property color warningColor: root.critical ? "#F87171" : "#FB923C"
 
@@ -20,8 +21,8 @@ AbstractButton {
     Layout.preferredWidth: 1
 
     padding: 14
-    topPadding: 11
-    bottomPadding: 12
+    topPadding: compact ? 8 : 11
+    bottomPadding: compact ? 10 : 12
     opacity: down ? 0.6 : 1
     Accessible.name: [root.text, root.value, root.note].join(" ")
 
@@ -60,6 +61,7 @@ AbstractButton {
         Text {
             Layout.fillWidth: true
             horizontalAlignment: Text.AlignLeft
+            visible: !root.compact
             elide: Text.ElideRight
             text: root.note
             color: "#8B8B94"

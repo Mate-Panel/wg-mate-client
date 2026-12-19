@@ -142,8 +142,8 @@ Button {
 
         IconImage {
             anchors.centerIn: parent
-            width: 54
-            height: 54
+            width: Math.min(54, root.width * 0.34)
+            height: width
             source: "qrc:/images/controls/power.svg"
             sourceSize: Qt.size(54, 54)
             color: root.connected ? "#1C0D02" : root.inProgress ? "#FDBA74" : "#F4F4F5"

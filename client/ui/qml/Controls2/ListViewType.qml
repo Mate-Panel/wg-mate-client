@@ -7,6 +7,7 @@ ListView {
     ScrollBar.vertical: ScrollBarType {}
 
     clip: true
+    boundsBehavior: Flickable.StopAtBounds
 
     interactive: root.orientation === ListView.Vertical
                  ? root.contentHeight + root.topMargin + root.bottomMargin > root.height

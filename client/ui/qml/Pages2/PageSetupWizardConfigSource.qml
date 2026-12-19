@@ -16,6 +16,11 @@ PageType {
     id: root
 
     property bool waiting: false
+    readonly property real fit: Math.max(0, Math.min(1, (flickable.height - PageController.safeAreaTopMargin - PageController.safeAreaBottomMargin - 552) / 345))
+
+    function sized(small, large) {
+        return Math.round(small + (large - small) * root.fit)
+    }
 
     function submit(link) {
         if (!PanelLoginController.isPanelLink(link)) {
@@ -105,9 +110,11 @@ PageType {
 
             Item {
                 Layout.fillWidth: true
-                Layout.preferredHeight: PageController.safeAreaTopMargin + 56
+                Layout.preferredHeight: PageController.safeAreaTopMargin + (backButton.visible ? 56 : root.sized(4, 56))
 
                 IconButtonType {
+                    id: backButton
+
                     anchors.left: parent.left
                     anchors.leftMargin: 12
                     anchors.bottom: parent.bottom
@@ -122,12 +129,12 @@ PageType {
             }
 
             Rectangle {
-                Layout.topMargin: 16
+                Layout.topMargin: root.sized(4, 16)
                 Layout.alignment: Qt.AlignHCenter
-                Layout.preferredWidth: 84
-                Layout.preferredHeight: 84
+                Layout.preferredWidth: root.sized(60, 84)
+                Layout.preferredHeight: Layout.preferredWidth
 
-                radius: 24
+                radius: root.sized(17, 24)
                 border.color: "#2A2A33"
                 gradient: Gradient {
                     GradientStop { position: 0; color: "#2A2A33" }
@@ -136,27 +143,28 @@ PageType {
 
                 Image {
                     anchors.centerIn: parent
-                    width: 120
-                    height: 120
+                    width: root.sized(86, 120)
+                    height: width
                     source: "qrc:/images/matelinkMark.svg"
                     sourceSize: Qt.size(120 * Screen.devicePixelRatio, 120 * Screen.devicePixelRatio)
                 }
             }
 
             Text {
-                Layout.topMargin: 14
+                Layout.topMargin: root.sized(6, 14)
                 Layout.alignment: Qt.AlignHCenter
 
+                visible: root.fit > 0.25
                 text: Qt.application.name
                 color: "#F4F4F5"
                 font.family: AmneziaStyle.fontFamily
-                font.pixelSize: 22
+                font.pixelSize: root.sized(18, 22)
                 font.weight: Font.ExtraBold
             }
 
             Text {
                 Layout.fillWidth: true
-                Layout.topMargin: 40
+                Layout.topMargin: root.sized(14, 40)
                 Layout.leftMargin: 24
                 Layout.rightMargin: 24
 
@@ -165,28 +173,28 @@ PageType {
                 text: qsTr("Welcome to %1").arg(Qt.application.name)
                 color: "#F4F4F5"
                 font.family: AmneziaStyle.fontFamily
-                font.pixelSize: 24
+                font.pixelSize: root.sized(20, 24)
                 font.weight: Font.ExtraBold
             }
 
             Text {
                 Layout.fillWidth: true
-                Layout.topMargin: 8
+                Layout.topMargin: root.sized(2, 8)
                 Layout.leftMargin: 24
                 Layout.rightMargin: 24
 
                 horizontalAlignment: Text.AlignHCenter
                 wrapMode: Text.WordWrap
-                lineHeight: 1.5
+                lineHeight: 1.2 + 0.3 * root.fit
                 text: qsTr("Enter the subscription link you received from your provider and your servers will be added automatically.")
                 color: "#A1A1AA"
                 font.family: AmneziaStyle.fontFamily
-                font.pixelSize: 15
+                font.pixelSize: root.sized(13, 15)
             }
 
             Text {
                 Layout.fillWidth: true
-                Layout.topMargin: 36
+                Layout.topMargin: root.sized(14, 36)
                 Layout.leftMargin: 24
                 Layout.rightMargin: 24
 
@@ -200,10 +208,10 @@ PageType {
 
             Rectangle {
                 Layout.fillWidth: true
-                Layout.topMargin: 8
+                Layout.topMargin: root.sized(4, 8)
                 Layout.leftMargin: 24
                 Layout.rightMargin: 24
-                Layout.preferredHeight: 56
+                Layout.preferredHeight: root.sized(50, 56)
 
                 radius: 16
                 color: "#18181D"
@@ -241,7 +249,7 @@ PageType {
                     }
 
                     Button {
-                        Layout.preferredHeight: 44
+                        Layout.preferredHeight: root.sized(40, 44)
 
                         hoverEnabled: true
                         leftPadding: 14
@@ -291,10 +299,10 @@ PageType {
                 id: continueButton
 
                 Layout.fillWidth: true
-                Layout.topMargin: 16
+                Layout.topMargin: root.sized(10, 16)
                 Layout.leftMargin: 24
                 Layout.rightMargin: 24
-                Layout.preferredHeight: 56
+                Layout.preferredHeight: root.sized(50, 56)
 
                 enabled: linkField.text !== "" && !root.waiting
 
@@ -342,13 +350,13 @@ PageType {
 
             Text {
                 Layout.fillWidth: true
-                Layout.topMargin: 12
+                Layout.topMargin: root.sized(8, 12)
                 Layout.leftMargin: 24
                 Layout.rightMargin: 24
 
                 horizontalAlignment: Text.AlignHCenter
                 wrapMode: Text.WordWrap
-                lineHeight: 1.4
+                lineHeight: 1.2 + 0.2 * root.fit
                 text: GC.isMobile() ? qsTr("When you continue, your phone model, Android version, app version and a device ID are sent to your provider.")
                                     : qsTr("When you continue, your system version, app version and a device ID are sent to your provider.")
                 color: "#A1A1AA"
@@ -358,7 +366,7 @@ PageType {
 
             RowLayout {
                 Layout.fillWidth: true
-                Layout.topMargin: 24
+                Layout.topMargin: root.sized(8, 24)
                 Layout.leftMargin: 24
                 Layout.rightMargin: 24
 
@@ -381,10 +389,10 @@ PageType {
                 id: qrButton
 
                 Layout.fillWidth: true
-                Layout.topMargin: 24
+                Layout.topMargin: root.sized(8, 24)
                 Layout.leftMargin: 24
                 Layout.rightMargin: 24
-                Layout.preferredHeight: 56
+                Layout.preferredHeight: root.sized(48, 56)
 
                 visible: SettingsController.isCameraPresent()
                 enabled: !root.waiting
@@ -429,14 +437,14 @@ PageType {
 
             Item {
                 Layout.fillHeight: true
-                Layout.minimumHeight: 32
+                Layout.minimumHeight: root.sized(12, 32)
             }
 
             Button {
                 id: languageButton
 
                 Layout.alignment: Qt.AlignHCenter
-                Layout.bottomMargin: 40 + PageController.safeAreaBottomMargin
+                Layout.bottomMargin: root.sized(20, 48) + PageController.safeAreaBottomMargin
                 Layout.preferredHeight: 36
 
                 visible: PageController.isStartPageVisible()

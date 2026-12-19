@@ -164,7 +164,8 @@ PageType {
         id: tabBarStackView
 
         readonly property bool homeShown: currentItem !== null && currentItem.objectName === PageController.getPagePath(PageEnum.PageHome)
-        readonly property real widestContent: !GC.isDesktop() ? pane.width : !root.wideWindow ? 600 : !root.isTabBarShown ? 480 : homeShown ? 1100 : 760
+        readonly property bool landscape: GC.isMobile() && pane.width > pane.height && pane.width >= 576
+        readonly property real widestContent: landscape ? Math.min(pane.width - 96, homeShown ? 1100 : 600) : !root.wideWindow ? 600 : !root.isTabBarShown ? 480 : homeShown ? 1100 : 760
 
         anchors.top: pane.top
         anchors.bottom: pane.bottom
@@ -294,7 +295,7 @@ PageType {
         anchors.top: parent.top
         anchors.left: parent.left
         anchors.topMargin: PageController.safeAreaTopMargin + 12
-        anchors.leftMargin: 20
+        anchors.leftMargin: 20 + (tabBarStackView.landscape && tabBarStackView.homeShown && pane.height < 480 ? 0 : tabBarStackView.x)
         width: 44
         height: 44
 
