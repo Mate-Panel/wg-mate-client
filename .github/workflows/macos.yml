@@ -23,7 +23,7 @@ jobs:
       MATELINK_VERSION: ${{ inputs.version }}
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Install Qt
         uses: jurplel/install-qt-action@v4
@@ -36,7 +36,7 @@ jobs:
           dir: ${{ runner.temp }}
           cache: true
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.13'
 
@@ -45,7 +45,7 @@ jobs:
 
       - name: Restore prebuilt libraries
         id: conan-cache
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: ~/.conan2/p
           key: conan-macos-${{ hashFiles('conanfile.py', 'recipes/**') }}
@@ -55,7 +55,7 @@ jobs:
 
       - name: Save prebuilt libraries
         if: always() && steps.conan-cache.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: ~/.conan2/p
           key: conan-macos-${{ hashFiles('conanfile.py', 'recipes/**') }}
@@ -72,7 +72,7 @@ jobs:
           }
 
       - name: Upload installer
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: Matelink-macos-universal
           path: deploy/build/Matelink-*-macos-universal.pkg
@@ -83,7 +83,7 @@ jobs:
 
       - name: Upload check results
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: check-macos
           path: deploy/check/
