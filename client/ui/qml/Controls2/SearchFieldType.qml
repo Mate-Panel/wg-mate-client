@@ -7,13 +7,16 @@ import Style 1.0
 TextField {
     id: root
 
+    readonly property real endPadding: clearButton.visible ? 52 : 16
+
     implicitWidth: 358
     implicitHeight: 44
 
-    leftPadding: 52
-    rightPadding: clearButton.visible ? 52 : 16
+    leftPadding: AmneziaStyle.isRightToLeft ? root.endPadding : 52
+    rightPadding: AmneziaStyle.isRightToLeft ? 52 : root.endPadding
     topPadding: 10
     bottomPadding: 10
+    horizontalAlignment: TextInput.AlignLeft
     verticalAlignment: TextInput.AlignVCenter
 
     opacity: root.enabled ? 1 : 0.4
