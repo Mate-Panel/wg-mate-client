@@ -8,7 +8,8 @@
 
 namespace
 {
-    constexpr int warmUpTimeoutMsecs = 4000;
+    constexpr int warmUpTimeoutMsecs = 5000;
+    constexpr int warmUpTries = 2;
     constexpr int requestTimeoutMsecs = 2000;
 }
 
@@ -21,7 +22,8 @@ void LatencyProbe::measure(int attempts, const std::function<void(const Connecti
     ++m_runId;
     m_samples.clear();
     m_losses = 0;
-    warmUp(attempts, onDone);
+    m_network.clearConnectionCache();
+    warmUp(attempts, warmUpTries, onDone);
 }
 
 void LatencyProbe::abort()
@@ -30,10 +32,13 @@ void LatencyProbe::abort()
     m_network.clearConnectionCache();
 }
 
-void LatencyProbe::warmUp(int attempts, const std::function<void(const ConnectionQuality &)> &onDone)
+void LatencyProbe::warmUp(int attempts, int triesLeft, const std::function<void(const ConnectionQuality &)> &onDone)
 {
-    send(warmUpTimeoutMsecs, [this, attempts, onDone](int elapsedMsecs) {
-        if (elapsedMsecs < 0) {
+    send(warmUpTimeoutMsecs, [this, attempts, triesLeft, onDone](int elapsedMsecs) {
+        if (elapsedMsecs < 0 && triesLeft > 1) {
+            m_network.clearConnectionCache();
+            warmUp(attempts, triesLeft - 1, onDone);
+        } else if (elapsedMsecs < 0) {
             onDone({});
         } else {
             request(attempts, onDone);
