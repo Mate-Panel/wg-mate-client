@@ -8,7 +8,7 @@
 
 namespace
 {
-    constexpr int warmUpTimeoutMsecs = 3000;
+    constexpr int warmUpTimeoutMsecs = 5000;
     constexpr int requestTimeoutMsecs = 2000;
 }
 
