@@ -8,7 +8,7 @@
 
 [English](README.md) · **فارسی**
 
-**دانلود:** [اندروید](https://github.com/Mate-Panel/wg-mate-client/releases/download/v0.2.5/Matelink-0.2.5-android-universal.apk) · [ویندوز](https://github.com/Mate-Panel/wg-mate-client/releases/download/v0.2.5/Matelink-0.2.5-windows-x64.msi) · [مک](https://github.com/Mate-Panel/wg-mate-client/releases/download/v0.2.5/Matelink-0.2.5-macos-universal.pkg)
+**دانلود:** [اندروید](https://github.com/Mate-Panel/wg-mate-client/releases/download/v0.2.6/Matelink-0.2.6-android-universal.apk) · [ویندوز](https://github.com/Mate-Panel/wg-mate-client/releases/download/v0.2.6/Matelink-0.2.6-windows-x64.msi) · [مک](https://github.com/Mate-Panel/wg-mate-client/releases/download/v0.2.6/Matelink-0.2.6-macos-universal.pkg)
 
 </div>
 
@@ -48,18 +48,18 @@
 
 ## دانلود
 
-نسخه‌ی فعلی **0.2.5 بتا** است.
+نسخه‌ی فعلی **0.2.6 بتا** است.
 
 | سیستم | حداقل نسخه | دانلود |
 |---|---|---|
-| اندروید، همه‌ی گوشی‌ها | اندروید ۹ | [android-universal.apk](https://github.com/Mate-Panel/wg-mate-client/releases/download/v0.2.5/Matelink-0.2.5-android-universal.apk) |
-| اندروید، بیشتر گوشی‌ها (کم‌حجم‌تر) | اندروید ۹ | [android-arm64-v8a.apk](https://github.com/Mate-Panel/wg-mate-client/releases/download/v0.2.5/Matelink-0.2.5-android-arm64-v8a.apk) |
-| اندروید، گوشی‌های ۳۲ بیتی | اندروید ۹ | [android-armeabi-v7a.apk](https://github.com/Mate-Panel/wg-mate-client/releases/download/v0.2.5/Matelink-0.2.5-android-armeabi-v7a.apk) |
-| ویندوز | ویندوز ۱۰ یا ۱۱، ۶۴ بیتی | [windows-x64.msi](https://github.com/Mate-Panel/wg-mate-client/releases/download/v0.2.5/Matelink-0.2.5-windows-x64.msi) |
-| مک | macOS 13، اینتل یا سری M | [macos-universal.pkg](https://github.com/Mate-Panel/wg-mate-client/releases/download/v0.2.5/Matelink-0.2.5-macos-universal.pkg) |
+| اندروید، همه‌ی گوشی‌ها | اندروید ۹ | [android-universal.apk](https://github.com/Mate-Panel/wg-mate-client/releases/download/v0.2.6/Matelink-0.2.6-android-universal.apk) |
+| اندروید، بیشتر گوشی‌ها (کم‌حجم‌تر) | اندروید ۹ | [android-arm64-v8a.apk](https://github.com/Mate-Panel/wg-mate-client/releases/download/v0.2.6/Matelink-0.2.6-android-arm64-v8a.apk) |
+| اندروید، گوشی‌های ۳۲ بیتی | اندروید ۹ | [android-armeabi-v7a.apk](https://github.com/Mate-Panel/wg-mate-client/releases/download/v0.2.6/Matelink-0.2.6-android-armeabi-v7a.apk) |
+| ویندوز | ویندوز ۱۰ یا ۱۱، ۶۴ بیتی | [windows-x64.msi](https://github.com/Mate-Panel/wg-mate-client/releases/download/v0.2.6/Matelink-0.2.6-windows-x64.msi) |
+| مک | macOS 13، اینتل یا سری M | [macos-universal.pkg](https://github.com/Mate-Panel/wg-mate-client/releases/download/v0.2.6/Matelink-0.2.6-macos-universal.pkg) |
 
 برای شبیه‌سازها و دستگاه‌های اینتلی اندروید، فایل
-[x86_64](https://github.com/Mate-Panel/wg-mate-client/releases/download/v0.2.5/Matelink-0.2.5-android-x86_64.apk) یا [x86](https://github.com/Mate-Panel/wg-mate-client/releases/download/v0.2.5/Matelink-0.2.5-android-x86.apk) را بگیرید. نسخه‌های
+[x86_64](https://github.com/Mate-Panel/wg-mate-client/releases/download/v0.2.6/Matelink-0.2.6-android-x86_64.apk) یا [x86](https://github.com/Mate-Panel/wg-mate-client/releases/download/v0.2.6/Matelink-0.2.6-android-x86.apk) را بگیرید. نسخه‌های
 قبلی در [صفحه‌ی ریلیزها](https://github.com/Mate-Panel/wg-mate-client/releases) هستند.
 
 نسخه‌های ویندوز و مک هنوز امضای دیجیتال ندارند؛ برای همین سیستم بار اول هشدار می‌دهد:

@@ -8,7 +8,7 @@ The VPN client for WG-Mate panels, on Android, Windows and macOS
 
 **English** · [فارسی](README.fa.md)
 
-**Download:** [Android](https://github.com/Mate-Panel/wg-mate-client/releases/download/v0.2.5/Matelink-0.2.5-android-universal.apk) · [Windows](https://github.com/Mate-Panel/wg-mate-client/releases/download/v0.2.5/Matelink-0.2.5-windows-x64.msi) · [macOS](https://github.com/Mate-Panel/wg-mate-client/releases/download/v0.2.5/Matelink-0.2.5-macos-universal.pkg)
+**Download:** [Android](https://github.com/Mate-Panel/wg-mate-client/releases/download/v0.2.6/Matelink-0.2.6-android-universal.apk) · [Windows](https://github.com/Mate-Panel/wg-mate-client/releases/download/v0.2.6/Matelink-0.2.6-windows-x64.msi) · [macOS](https://github.com/Mate-Panel/wg-mate-client/releases/download/v0.2.6/Matelink-0.2.6-macos-universal.pkg)
 
 </div>
 
@@ -45,18 +45,18 @@ automatically.
 
 ## Download
 
-The current version is **0.2.5 Beta**.
+The current version is **0.2.6 Beta**.
 
 | System | Requires | Download |
 |---|---|---|
-| Android, every phone | Android 9 or later | [android-universal.apk](https://github.com/Mate-Panel/wg-mate-client/releases/download/v0.2.5/Matelink-0.2.5-android-universal.apk) |
-| Android, most phones (smaller file) | Android 9 or later | [android-arm64-v8a.apk](https://github.com/Mate-Panel/wg-mate-client/releases/download/v0.2.5/Matelink-0.2.5-android-arm64-v8a.apk) |
-| Android, 32-bit phones | Android 9 or later | [android-armeabi-v7a.apk](https://github.com/Mate-Panel/wg-mate-client/releases/download/v0.2.5/Matelink-0.2.5-android-armeabi-v7a.apk) |
-| Windows | 64-bit Windows 10 or 11 | [windows-x64.msi](https://github.com/Mate-Panel/wg-mate-client/releases/download/v0.2.5/Matelink-0.2.5-windows-x64.msi) |
-| macOS | macOS 13 or later, Intel or Apple silicon | [macos-universal.pkg](https://github.com/Mate-Panel/wg-mate-client/releases/download/v0.2.5/Matelink-0.2.5-macos-universal.pkg) |
+| Android, every phone | Android 9 or later | [android-universal.apk](https://github.com/Mate-Panel/wg-mate-client/releases/download/v0.2.6/Matelink-0.2.6-android-universal.apk) |
+| Android, most phones (smaller file) | Android 9 or later | [android-arm64-v8a.apk](https://github.com/Mate-Panel/wg-mate-client/releases/download/v0.2.6/Matelink-0.2.6-android-arm64-v8a.apk) |
+| Android, 32-bit phones | Android 9 or later | [android-armeabi-v7a.apk](https://github.com/Mate-Panel/wg-mate-client/releases/download/v0.2.6/Matelink-0.2.6-android-armeabi-v7a.apk) |
+| Windows | 64-bit Windows 10 or 11 | [windows-x64.msi](https://github.com/Mate-Panel/wg-mate-client/releases/download/v0.2.6/Matelink-0.2.6-windows-x64.msi) |
+| macOS | macOS 13 or later, Intel or Apple silicon | [macos-universal.pkg](https://github.com/Mate-Panel/wg-mate-client/releases/download/v0.2.6/Matelink-0.2.6-macos-universal.pkg) |
 
 For emulators and Intel-based Android devices, use
-[x86_64](https://github.com/Mate-Panel/wg-mate-client/releases/download/v0.2.5/Matelink-0.2.5-android-x86_64.apk) or [x86](https://github.com/Mate-Panel/wg-mate-client/releases/download/v0.2.5/Matelink-0.2.5-android-x86.apk). Older versions and
+[x86_64](https://github.com/Mate-Panel/wg-mate-client/releases/download/v0.2.6/Matelink-0.2.6-android-x86_64.apk) or [x86](https://github.com/Mate-Panel/wg-mate-client/releases/download/v0.2.6/Matelink-0.2.6-android-x86.apk). Older versions and
 checksums are on the [releases page](https://github.com/Mate-Panel/wg-mate-client/releases).
 
 The Windows and macOS versions are not code-signed yet, so the system shows a
