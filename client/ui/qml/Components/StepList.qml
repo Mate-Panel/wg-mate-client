@@ -29,7 +29,7 @@ SettingsGroup {
 
                 Text {
                     anchors.centerIn: parent
-                    text: AmneziaStyle.isRightToLeft ? "۱۲۳"[index] : index + 1
+                    text: index + 1
                     color: "#FDBA74"
                     font.family: AmneziaStyle.fontFamily
                     font.pixelSize: 14

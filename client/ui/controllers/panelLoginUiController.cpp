@@ -14,15 +14,25 @@ namespace
         return QGuiApplication::layoutDirection() == Qt::RightToLeft ? QLocale(QLocale::Persian) : QLocale(QLocale::English);
     }
 
+    QString latinDigits(QString text)
+    {
+        for (QChar &ch : text) {
+            if (ch >= QChar(0x06F0) && ch <= QChar(0x06F9)) {
+                ch = QChar(u'0' + (ch.unicode() - 0x06F0));
+            }
+        }
+        return text;
+    }
+
     QString sizeText(qint64 bytes)
     {
         if (bytes < 0) {
             return QString();
         }
-        const QLocale locale = displayLocale();
+        const QLocale locale(QLocale::English);
         QString text = locale.formattedDataSize(bytes, 1, QLocale::DataSizeTraditionalFormat);
-        text.replace(locale.decimalPoint() + locale.zeroDigit() + QLatin1Char(' '), QStringLiteral(" "));
-        if (locale.language() == QLocale::Persian) {
+        text.replace(QStringLiteral(".0 "), QStringLiteral(" "));
+        if (displayLocale().language() == QLocale::Persian) {
             text.replace(QStringLiteral("KB"), QStringLiteral("کیلوبایت"));
             text.replace(QStringLiteral("MB"), QStringLiteral("مگابایت"));
             text.replace(QStringLiteral("GB"), QStringLiteral("گیگابایت"));
@@ -60,7 +70,7 @@ namespace
     {
         const QLocale locale = displayLocale();
         const QCalendar calendar = locale.language() == QLocale::Persian ? QCalendar(QCalendar::System::Jalali) : QCalendar();
-        return locale.toString(date, format, calendar);
+        return latinDigits(locale.toString(date, format, calendar));
     }
 
     QString expiryTextOf(const PanelAccount &account)
@@ -88,7 +98,7 @@ namespace
         }
         const QDateTime local = syncedAt.toLocalTime();
         return dateText(local.date(), QStringLiteral("d MMMM")) + QStringLiteral(" · ")
-                + displayLocale().toString(local.time(), QStringLiteral("HH:mm"));
+                + local.time().toString(QStringLiteral("HH:mm"));
     }
 }
 
@@ -267,7 +277,7 @@ QVariantList PanelLoginUiController::savedSubscriptions() const
                 { QStringLiteral("syncedAt"), static_cast<double>(syncedAt.toMSecsSinceEpoch()) },
                 { QStringLiteral("syncedText"), syncedTextOf(syncedAt) },
                 { QStringLiteral("nodeIds"), nodeIds },
-                { QStringLiteral("serversText"), displayLocale().toString(servers.size()) },
+                { QStringLiteral("serversText"), QString::number(servers.size()) },
                 { QStringLiteral("serverIds"), servers.values() } });
     }
     return list;

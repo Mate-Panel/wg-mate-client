@@ -24,9 +24,6 @@ Rectangle {
                                         : root.subscription.status === "disabled" ? qsTr("Disabled") : ""
     readonly property bool low: root.usagePercent > 80 || (root.daysLeft >= 0 && root.daysLeft <= 5)
 
-    function localDigits(text) {
-        return AmneziaStyle.isRightToLeft ? text.replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]) : text
-    }
 
     function loadSubscription() {
         root.subscription = PanelLoginController.savedSubscription(ServersUiController.defaultServerId)
@@ -266,7 +263,7 @@ Rectangle {
                         visible: root.endedLine === ""
                         horizontalAlignment: Text.AlignLeft
                         text: root.daysLeft < 0 ? qsTr("No expiry date") : root.daysLeft === 0 ? qsTr("Last day")
-                              : root.daysLeft === 1 ? root.localDigits(qsTr("1 day left")) : root.localDigits(qsTr("%1 days left").arg(root.daysLeft))
+                              : root.daysLeft === 1 ? qsTr("1 day left") : qsTr("%1 days left").arg(root.daysLeft)
                         color: "#A1A1AA"
                         font.family: AmneziaStyle.fontFamily
                         font.pixelSize: 12

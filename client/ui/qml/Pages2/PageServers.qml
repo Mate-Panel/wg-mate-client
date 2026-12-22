@@ -21,9 +21,6 @@ PageType {
     readonly property bool compact: LocationController.available && nodes.length === 1
     readonly property bool hasBestServer: nodes.length > 1 || (ProtocolController.automatic && currentNode.servers.length > 1)
 
-    function localDigits(text) {
-        return AmneziaStyle.isRightToLeft ? text.replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]) : text
-    }
 
     function hasServer(node, serverId) {
         return node.servers.some(server => server.id === serverId)
@@ -262,7 +259,7 @@ PageType {
                                     elide: Text.ElideRight
                                     text: !SmartConnectController.running ? qsTr("Connect to the fastest server")
                                           : SmartConnectController.finishing ? qsTr("Connecting to the best server…")
-                                          : root.localDigits(qsTr("Testing server %1 of %2").arg(SmartConnectController.step).arg(SmartConnectController.total))
+                                          : qsTr("Testing server %1 of %2").arg(SmartConnectController.step).arg(SmartConnectController.total)
                                     color: SmartConnectController.running ? "#FDBA74" : "#A1A1AA"
                                     font.family: AmneziaStyle.fontFamily
                                     font.pixelSize: 12

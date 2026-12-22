@@ -89,7 +89,7 @@ AbstractButton {
 
         Text {
             visible: root.ping > 0 || !root.reachable
-            text: root.reachable ? root.ping.toLocaleString(Qt.locale(AmneziaStyle.isRightToLeft ? "fa_IR" : "en_US"), "f", 0) + " ms" : qsTr("Unavailable")
+            text: root.reachable ? root.ping.toLocaleString(Qt.locale("en_US"), "f", 0) + " ms" : qsTr("Unavailable")
             color: !root.reachable ? "#F87171" : root.ping < 100 ? "#4ADE80" : root.ping < 250 ? "#FDBA74" : "#F87171"
             font.family: AmneziaStyle.fontFamily
             font.pixelSize: 13

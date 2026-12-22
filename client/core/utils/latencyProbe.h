@@ -24,7 +24,7 @@ public:
     void abort();
 
 private:
-    void warmUp(int attempts, int triesLeft, const std::function<void(const ConnectionQuality &)> &onDone);
+    void warmUp(int attempts, const std::function<void(const ConnectionQuality &)> &onDone);
     void request(int attemptsLeft, const std::function<void(const ConnectionQuality &)> &onDone);
     void send(int timeoutMsecs, const std::function<void(int)> &onReply);
 

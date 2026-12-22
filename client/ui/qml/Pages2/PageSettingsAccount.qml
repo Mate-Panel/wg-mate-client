@@ -12,9 +12,6 @@ PageType {
 
     property var account: ({})
 
-    function localDigits(text) {
-        return AmneziaStyle.isRightToLeft ? text.replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]) : text
-    }
 
     function loadAccount() {
         const subscriptions = PanelLoginController.savedSubscriptions()
@@ -96,7 +93,7 @@ PageType {
                 SettingsRow {
                     iconSource: "qrc:/images/controls/history.svg"
                     text: qsTr("Expires")
-                    note: root.account.daysLeft >= 0 ? root.localDigits(qsTr("%n day(s) left", "", root.account.daysLeft)) : ""
+                    note: root.account.daysLeft >= 0 ? qsTr("%n day(s) left", "", root.account.daysLeft) : ""
                     value: root.account.expiryText ?? ""
                     showArrow: false
                     interactive: false

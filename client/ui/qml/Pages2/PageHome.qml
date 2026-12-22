@@ -21,7 +21,7 @@ PageType {
                                             : !SmartConnectController.running ? ConnectionController.connectionStateText
                                             : SmartConnectController.finishing ? qsTr("Connecting to the best server…") : qsTr("Finding the best server…")
     readonly property string progressNote: SmartConnectController.running && !SmartConnectController.finishing
-                                           ? root.localDigits(qsTr("Testing server %1 of %2").arg(SmartConnectController.step).arg(SmartConnectController.total))
+                                           ? qsTr("Testing server %1 of %2").arg(SmartConnectController.step).arg(SmartConnectController.total)
                                            : SmartConnectController.running || ProtocolController.waiting || ConnectionController.isCancellable ? qsTr("Tap again to cancel") : qsTr("Please wait a moment")
     readonly property bool connected: ConnectionController.isConnected && !inProgress
     readonly property int latency: LatencyController.latency
@@ -51,20 +51,17 @@ PageType {
         return Math.round(small + (large - small) * root.fit)
     }
 
-    function localDigits(text) {
-        return root.rightToLeft ? text.replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]) : text
-    }
 
     function clockText() {
         const seconds = Math.max(0, Math.floor((root.now - ConnectionController.connectedAt) / 1000))
         const parts = [Math.floor(seconds / 3600), Math.floor(seconds / 60) % 60, seconds % 60]
-        return localDigits(parts.map(part => String(part).padStart(2, "0")).join(":"))
+        return parts.map(part => String(part).padStart(2, "0")).join(":")
     }
 
     function speedNumber(mbps) {
         const kilo = mbps < 1
         const value = kilo ? Math.round(mbps * 100) * 10 : mbps
-        return Number(value).toLocaleString(Qt.locale(root.rightToLeft ? "fa_IR" : "en_US"), "f", kilo || value >= 100 ? 0 : 1)
+        return Number(value).toLocaleString(Qt.locale("en_US"), "f", kilo || value >= 100 ? 0 : 1)
     }
 
     function loadSubscription() {
@@ -538,7 +535,7 @@ PageType {
                                 }
 
                                 Text {
-                                    text: LatencyController.measuring ? qsTr("Measuring…") : root.latency > 0 ? root.localDigits(String(root.latency)) + " ms"
+                                    text: LatencyController.measuring ? qsTr("Measuring…") : root.latency > 0 ? root.latency + " ms"
                                           : root.latency < 0 ? qsTr("No response") : root.connected && LatencyController.available ? qsTr("Tap to check") : "—"
                                     color: LatencyController.measuring || root.latency === 0 ? "#A1A1AA" : root.latency > 0 && root.latency < 150 ? "#4ADE80"
                                            : root.latency > 0 && root.latency < 300 ? "#FDBA74" : "#F87171"
@@ -584,7 +581,7 @@ PageType {
                             compact: root.fit < 0.5
                             text: qsTr("Time left")
                             value: subscriptionTiles.daysLeft < 0 ? qsTr("Unlimited") : subscriptionTiles.daysLeft === 0 ? qsTr("Last day")
-                                   : subscriptionTiles.daysLeft === 1 ? root.localDigits(qsTr("1 day")) : root.localDigits(qsTr("%1 days").arg(subscriptionTiles.daysLeft))
+                                   : subscriptionTiles.daysLeft === 1 ? qsTr("1 day") : qsTr("%1 days").arg(subscriptionTiles.daysLeft)
                             note: root.subscription.expiryText ? qsTr("until %1").arg(root.subscription.expiryText)
                                   : root.subscription.holdDays > 0 ? qsTr("From the first connection") : qsTr("No expiry date")
                             low: subscriptionTiles.daysLeft >= 0 && subscriptionTiles.daysLeft <= 5

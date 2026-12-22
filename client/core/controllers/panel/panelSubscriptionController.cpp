@@ -346,6 +346,32 @@ int PanelSubscriptionController::saveAccount(const PanelAccount &account, bool r
     } else {
         currentServers = previousServers;
     }
+
+    QStringList linkedIds;
+    for (const QJsonValue &value : m_appSettingsRepository->panelSubscriptions()) {
+        for (const QJsonValue &id : value.toObject().value(QStringLiteral("servers")).toObject()) {
+            linkedIds.append(id.toString());
+        }
+    }
+    for (const QJsonValue &id : std::as_const(currentServers)) {
+        linkedIds.append(id.toString());
+    }
+    for (int i = m_serversRepository->serversCount() - 1; i >= 0; --i) {
+        const QString id = m_serversRepository->serverIdAt(i);
+        const QJsonObject json = m_serversRepository->serverJsonById(id).value_or(QJsonObject());
+        const QString host = json.value(configKey::hostName).toString();
+        if (linkedIds.contains(id) || host.isEmpty()) {
+            continue;
+        }
+        for (const QJsonValue &linkedId : std::as_const(currentServers)) {
+            const QJsonObject linked = m_serversRepository->serverJsonById(linkedId.toString()).value_or(QJsonObject());
+            if (linked.value(configKey::hostName).toString() == host
+                && linked.value(configKey::defaultContainer) == json.value(configKey::defaultContainer)) {
+                m_serversRepository->removeServer(id);
+                break;
+            }
+        }
+    }
     m_syncing = false;
     if (savedCount == 0 && record.isEmpty()) {
         return 0;

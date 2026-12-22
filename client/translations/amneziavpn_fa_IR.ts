@@ -115,7 +115,7 @@
     </message>
     <message>
         <source>Servers sync with the panel automatically every 15 minutes</source>
-        <translation>سرورها هر ۱۵ دقیقه خودکار با پنل همگام می‌شوند</translation>
+        <translation>سرورها هر 15 دقیقه خودکار با پنل همگام می‌شوند</translation>
     </message>
 </context>
 <context>
@@ -389,11 +389,11 @@
     </message>
     <message>
         <source>GNU GPL version 3 license</source>
-        <translation>مجوز GNU GPL نسخه‌ی ۳</translation>
+        <translation>مجوز GNU GPL نسخه‌ی 3</translation>
     </message>
     <message>
         <source>%1 is built on the open-source AmneziaVPN client and is distributed under the GNU General Public License version 3. It has been modified by the WG-Mate team since December 2026, and its complete source code is available in our repository.</source>
-        <translation>برنامه‌ی %1 بر پایه‌ی کلاینت متن‌باز AmneziaVPN ساخته شده و تحت مجوز عمومی همگانی گنو (GNU GPL) نسخه‌ی ۳ منتشر می‌شود. این برنامه از آذر ۱۴۰۵ توسط تیم WG-Mate تغییر داده شده و سورس کامل آن در مخزن ما در دسترس است.</translation>
+        <translation>برنامه‌ی %1 بر پایه‌ی کلاینت متن‌باز AmneziaVPN ساخته شده و تحت مجوز عمومی همگانی گنو (GNU GPL) نسخه‌ی 3 منتشر می‌شود. این برنامه از آذر 1405 توسط تیم WG-Mate تغییر داده شده و سورس کامل آن در مخزن ما در دسترس است.</translation>
     </message>
     <message>
         <source>About us</source>
@@ -680,7 +680,7 @@
     </message>
     <message>
         <source>Turns off and clears itself after 14 days</source>
-        <translation>بعد از ۱۴ روز خودکار خاموش و پاک می‌شود</translation>
+        <translation>بعد از 14 روز خودکار خاموش و پاک می‌شود</translation>
     </message>
     <message>
         <source>View</source>
@@ -1787,7 +1787,7 @@
     <message>
         <location filename="../ui/qml/Pages2/PageStart.qml" line="199"/>
         <source>Logging was disabled after 14 days, log files were deleted</source>
-        <translation>ثبت گزارش بعد از ۱۴ روز خاموش شد و گزارش‌ها پاک شدند</translation>
+        <translation>ثبت گزارش بعد از 14 روز خاموش شد و گزارش‌ها پاک شدند</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageStart.qml" line="203"/>
@@ -1797,7 +1797,7 @@
     <message>
         <location filename="../ui/qml/Pages2/PageStart.qml" line="209"/>
         <source>Logging is enabled. Note that logs will be automatically disabled after 14 days, and all log files will be deleted.</source>
-        <translation>ثبت گزارش روشن است. بعد از ۱۴ روز خودکار خاموش می‌شود و گزارش‌ها پاک می‌شوند.</translation>
+        <translation>ثبت گزارش روشن است. بعد از 14 روز خودکار خاموش می‌شود و گزارش‌ها پاک می‌شوند.</translation>
     </message>
     <message>
         <location filename="../ui/qml/Pages2/PageStart.qml" line="313"/>

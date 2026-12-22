@@ -42,7 +42,7 @@ Rectangle {
 
             Text {
                 visible: root.usagePercent >= 0
-                text: Number(root.usagePercent).toLocaleString(Qt.locale(AmneziaStyle.isRightToLeft ? "fa_IR" : "en_US"), "f", 0) + "%"
+                text: Number(root.usagePercent).toLocaleString(Qt.locale("en_US"), "f", 0) + "%"
                 color: "#8B8B94"
                 font.family: AmneziaStyle.fontFamily
                 font.pixelSize: 12
