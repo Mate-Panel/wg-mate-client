@@ -65,7 +65,7 @@ class L2tpIpsecSession(
     fun send(packet: ByteArray, offset: Int, length: Int) {
         if (closed) return
         txBytes += length
-        link.ppp.sendIp(packet, offset, length)
+        link.sendIp(packet, offset, length)
     }
 
     fun close() {
@@ -79,8 +79,8 @@ class L2tpIpsecSession(
         socket.close()
     }
 
-    private fun sendL2tp(data: ByteArray) {
-        val packet = esp.seal(data)
+    private fun sendL2tp(head: ByteArray, body: ByteArray, offset: Int, length: Int) {
+        val packet = esp.seal(head, body, offset, length)
         socket.send(DatagramPacket(packet, packet.size, server, NAT_T_PORT))
     }
 
@@ -110,8 +110,8 @@ class L2tpIpsecSession(
             }
             return
         }
-        val l2tp = esp.open(buffer, length) ?: return
-        link.receive(l2tp)
+        val end = esp.open(buffer, length)
+        if (end >= 0) link.receive(buffer, esp.payloadOffset, end)
     }
 
     private fun tick() {

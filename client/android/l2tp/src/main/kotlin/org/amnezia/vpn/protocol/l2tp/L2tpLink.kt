@@ -22,7 +22,9 @@ private const val PROTOCOL_LCP = 0xc021
 private const val PROTOCOL_CHAP = 0xc223
 private const val PROTOCOL_IPCP = 0x8021
 
-internal class L2tpLink(private val transport: (ByteArray) -> Unit, user: String, password: String, private val log: (String) -> Unit) {
+private val NONE = ByteArray(0)
+
+internal class L2tpLink(private val transport: (ByteArray, ByteArray, Int, Int) -> Unit, user: String, password: String, private val log: (String) -> Unit) {
     private val myTunnel = secureRandom.nextInt(65534) + 1
     private val mySession = secureRandom.nextInt(65534) + 1
     private var peerTunnel = 0
@@ -61,20 +63,20 @@ internal class L2tpLink(private val transport: (ByteArray) -> Unit, user: String
         if (unacked.isEmpty() || now - lastSent < 1000) return
         if (++retries > 10) throw L2tpException("The L2TP server stopped answering")
         lastSent = now
-        unacked.forEach { (_, message) -> transport(message.copyOf().also(::stampNr)) }
+        unacked.forEach { (_, message) -> transport(message.copyOf().also(::stampNr), NONE, 0, 0) }
     }
 
-    fun receive(data: ByteArray) {
-        if (data.size < 6) return
-        val flags = data.u16(0)
+    fun receive(data: ByteArray, start: Int, end: Int) {
+        if (end - start < 6) return
+        val flags = data.u16(start)
         if (flags and 0x000f != 2) return
-        var offset = 2
+        var offset = start + 2
         if (flags and FLAG_LENGTH != 0) offset += 2
         offset += 4
         if (flags and FLAG_TYPE == 0) {
             if (flags and FLAG_SEQUENCE != 0) offset += 4
             if (flags and FLAG_OFFSET != 0) offset += 2 + data.u16(offset)
-            if (offset < data.size) ppp.receive(data, offset)
+            if (offset < end) ppp.receive(data, offset, end)
             return
         }
         val messageNs = data.u16(offset)
@@ -84,13 +86,13 @@ internal class L2tpLink(private val transport: (ByteArray) -> Unit, user: String
             unacked.removeFirst()
             retries = 0
         }
-        if (offset >= data.size) return
+        if (offset >= end) return
         if (messageNs != nr) {
             sendZlb()
             return
         }
         nr = (nr + 1) and 0xffff
-        val avps = parseAvps(data, offset)
+        val avps = parseAvps(data, offset, end)
         val type = avps[0]?.u16(0)
         when (type) {
             SCCRP -> {
@@ -119,10 +121,16 @@ internal class L2tpLink(private val transport: (ByteArray) -> Unit, user: String
         }
     }
 
+    fun sendIp(packet: ByteArray, offset: Int, length: Int) {
+        if (peerSession == 0) return
+        val head = Bytes().u16(FLAG_LENGTH or 2).u16(length + 12).u16(peerTunnel).u16(peerSession).u8(0xff).u8(0x03).u16(PROTOCOL_IP).build()
+        transport(head, packet, offset, length)
+    }
+
     private fun sendData(frame: ByteArray) {
         if (peerSession == 0) return
         val message = Bytes().u16(FLAG_LENGTH or 2).u16(frame.size + 8).u16(peerTunnel).u16(peerSession).bytes(frame).build()
-        transport(message)
+        transport(message, NONE, 0, 0)
     }
 
     private fun sendControl(session: Int, vararg avps: ByteArray) {
@@ -132,11 +140,11 @@ internal class L2tpLink(private val transport: (ByteArray) -> Unit, user: String
         unacked.addLast(ns to message)
         ns = (ns + 1) and 0xffff
         lastSent = System.currentTimeMillis()
-        transport(message)
+        transport(message, NONE, 0, 0)
     }
 
     private fun sendZlb() {
-        transport(Bytes().u16(FLAG_TYPE or FLAG_LENGTH or FLAG_SEQUENCE or 2).u16(12).u16(peerTunnel).u16(0).u16(ns).u16(nr).build())
+        transport(Bytes().u16(FLAG_TYPE or FLAG_LENGTH or FLAG_SEQUENCE or 2).u16(12).u16(peerTunnel).u16(0).u16(ns).u16(nr).build(), NONE, 0, 0)
     }
 
     private fun stampNr(message: ByteArray) {
@@ -148,12 +156,12 @@ internal class L2tpLink(private val transport: (ByteArray) -> Unit, user: String
 
     private fun avp(type: Int, value: ByteArray) = Bytes().u16(0x8000 or (value.size + 6)).u16(0).u16(type).bytes(value).build()
 
-    private fun parseAvps(data: ByteArray, start: Int): Map<Int, ByteArray> {
+    private fun parseAvps(data: ByteArray, start: Int, end: Int): Map<Int, ByteArray> {
         val avps = mutableMapOf<Int, ByteArray>()
         var offset = start
-        while (offset + 6 <= data.size) {
+        while (offset + 6 <= end) {
             val length = data.u16(offset) and 0x03ff
-            if (length < 6 || offset + length > data.size) break
+            if (length < 6 || offset + length > end) break
             if (data.u16(offset + 2) == 0) avps[data.u16(offset + 4)] = data.copyOfRange(offset + 6, offset + length)
             offset += length
         }
@@ -205,37 +213,27 @@ internal class Ppp(private val sendFrame: (ByteArray) -> Unit, private val user:
         }
     }
 
-    fun sendIp(packet: ByteArray, offset: Int, length: Int) {
-        val frame = ByteArray(length + 4)
-        frame[0] = 0xff.toByte()
-        frame[1] = 0x03
-        frame[2] = 0x00
-        frame[3] = 0x21
-        System.arraycopy(packet, offset, frame, 4, length)
-        sendFrame(frame)
-    }
-
-    fun receive(data: ByteArray, start: Int) {
+    fun receive(data: ByteArray, start: Int, end: Int) {
         var offset = start
-        if (data.size - offset >= 2 && data.u8(offset) == 0xff && data.u8(offset + 1) == 0x03) offset += 2
-        if (offset >= data.size) return
+        if (end - offset >= 2 && data.u8(offset) == 0xff && data.u8(offset + 1) == 0x03) offset += 2
+        if (offset >= end) return
         val protocol: Int
         if (data.u8(offset) and 1 == 1) {
             protocol = data.u8(offset)
             offset += 1
         } else {
-            if (offset + 2 > data.size) return
+            if (offset + 2 > end) return
             protocol = data.u16(offset)
             offset += 2
         }
         if (protocol == PROTOCOL_IP) {
-            onIp(data, offset, data.size - offset)
+            onIp(data, offset, end - offset)
             return
         }
-        if (offset + 4 > data.size) return
+        if (offset + 4 > end) return
         val code = data.u8(offset)
         val id = data.u8(offset + 1)
-        val length = minOf(data.u16(offset + 2), data.size - offset)
+        val length = minOf(data.u16(offset + 2), end - offset)
         val body = data.copyOfRange(offset + 4, offset + length)
         when (protocol) {
             PROTOCOL_LCP -> lcp(code, id, body, data.copyOfRange(offset, offset + length))

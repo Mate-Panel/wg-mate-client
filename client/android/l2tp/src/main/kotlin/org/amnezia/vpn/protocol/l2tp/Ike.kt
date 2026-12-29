@@ -24,6 +24,9 @@ internal fun ByteArray.u8(offset: Int) = this[offset].toInt() and 0xff
 internal fun ByteArray.u16(offset: Int) = (u8(offset) shl 8) or u8(offset + 1)
 internal fun ByteArray.u32(offset: Int) = (u16(offset) shl 16) or u16(offset + 2)
 internal fun u32Bytes(value: Int) = Bytes().u32(value).build()
+internal fun ByteArray.putU32(offset: Int, value: Int) {
+    for (i in 0..3) this[offset + i] = (value ushr (24 - 8 * i)).toByte()
+}
 
 private const val PAYLOAD_SA = 1
 private const val PAYLOAD_KE = 4

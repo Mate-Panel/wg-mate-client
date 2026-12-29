@@ -41,6 +41,7 @@ jobs:
           arch: linux_gcc_64
           modules: qtremoteobjects qt5compat qtshadertools
           dir: ${{ runner.temp }}
+          cache: true
 
       - name: Install Qt for Android arm64-v8a
         uses: jurplel/install-qt-action@v4
@@ -51,6 +52,7 @@ jobs:
           arch: android_arm64_v8a
           modules: qtremoteobjects qt5compat qtshadertools
           dir: ${{ runner.temp }}
+          cache: true
 
       - name: Install Qt for Android armeabi-v7a
         uses: jurplel/install-qt-action@v4
@@ -61,6 +63,7 @@ jobs:
           arch: android_armv7
           modules: qtremoteobjects qt5compat qtshadertools
           dir: ${{ runner.temp }}
+          cache: true
 
       - name: Install Qt for Android x86_64
         uses: jurplel/install-qt-action@v4
@@ -71,6 +74,7 @@ jobs:
           arch: android_x86_64
           modules: qtremoteobjects qt5compat qtshadertools
           dir: ${{ runner.temp }}
+          cache: true
 
       - name: Install Qt for Android x86
         uses: jurplel/install-qt-action@v4
@@ -81,6 +85,7 @@ jobs:
           arch: android_x86
           modules: qtremoteobjects qt5compat qtshadertools
           dir: ${{ runner.temp }}
+          cache: true
 
       - uses: actions/setup-java@v6
         with:

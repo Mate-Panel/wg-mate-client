@@ -148,6 +148,8 @@ void ProtocolUiController::onStateChanged()
         emit progressChanged();
     } else if (m_running && m_connectionController->isConnected()) {
         finish();
+    } else if (m_running && m_timeout.isActive() && !m_connectionController->isConnectionInProgress()) {
+        onAttemptFailed();
     } else if (m_running && !m_connectionController->isPreparing() && !m_connectionController->isCancellable()) {
         stop();
     }

@@ -14,6 +14,7 @@ import org.amnezia.vpn.protocol.Protocol
 import org.amnezia.vpn.protocol.ProtocolConfig
 import org.amnezia.vpn.protocol.ProtocolState.CONNECTED
 import org.amnezia.vpn.protocol.ProtocolState.DISCONNECTED
+import org.amnezia.vpn.protocol.ProtocolState.RECONNECTING
 import org.amnezia.vpn.protocol.Statistics
 import org.amnezia.vpn.protocol.VpnException
 import org.amnezia.vpn.protocol.VpnStartException
@@ -33,6 +34,8 @@ class L2tp : Protocol() {
 
     @Volatile
     private var stopping = false
+
+    override val detectsDeadPeer: Boolean = false
 
     override val statistics: Statistics
         get() {
@@ -60,7 +63,8 @@ class L2tp : Protocol() {
     }
 
     private fun start(config: JSONObject, vpnBuilder: Builder, protect: (Int) -> Boolean) {
-        stopTunnel()
+        session?.close()
+        session = null
         stopping = false
         val data = config.getJSONObject("ikev2_config_data")
         val server = InetAddress.getAllByName(data.getString("hostName")).firstOrNull { it is Inet4Address }
@@ -106,6 +110,7 @@ class L2tp : Protocol() {
             session = null
             throw VpnStartException("Create VPN interface: permission not granted or revoked")
         }
+        runCatching { tunnel?.close() }
         tunnel = tun
 
         val output = FileOutputStream(tun.fileDescriptor)
@@ -115,9 +120,8 @@ class L2tp : Protocol() {
             } catch (e: Exception) {
                 if (!stopping && session === newSession) {
                     Log.e(TAG, "L2TP stopped: ${e.message}")
-                    onError(e.message ?: "L2TP connection lost")
-                    stopTunnel()
-                    state.value = DISCONNECTED
+                    newSession.close()
+                    state.value = RECONNECTING
                 }
             }
         }

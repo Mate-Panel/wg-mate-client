@@ -115,6 +115,7 @@ open class OpenVpn : Protocol() {
     protected open fun parseConfig(config: JSONObject): ClientAPI_Config {
         val openVpnConfig = ClientAPI_Config()
         openVpnConfig.content = config.getJSONObject("openvpn_config_data").getString("config")
+        openVpnConfig.tunPersist = true
         return openVpnConfig
     }
 
