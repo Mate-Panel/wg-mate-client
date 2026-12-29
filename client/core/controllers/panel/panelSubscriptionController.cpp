@@ -14,6 +14,7 @@
 #include "core/repositories/secureAppSettingsRepository.h"
 #include "core/repositories/secureServersRepository.h"
 #include "core/utils/constants/configKeys.h"
+#include "core/utils/containers/containerUtils.h"
 #include "core/utils/flagEmoji.h"
 #include "core/utils/serverConfigUtils.h"
 #include "version.h"
@@ -309,7 +310,9 @@ int PanelSubscriptionController::saveAccount(const PanelAccount &account, bool r
         const QString configText = panelConfig.value(QStringLiteral("config")).toString();
         const QString key = panelConfig.value(QStringLiteral("serverId")).toString() + QLatin1Char('|')
                 + panelConfig.value(QStringLiteral("protocol")).toString();
-        if (configText.isEmpty() || hidden.contains(key)) {
+        const QString protocol = panelConfig.value(QStringLiteral("protocol")).toString();
+        if (configText.isEmpty() || hidden.contains(key)
+            || (protocol == QLatin1String("l2tp") && !ContainerUtils::isSupportedByCurrentPlatform(DockerContainer::Ipsec))) {
             continue;
         }
 
@@ -321,9 +324,9 @@ int PanelSubscriptionController::saveAccount(const PanelAccount &account, bool r
 
         QJsonObject serverJson = result.config;
         const QString remark = panelConfig.value(QStringLiteral("remark")).toString().trimmed();
-        const QString protocol = panelConfig.value(QStringLiteral("protocol")).toString();
         const QString protocolName = protocol == QLatin1String("openvpn")     ? QStringLiteral("OpenVPN")
                 : protocol == QLatin1String("amneziawg")                       ? QStringLiteral("AmneziaWG")
+                : protocol == QLatin1String("l2tp")                            ? QStringLiteral("L2TP")
                                                                                : QStringLiteral("WireGuard");
         serverJson[configKey::description] = (remark.isEmpty() ? account.brandName : remark) + QStringLiteral(" · ") + protocolName;
         const serverConfigUtils::ConfigType kind = serverConfigUtils::configTypeFromJson(serverJson);

@@ -70,7 +70,7 @@ QMap<DockerContainer, QString> ContainerUtils::containerHumanNames()
              { DockerContainer::Awg, "AmneziaWG" },
              { DockerContainer::Awg2, "AmneziaWG" },
              { DockerContainer::Xray, "XRay" },
-             { DockerContainer::Ipsec, "IPsec" },
+             { DockerContainer::Ipsec, "L2TP" },
              { DockerContainer::SSXray, "Shadowsocks" },
     };
 }
@@ -158,6 +158,7 @@ bool ContainerUtils::isSupportedByCurrentPlatform(DockerContainer c)
     case DockerContainer::OpenVpn: return true;
     case DockerContainer::Awg2: return true;
     case DockerContainer::Awg: return true;
+    case DockerContainer::Ipsec: return true;
     default: return false;
     }
 

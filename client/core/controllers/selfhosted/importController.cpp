@@ -58,6 +58,8 @@ namespace
 
         if (config.contains(backupPattern)) {
             return ConfigTypes::Backup;
+        } else if (config.startsWith(QStringLiteral("Type: L2TP/IPsec PSK"))) {
+            return ConfigTypes::L2tp;
         } else if (config.contains(amneziaConfigPattern)
                    || (config.contains(amneziaConfigPatternHostName) && config.contains(amneziaConfigPatternUserName)
                        && config.contains(amneziaConfigPatternPassword))) {
@@ -117,6 +119,14 @@ ImportController::ImportResult ImportController::extractConfigFromData(const QSt
     case ConfigTypes::WireGuard: {
         result.config = extractWireGuardConfig(config, result.configType);
         result.isNativeWireGuardConfig = (result.configType == ConfigTypes::WireGuard);
+        if (!result.config.empty()) {
+            return result;
+        }
+        result.errorCode = ErrorCode::ImportInvalidConfigError;
+        return result;
+    }
+    case ConfigTypes::L2tp: {
+        result.config = extractL2tpConfig(config);
         if (!result.config.empty()) {
             return result;
         }
@@ -295,6 +305,44 @@ QJsonObject ImportController::extractOpenVpnConfig(const QString &data) const
 
     config[configKey::hostName] = hostName;
 
+    return config;
+}
+
+QJsonObject ImportController::extractL2tpConfig(const QString &data) const
+{
+    QMap<QString, QString> fields;
+    for (const QString &line : data.split(QLatin1Char('\n'))) {
+        const qsizetype separatorIndex = line.indexOf(QLatin1Char(':'));
+        if (separatorIndex > 0) {
+            fields.insert(line.left(separatorIndex).trimmed(), line.mid(separatorIndex + 1).trimmed());
+        }
+    }
+    const QString hostName = fields.value(QStringLiteral("Server"));
+    if (hostName.isEmpty() || fields.value(QStringLiteral("Username")).isEmpty() || fields.value(QStringLiteral("Password")).isEmpty()
+        || fields.value(QStringLiteral("Shared key")).isEmpty()) {
+        return {};
+    }
+
+    QJsonObject clientConfig;
+    clientConfig[configKey::hostName] = hostName;
+    clientConfig[configKey::userName] = fields.value(QStringLiteral("Username"));
+    clientConfig[configKey::password] = fields.value(QStringLiteral("Password"));
+    clientConfig[configKey::pskKey] = fields.value(QStringLiteral("Shared key"));
+
+    QJsonObject protocolConfig;
+    protocolConfig[configKey::hostName] = hostName;
+    protocolConfig[configKey::lastConfig] = QString(QJsonDocument(clientConfig).toJson(QJsonDocument::Compact));
+    protocolConfig[configKey::isThirdPartyConfig] = true;
+
+    QJsonObject container;
+    container[configKey::container] = ContainerUtils::containerToString(DockerContainer::Ipsec);
+    container[ProtocolUtils::protoToString(Proto::Ikev2)] = protocolConfig;
+
+    QJsonObject config;
+    config[configKey::containers] = QJsonArray { container };
+    config[configKey::defaultContainer] = ContainerUtils::containerToString(DockerContainer::Ipsec);
+    config[configKey::description] = m_serversRepository->nextAvailableServerName();
+    config[configKey::hostName] = hostName;
     return config;
 }
 

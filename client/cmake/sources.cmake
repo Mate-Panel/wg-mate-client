@@ -178,11 +178,11 @@ set(SOURCES ${SOURCES}
 
 if(WIN32)
     set(HEADERS ${HEADERS}
-        ${CLIENT_ROOT_DIR}/core/protocols/ikev2VpnProtocolWindows.h
+        ${CLIENT_ROOT_DIR}/core/protocols/l2tpVpnProtocolWindows.h
     )
 
     set(SOURCES ${SOURCES}
-        ${CLIENT_ROOT_DIR}/core/protocols/ikev2VpnProtocolWindows.cpp
+        ${CLIENT_ROOT_DIR}/core/protocols/l2tpVpnProtocolWindows.cpp
     )
 
     set(RESOURCES ${RESOURCES}

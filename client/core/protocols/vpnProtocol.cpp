@@ -10,7 +10,7 @@
 #endif
 
 #ifdef Q_OS_WINDOWS
-    #include "ikev2VpnProtocolWindows.h"
+    #include "l2tpVpnProtocolWindows.h"
 #endif
 
 VpnProtocol::VpnProtocol(const QJsonObject &configuration, QObject *parent)
@@ -124,7 +124,7 @@ VpnProtocol *VpnProtocol::factory(DockerContainer container, const QJsonObject &
 {
     switch (container) {
 #if defined(Q_OS_WINDOWS)
-    case DockerContainer::Ipsec: return new Ikev2Protocol(configuration);
+    case DockerContainer::Ipsec: return new L2tpProtocol(configuration);
 #endif
 #if defined(Q_OS_WINDOWS) || defined(Q_OS_MACX) and !defined MACOS_NE || (defined(Q_OS_LINUX) && !defined(Q_OS_ANDROID))
     case DockerContainer::OpenVpn: return new OpenVpnProtocol(configuration);

@@ -56,6 +56,9 @@ QJsonObject Ikev2ClientConfig::toJson() const
     if (!password.isEmpty()) {
         obj[configKey::password] = password;
     }
+    if (!psk.isEmpty()) {
+        obj[configKey::pskKey] = psk;
+    }
     if (!clientId.isEmpty()) {
         obj[configKey::clientId] = clientId;
     }
@@ -72,6 +75,7 @@ Ikev2ClientConfig Ikev2ClientConfig::fromJson(const QJsonObject& json)
     config.userName = json.value(configKey::userName).toString();
     config.cert = json.value(configKey::cert).toString();
     config.password = json.value(configKey::password).toString();
+    config.psk = json.value(configKey::pskKey).toString();
     config.clientId = json.value(configKey::clientId).toString();
     
     return config;

@@ -118,7 +118,7 @@ QStringList ProtocolUiController::untriedIds() const
             ids.append(id);
         }
     }
-    static const QStringList order { QStringLiteral("WireGuard"), QStringLiteral("AmneziaWG"), QStringLiteral("OpenVPN") };
+    static const QStringList order { QStringLiteral("WireGuard"), QStringLiteral("AmneziaWG"), QStringLiteral("OpenVPN"), QStringLiteral("L2TP") };
     std::sort(ids.begin(), ids.end(), [this](const QString &left, const QString &right) {
         return order.indexOf(m_serversController->serverProtocolName(left)) < order.indexOf(m_serversController->serverProtocolName(right));
     });

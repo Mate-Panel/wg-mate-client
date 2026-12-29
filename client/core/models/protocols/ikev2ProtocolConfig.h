@@ -23,6 +23,7 @@ struct Ikev2ClientConfig {
     QString userName;
     QString cert;
     QString password;
+    QString psk;
     QString clientId;
     
     QJsonObject toJson() const;

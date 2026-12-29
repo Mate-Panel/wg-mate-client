@@ -34,6 +34,7 @@ include(":protocolApi")
 include(":wireguard")
 include(":awg")
 include(":openvpn")
+include(":l2tp")
 
 // get values from gradle or local properties
 val androidBuildToolsVersion: String by gradleProperties

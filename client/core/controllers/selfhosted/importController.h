@@ -19,6 +19,7 @@ namespace
         OpenVpn,
         WireGuard,
         Awg,
+        L2tp,
         Backup,
         Invalid
     };
@@ -71,6 +72,7 @@ private:
     ConfigTypes checkConfigFormat(const QString &config) const;
     QJsonObject extractOpenVpnConfig(const QString &data) const;
     QJsonObject extractWireGuardConfig(const QString &data, ConfigTypes &configType) const;
+    QJsonObject extractL2tpConfig(const QString &data) const;
     void checkForMaliciousStrings(const QJsonObject &serverConfig, QString &warningText) const;
     void processAmneziaConfig(QJsonObject &config) const;
 

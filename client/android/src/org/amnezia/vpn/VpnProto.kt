@@ -2,6 +2,7 @@ package org.amnezia.vpn
 
 import org.amnezia.vpn.protocol.Protocol
 import org.amnezia.vpn.protocol.awg.Awg
+import org.amnezia.vpn.protocol.l2tp.L2tp
 import org.amnezia.vpn.protocol.openvpn.OpenVpn
 import org.amnezia.vpn.protocol.wireguard.Wireguard
 
@@ -32,6 +33,14 @@ enum class VpnProto(
         OpenVpnService::class.java
     ) {
         override fun createProtocol(): Protocol = OpenVpn()
+    },
+
+    IKEV2(
+        "L2TP",
+        "${BuildConfig.APPLICATION_ID}:amneziaAwgService",
+        AwgService::class.java
+    ) {
+        override fun createProtocol(): Protocol = L2tp()
     };
 
     private var _protocol: Protocol? = null

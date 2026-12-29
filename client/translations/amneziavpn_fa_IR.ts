@@ -795,6 +795,10 @@
         <translation>مناسب وقتی WireGuard مسدود است</translation>
     </message>
     <message>
+        <source>Older protocol, a last resort</source>
+        <translation>پروتکل قدیمی‌تر، آخرین گزینه</translation>
+    </message>
+    <message>
         <source>Fastest, uses the least battery</source>
         <translation>سرعت بالا و مصرف کم باتری</translation>
     </message>

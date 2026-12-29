@@ -110,6 +110,9 @@ void VpnConnection::onConnectionStateChanged(Vpn::ConnectionState state)
     IpcClient::withInterface([&](QSharedPointer<IpcInterfaceReplica> iface) {
         switch (state) {
             case Vpn::ConnectionState::Connected: {
+                if (container == DockerContainer::Ipsec) {
+                    break;
+                }
                 iface->resetIpStack();
 
                 auto flushDns = iface->flushDns();

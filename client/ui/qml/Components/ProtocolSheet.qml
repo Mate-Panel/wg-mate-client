@@ -13,6 +13,7 @@ SheetType {
     function describe(protocol) {
         return protocol.startsWith("OpenVPN") ? qsTr("Steadiest on restricted networks")
                : protocol.startsWith("AmneziaWG") ? qsTr("When WireGuard is blocked")
+               : protocol.startsWith("L2TP") ? qsTr("Older protocol, a last resort")
                : qsTr("Fastest, uses the least battery")
     }
 

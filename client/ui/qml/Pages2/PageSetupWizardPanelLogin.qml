@@ -18,7 +18,7 @@ PageType {
     readonly property color cardBorder: "#23232B"
     readonly property bool compact: height < 760
     readonly property var servers: {
-        const names = { "openvpn": "OpenVPN", "amneziawg": "AmneziaWG" }
+        const names = { "openvpn": "OpenVPN", "amneziawg": "AmneziaWG", "l2tp": "L2TP" }
         const protocolsByName = new Map()
         PanelLoginController.connections.forEach(connection => {
             const name = connection.name || PanelLoginController.brandName

@@ -27,7 +27,7 @@ PageType {
     }
 
     function describeNode(serverIds) {
-        const order = ["WireGuard", "AmneziaWG", "OpenVPN"]
+        const order = ["WireGuard", "AmneziaWG", "OpenVPN", "L2TP"]
         const servers = serverIds.map(id => ({ id: id, protocol: ServersUiController.serverProtocolName(id) }))
         servers.sort((left, right) => order.indexOf(left.protocol) - order.indexOf(right.protocol))
         return {
